@@ -58,5 +58,5 @@ const server = Bun.serve({
     )
 });
 
-console.log(`worker (local) on http://127.0.0.1:${server.port} · model ${env.CHAT_MODEL || 'deepseek-chat'} · KV in memory`);
+console.log(`worker (local) on http://127.0.0.1:${server.port} · model ${env.CHAT_MODEL || 'glm-5.3-flash'} · KV in memory`);
 console.log(`origins ${env.CHAT_ORIGINS}${env.CHAT_TOKEN ? ' · token required' : ''}`);

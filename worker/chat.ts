@@ -113,7 +113,7 @@ export default {
       return json({ error: 'The assistant is not configured.' }, 503, cors);
     }
 
-    const model = env.CHAT_MODEL || 'deepseek-chat';
+    const model = env.CHAT_MODEL || 'glm-5.3-flash';
     if (pathname === '/health') return json({ ok: true, model }, 200, cors);
 
     // Set by the Cloudflare edge, not by the caller — unlike x-forwarded-for, which a client can
@@ -192,7 +192,7 @@ export default {
     try {
       // Parsed inside the try: a malformed CHAT_API_URL must surface as the same 502 as any other
       // provider failure, not as an uncaught TypeError after the day's quotas were already spent.
-      const endpoint = `${(env.CHAT_API_URL || 'https://api.deepseek.com').replace(/\/+$/, '')}/chat/completions`;
+      const endpoint = `${(env.CHAT_API_URL || 'https://opencode.ai/zen/go/v1').replace(/\/+$/, '')}/chat/completions`;
       // bigmodel-only: GLM burns the 700-token budget on reasoning unless disabled; other endpoints reject the parameter.
       const bigmodel = new URL(endpoint).hostname.endsWith('bigmodel.cn');
       const upstream = await fetch(endpoint, {
@@ -234,6 +234,8 @@ export default {
         return json({ error: 'The model did not answer.' }, 502, cors);
       }
       const reply = clampReply(content.trim());
+      // Token counts only (never request or reply text): the per-answer bill and cache hits, for the operator.
+      console.log(`answered · usage ${JSON.stringify(data?.usage ?? null)}`);
 
       return json({ reply, sig: await signReply(reply, signingKey), model }, 200, cors);
     } catch (e) {
