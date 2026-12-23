@@ -54,7 +54,7 @@ Source of my portfolio site, live at **[fadhlillah2.github.io/Bio](https://fadhl
 - [`src/lib/components/`](src/lib/components/) contains the portfolio sections.
 - [`src/lib/mario/`](src/lib/mario/) contains the Mario game engine, level data, graphics, and audio.
 - [`static/`](static/) contains the stylesheet, fonts, images, metadata, and generated CV copies served as-is.
-- [`cv/`](cv/) contains the canonical `.txt` sources and distributable PDFs for the full LinkedIn-mirror resume, recruiter/ATS one-pagers in English and Bahasa Indonesia, and consulting one-pagers. The current file for each use is listed in [`cv/README.md`](cv/README.md#current--which-file-do-i-send). The full mirror stays unchanged pending live LinkedIn confirmation.
+- [`cv/`](cv/) contains the canonical `.txt` sources and distributable PDFs for the full LinkedIn-mirror resume, recruiter/ATS one-pagers in English and Bahasa Indonesia, and consulting one-pagers. The current file for each use is listed in [`cv/README.md`](cv/README.md#current--which-file-do-i-send). The full mirror's text stays unchanged pending live LinkedIn confirmation.
 
 ## Local Development
 
@@ -121,8 +121,9 @@ A private instance that also wants the optional access token sets it by hand —
 `secrets:` list, because the public page cannot hold a secret.
 
 What actually bounds spending: the OpenCode Go plan's quota on top of the worker's own daily
-quotas (200 answers global, 20 per caller) and the edge rate limit (5 per minute per IP). The
-gateway key cannot carry a per-key limit.
+quotas (200 answers global, 20 per caller) and the edge rate limit (about 5 per minute per caller —
+an IPv4 address or an IPv6 /64 — counted per Cloudflare location). The gateway key cannot carry a
+per-key limit.
 
 Kill switch: empty `PROD_ENDPOINT` in `src/lib/chat.js` and rebuild, or delete the worker — the
 widget's probe fails and the widget disappears with no errors. Production endpoint:

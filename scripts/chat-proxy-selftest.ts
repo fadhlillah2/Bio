@@ -162,6 +162,10 @@ assert.equal(callerKey("1::"), "1:0:0:0::/64", "a trailing :: expands before the
 for (const ip of ["9.9.9.9", "::ffff:9.9.9.9", "::ffff:909:909", "unknown", "", "1:2:3", "fe80::1%eth0", "1::]/[2"]) {
   assert.equal(callerKey(ip), ip, `${JSON.stringify(ip)} is IPv4 or unparseable and keeps its own key`);
 }
+assert(
+  readFileSync(join(ROOT, "scripts", "chat-proxy.ts"), "utf8").includes("callerKey(forwarded || server.requestIP"),
+  "the proxy keys callers through callerKey"
+);
 
 const DAY = 24 * 60 * 60 * 1000;
 const cap = createDailyCap(2);

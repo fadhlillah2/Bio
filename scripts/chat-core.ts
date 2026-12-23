@@ -207,6 +207,7 @@ export const newNonce = () =>
  * The key one caller is limited under. An IPv6 subscriber normally holds a whole /64 and can send
  * every request from a fresh address, so IPv6 is keyed by that prefix. IPv4, IPv4-mapped and
  * unparseable values stay whole: folding those together would make strangers share one allowance.
+ * shortcut: NAT64/Teredo prefixes are folded too; handle them if they ever reach the edge.
  */
 export function callerKey(ip: string): string {
   if (!/^[\da-f.]*:[\da-f:.]*$/i.test(ip) || !URL.canParse(`http://[${ip}]`)) return ip;

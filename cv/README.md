@@ -45,7 +45,7 @@ unsuffixed name for compatibility; every `.pdf` sits next to the same-named `.tx
 |----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
 | [`resume-v8.10.pdf`](resume-v8.10.pdf)                               | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
 | [`resume-onepager-v1.15.pdf`](resume-onepager-v1.15.pdf)             | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
-| [`resume-onepager-id-v1.1.pdf`](resume-onepager-id-v1.1.pdf)         | Bahasa Indonesia companion for applications — same facts and target roles, 1 page                                 |
+| [`resume-onepager-id-v1.1.pdf`](resume-onepager-id-v1.1.pdf)         | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
 | [`consulting-onepager-en-v1.9.pdf`](consulting-onepager-en-v1.9.pdf) | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
 | [`consulting-onepager-id-v1.9.pdf`](consulting-onepager-id-v1.9.pdf) | Business buyer / consulting lead (Bahasa Indonesia) — faithful translation of EN, same claims verbatim            |
 
@@ -90,12 +90,13 @@ wording check runs on `unpdf`; the old inline `COMPANY · LOCATION` was clean in
 was traded away for the reference's flush-right column. Resume PDFs use a centred name and contact
 line, underlined section rules, hanging `●` bullets, a fixed-width skills label column, and unbroken
 URLs and hyphenated terms to preserve extraction order and spelling. A skills label, padding
-included, may take at most 13 characters before its ` : `; a longer one falls out of the label column. The full resume keeps each
-company or project group together, allowing long experience entries to break between project groups.
-Consulting one-pagers (detected by filename) keep their own Arial page-fill profile, untouched by
-the resume look. The Bun implementation uses `unpdf` for text extraction and `pdf-lib` for metadata;
-install root dependencies first with `bun install`. The Python implementation remains available as
-an independent parity oracle and needs `pypdf` for full PDF generation.
+included, may take at most 13 characters before its ` : `; a longer one falls out of the label
+column. The full resume keeps each company or project group together, allowing long experience
+entries to break between project groups. Consulting one-pagers (detected by filename) keep their own
+Arial page-fill profile, untouched by the resume look. The Bun implementation uses `unpdf` for text
+extraction and `pdf-lib` for metadata; install root dependencies first with `bun install`. The
+Python implementation remains available as an independent parity oracle and needs `pypdf` for full
+PDF generation.
 
 ```bash
 bun run cv:selftest
@@ -105,15 +106,16 @@ python3 cv/build-pdf.py --selftest  # independent parser oracle; no pypdf needed
 
 Layout refresh (2026-09-14): both resume artifacts follow the user's own Google Docs resume export
 (`img/Resume-Fadhlillah-7.1 (6).pdf`, local-only) — A4 with 36 pt top/bottom and 43 pt side margins,
-Times New Roman (Liberation Serif when it is not installed) on a 1.35 line, a centred name at 1.45 em over a centred
-contact line whose link labels are #1155cc and underlined, 1.09 em underlined section headings,
-0.91 em bold grey locations flush right, bold-italic degree lines in EDUCATION, `●` bullets hanging
-at 1.6/3.3 em, and a skills label column 6.5 em wide so every colon lines up. The reference sets
-body text at 11 pt. The recruiter one-pager keeps that size and is cut to fit instead (one line per
-bullet — see the latest one-pager entry in the Changelog); the full mirror cannot be cut, so its profile scales the same
-look to 8.5 pt, the largest size that still fits 2 pages (9.5 → 8.6 pt all spill onto a third page;
-~78 pt spare on page 2). Consulting one-pagers are untouched — both generators still emit
-byte-identical HTML for them. The earlier refresh (2026-09-05) had put both resumes on 9/8.9 pt Arial.
+Times New Roman (Liberation Serif when it is not installed) on a 1.35 line, a centred name at 1.45
+em over a centred contact line whose link labels are #1155cc and underlined, 1.09 em underlined
+section headings, 0.91 em bold grey locations flush right, bold-italic degree lines in EDUCATION,
+`●` bullets hanging at 1.6/3.3 em, and a skills label column 6.5 em wide so every colon lines up.
+The reference sets body text at 11 pt. The recruiter one-pager keeps that size and is cut to fit
+instead (one line per bullet — see the latest one-pager entry in the Changelog); the full mirror
+cannot be cut, so its profile scales the same look to 8.5 pt, the largest size that still fits 2
+pages (9.5 → 8.6 pt all spill onto a third page; ~78 pt spare on page 2). Consulting one-pagers are
+untouched — both generators still emit byte-identical HTML for them. The earlier refresh
+(2026-09-05) had put both resumes on 9/8.9 pt Arial.
 
 ## Changelog
 
@@ -182,10 +184,12 @@ longer in the tree (see [Archive](#archive)).
   the existing microservice scale/latency claims, Python/Django and Node.js, LLM/RAG integrations
   and AI-assisted tooling; retains international remote or Jakarta hybrid availability. The ID
   profile translates the same facts. All experience bullets, dates and other sections are unchanged.
-  Both generators now bold an undated role immediately below a company header, including Fineksi,
-  without changing dated roles or degree styling. All current PDFs regenerated; full-CV and
-  consulting text unchanged, with no new LinkedIn parity claim. Both ATS PDFs remain one page at
-  11pt. Previous EN/ID pairs archived byte-for-byte; older archives retained.
+  Both generators now bold an undated role immediately below a company header, including Fineksi;
+  dated roles are unchanged. They also accept the Indonesian section labels PROFIL and PENDIDIKAN,
+  so the ID degree line is now bold-italic like the EN one. All current PDFs regenerated, now
+  embedding Times New Roman/Arial instead of Liberation in the full CV and consulting files; their
+  text is unchanged, with no new LinkedIn parity claim. Both ATS PDFs remain one page at 11pt.
+  Previous EN/ID pairs archived byte-for-byte; older archives retained.
 
 - **v1.14 EN / v1.0 ID** (2026-11-14, approved backend/AI profile refresh) — targets Senior Backend
   Engineer / Software Engineer roles with Java/Spring Boot, AI integration and agent tooling;
