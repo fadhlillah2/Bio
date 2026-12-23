@@ -12,7 +12,7 @@
  * default of 20. Override it with CHAT_DAILY_PER_CALLER, which is forwarded like the other limits.
  */
 import worker, { type Env } from '../worker/chat.ts';
-import { numberEnv } from './chat-core.ts';
+import { MAX_BODY_BYTES, numberEnv } from './chat-core.ts';
 
 const PORT = numberEnv('CHAT_PORT', process.env.CHAT_PORT, 4318);
 
@@ -47,7 +47,7 @@ const env: Env = {
 const server = Bun.serve({
   hostname: '127.0.0.1',
   port: PORT,
-  maxRequestBodySize: 128 * 1024,
+  maxRequestBodySize: MAX_BODY_BYTES,
   idleTimeout: 10,
   fetch: (request) =>
     worker.fetch(

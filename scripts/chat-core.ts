@@ -204,6 +204,21 @@ export const newNonce = () =>
   Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, '0')).join('');
 
 /**
+ * The key one caller is limited under. An IPv6 subscriber normally holds a whole /64 and can send
+ * every request from a fresh address, so IPv6 is keyed by that prefix. IPv4, IPv4-mapped and
+ * unparseable values stay whole: folding those together would make strangers share one allowance.
+ */
+export function callerKey(ip: string): string {
+  if (!/^[\da-f.]*:[\da-f:.]*$/i.test(ip) || !URL.canParse(`http://[${ip}]`)) return ip;
+  // The URL parser validates and normalises (case, leading zeros, dotted tail); only `::` is left to expand.
+  const [left, right] = new URL(`http://[${ip}]`).hostname.slice(1, -1).split('::')
+    .map((half) => half.split(':').filter(Boolean));
+  const groups = right ? [...left, ...Array(8 - left.length - right.length).fill('0'), ...right] : left;
+  if (groups.slice(0, 6).join(':') === '0:0:0:0:0:ffff') return ip;
+  return `${groups.slice(0, 4).join(':')}::/64`;
+}
+
+/**
  * Fixed window per caller. Not a token bucket on purpose: the boundary burst it allows is
  * irrelevant here, and one Map with one timestamp is far easier to reason about than a refill
  * rate. Stale entries are dropped on every call, so the Map cannot grow without bound.

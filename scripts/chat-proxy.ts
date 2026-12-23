@@ -25,9 +25,11 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import {
   assertStrongSecret,
   buildPrompt,
+  callerKey,
   clampReply,
   importSigningKey,
   isDevConfig,
+  MAX_BODY_BYTES,
   needsToken,
   newNonce,
   normalizeTurns,
@@ -287,7 +289,7 @@ if (import.meta.main) {
     idleTimeout: 10,
     // 20 turns × 2000 chars is the most a valid request can carry; Bun's default would buffer
     // 128 MB per request before the handler ever gets to reject it.
-    maxRequestBodySize: 128 * 1024,
+    maxRequestBodySize: MAX_BODY_BYTES,
     async fetch(req, server) {
       const origin = req.headers.get('origin');
       const { pathname } = new URL(req.url);
@@ -306,7 +308,7 @@ if (import.meta.main) {
       // Metered before the token is checked, so guesses cost the guesser their own allowance;
       // the other way round, 401s were free and unlimited and left no trace in the log.
       const forwarded = TRUST_PROXY ? (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() : '';
-      const caller = forwarded || server.requestIP(req)?.address || 'unknown';
+      const caller = callerKey(forwarded || server.requestIP(req)?.address || 'unknown');
       if (!limiter.take(caller, Date.now())) {
         return json({ error: `Too many questions — up to ${RATE_PER_MIN} per minute.` }, 429, origin);
       }

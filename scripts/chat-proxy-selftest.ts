@@ -12,6 +12,7 @@ import { AGENT, agentFile, collect, currentResume, fellBackToDefaultAgent, parse
 import {
   assertStrongSecret,
   buildPrompt,
+  callerKey,
   clampReply,
   createDailyCap,
   createRateLimiter,
@@ -150,6 +151,18 @@ assert(limiter.take("a", 1100), "the window reopens");
 // both windows had aged out by 1100, so only the freshly opened one may remain
 assert.equal(limiter.size(), 1, "stale windows are dropped instead of growing forever");
 
+// One IPv6 subscriber holds a whole /64, so keying on the full address hands out a fresh allowance per request.
+const PREFIX = "2001:db8:0:1::/64";
+for (const ip of ["2001:db8:0:1::1", "2001:db8:0:1:ffff:0:0:2", "2001:DB8::1:0:0:0:3", "2001:0db8:0000:0001::"]) {
+  assert.equal(callerKey(ip), PREFIX, `${ip} is keyed by its /64`);
+}
+assert.notEqual(callerKey("2001:db8:0:2::1"), PREFIX, "another /64 is another caller");
+assert.equal(callerKey("::1:2:3:4:5"), "0:0:0:1::/64", "a leading :: expands before the prefix is cut");
+assert.equal(callerKey("1::"), "1:0:0:0::/64", "a trailing :: expands before the prefix is cut");
+for (const ip of ["9.9.9.9", "::ffff:9.9.9.9", "::ffff:909:909", "unknown", "", "1:2:3", "fe80::1%eth0", "1::]/[2"]) {
+  assert.equal(callerKey(ip), ip, `${JSON.stringify(ip)} is IPv4 or unparseable and keeps its own key`);
+}
+
 const DAY = 24 * 60 * 60 * 1000;
 const cap = createDailyCap(2);
 assert(cap.take(0) && cap.take(1), "the daily budget is spendable");
@@ -274,8 +287,9 @@ assert.throws(() => assertStrongSecret("CHAT_TOKEN", "a".repeat(31)), /at least 
 assertStrongSecret("CHAT_TOKEN", "a".repeat(32));
 
 // The worker must lean on the edge rate limiter when it is bound. A KV counter is read-then-write,
-// so a concurrent burst all reads the same value and passes together; the binding is atomic and is
-// what holds in production, which makes "is it actually consulted" worth pinning.
+// so a concurrent burst all reads the same value and passes together; the binding is approximate,
+// counted per Cloudflare location, but it is what limits callers in production, which makes "is it
+// actually consulted" worth pinning.
 const workerEnv = (rateOk: boolean, seen: string[]) => ({
   CHAT_API_KEY: "dummy",
   CHAT_SIGNING_KEY: "s".repeat(32),
@@ -302,12 +316,20 @@ assert.equal(limited.status, 429, "a refused edge limit stops the request");
 assert(blocked.includes("limit:9.9.9.9"), "the limiter is keyed on the edge-supplied caller address");
 assert(!blocked.some((c) => c.startsWith("kv.")), "KV is not consulted for per-caller limiting when the binding exists");
 
+const sameNet: string[] = [];
+for (const ip of ["2001:db8:0:1::1", "2001:db8:0:1:a:b:c:d"]) {
+  await worker.fetch(postFrom(ip, "{}"), workerEnv(false, sameNet) as never);
+}
+assert.deepEqual(sameNet, [`limit:${PREFIX}`, `limit:${PREFIX}`], "two addresses in one /64 share one limiter key");
+
 const allowed2: string[] = [];
 const passed = await worker.fetch(post('{"nope":1}'), workerEnv(true, allowed2) as never);
 assert.equal(passed.status, 400, "an allowed caller reaches body validation");
 
 const unconfigured = await worker.fetch(post('{"messages":[]}'), { ...workerEnv(true, []), CHAT_SIGNING_KEY: "short" } as never);
 assert.equal(unconfigured.status, 503, "a weak signing key takes the whole worker out of service");
+
+const wrangler = readFileSync(join(ROOT, "worker", "wrangler.toml"), "utf8");
 
 // The provider call itself. Production points at the OpenCode Go gateway; the bigmodel-direct
 // endpoint burns its completion budget on hidden reasoning unless `thinking` is explicitly
@@ -344,6 +366,13 @@ try {
     CHAT_MODEL: "deepseek-chat"
   } as never);
   assert(!("thinking" in providerCalls.at(-1)!.body), "a non-bigmodel endpoint never receives the bigmodel-only parameter");
+
+  // Unset vars must fall back to production's provider, or the key is sent to a different company.
+  const { vars } = Bun.TOML.parse(wrangler) as { vars: Record<string, string> };
+  await worker.fetch(post('{"messages":[{"role":"user","content":"hi"}]}'), workerEnv(true, []) as never);
+  const fallback = providerCalls.at(-1)!;
+  assert.equal(fallback.body.model, vars.CHAT_MODEL, "without CHAT_MODEL the worker uses the wrangler.toml model");
+  assert.equal(fallback.url, `${vars.CHAT_API_URL}/chat/completions`, "without CHAT_API_URL the worker uses the wrangler.toml endpoint");
 
   const badUrl = await worker.fetch(post('{"messages":[{"role":"user","content":"hi"}]}'), {
     ...workerEnv(true, []),
@@ -431,7 +460,6 @@ try {
 // wrangler.toml is rewritten for the production provider and no other gate reads it back, so the
 // edge binding and the site origin are pinned here: a rewrite that drops them deploys fine and
 // silently downgrades limiting to the non-atomic KV counter.
-const wrangler = readFileSync(join(ROOT, "worker", "wrangler.toml"), "utf8");
 assert(
   wrangler.includes("[[ratelimits]]") &&
     wrangler.includes('name = "RATE_LIMITER"') &&

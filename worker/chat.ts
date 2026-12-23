@@ -20,6 +20,7 @@
 import {
   assertStrongSecret,
   buildPrompt,
+  callerKey,
   clampReply,
   importSigningKey,
   MAX_BODY_BYTES,
@@ -34,7 +35,7 @@ import {
 } from '../scripts/chat-core.ts';
 import { CV, RULES, SITE_FACTS } from './content.generated.ts';
 
-/** Cloudflare's rate limiting binding: atomic at the edge, unlike anything built on KV. */
+/** Cloudflare's rate limiting binding: approximate, counted per Cloudflare location. */
 interface RateLimiter {
   limit(options: { key: string }): Promise<{ success: boolean }>;
 }
@@ -118,14 +119,14 @@ export default {
 
     // Set by the Cloudflare edge, not by the caller — unlike x-forwarded-for, which a client can
     // simply invent to get a fresh rate-limit bucket per request.
-    const caller = request.headers.get('cf-connecting-ip') || 'unknown';
+    const caller = callerKey(request.headers.get('cf-connecting-ip') || 'unknown');
     try {
       if (env.RATE_LIMITER) {
         if (!(await env.RATE_LIMITER.limit({ key: caller })).success) {
           return json({ error: `Too many questions — up to ${perMin} per minute.` }, 429, cors);
         }
       } else if (!(await countDay(env.CHAT_KV, `rate:${caller}:${Math.floor(Date.now() / 60_000)}`, perMin))) {
-        // Local fallback only; the deployed binding above handles concurrent bursts atomically.
+        // Local fallback only; the deployment uses the binding above, which is itself approximate.
         return json({ error: `Too many questions — up to ${perMin} per minute.` }, 429, cors);
       }
     } catch {
