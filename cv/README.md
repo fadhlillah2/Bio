@@ -7,7 +7,7 @@ repo** since 2026-07-10 — see "Removed from the tree" below) → **resume mirr
 that is not on LinkedIn). Files at this level are **current**; `archive/` is the audit trail.
 
 > **Source boundary (reviewed 2026-11-14):** live LinkedIn could not be read (HTTP 999).
-> The full CV stays byte-for-byte unchanged until live LinkedIn is confirmed. Its historical FOX
+> The full CV text remains unchanged until live LinkedIn is confirmed. Its historical FOX
 > and expert-advisor publication gaps remain unresolved. The website and curated ATS editions may
 > independently include user-approved, repository-supported work, including Fineksi and personal
 > AI engineering tooling. They must not invent employment titles, ownership, metrics or runtime results.
@@ -44,8 +44,8 @@ unsuffixed name for compatibility; every `.pdf` sits next to the same-named `.tx
 | File                                                                 | Use it for                                                                                                        |
 |----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
 | [`resume-v8.10.pdf`](resume-v8.10.pdf)                               | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
-| [`resume-onepager-v1.14.pdf`](resume-onepager-v1.14.pdf)             | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
-| [`resume-onepager-id-v1.0.pdf`](resume-onepager-id-v1.0.pdf)         | Bahasa Indonesia companion for applications — same facts and target roles, 1 page                                 |
+| [`resume-onepager-v1.15.pdf`](resume-onepager-v1.15.pdf)             | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
+| [`resume-onepager-id-v1.1.pdf`](resume-onepager-id-v1.1.pdf)         | Bahasa Indonesia companion for applications — same facts and target roles, 1 page                                 |
 | [`consulting-onepager-en-v1.9.pdf`](consulting-onepager-en-v1.9.pdf) | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
 | [`consulting-onepager-id-v1.9.pdf`](consulting-onepager-id-v1.9.pdf) | Business buyer / consulting lead (Bahasa Indonesia) — faithful translation of EN, same claims verbatim            |
 
@@ -176,6 +176,16 @@ longer in the tree (see [Archive](#archive)).
 - **v7.1** — **stale, do not distribute**.
 
 ### resume-onepager — recruiter/ATS edition
+
+- **v1.15 EN / v1.1 ID** (2026-11-15, objective and role-format correction) — replaces the
+  job-seeking objective with an evidence-based summary of backend experience, Java/Spring Boot,
+  the existing microservice scale/latency claims, Python/Django and Node.js, LLM/RAG integrations
+  and AI-assisted tooling; retains international remote or Jakarta hybrid availability. The ID
+  profile translates the same facts. All experience bullets, dates and other sections are unchanged.
+  Both generators now bold an undated role immediately below a company header, including Fineksi,
+  without changing dated roles or degree styling. All current PDFs regenerated; full-CV and
+  consulting text unchanged, with no new LinkedIn parity claim. Both ATS PDFs remain one page at
+  11pt. Previous EN/ID pairs archived byte-for-byte; older archives retained.
 
 - **v1.14 EN / v1.0 ID** (2026-11-14, approved backend/AI profile refresh) — targets Senior Backend
   Engineer / Software Engineer roles with Java/Spring Boot, AI integration and agent tooling;
@@ -408,4 +418,4 @@ artifact.
   LinkedIn mirror. Label personal AI tooling separately from employment. "Senior" is target
   positioning, not a rewrite of historical job titles. Fineksi keeps "Present" without a displayed
   start date. Source implementation is not proof of production operation or measured impact.
-  The full mirror remains frozen while live LinkedIn cannot be confirmed.
+  The full mirror text remains frozen while live LinkedIn cannot be confirmed.

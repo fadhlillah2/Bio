@@ -115,6 +115,7 @@ h2 { font-size: 1.0909em; letter-spacing: 0; border-bottom: 1px solid #000;
 .crow .loc::before, .trow .d::before { content: none; }
 .crow .loc { font-size: 0.909em; font-weight: bold; color: #666666; white-space: nowrap; }
 .trow .t { font-weight: bold; font-style: normal; }
+.job > .crow + p.body:not(.deg) { font-weight: bold; }
 .trow .d { font-size: 1em; font-weight: bold; color: #000; white-space: nowrap; }
 .edu .t, .deg { font-weight: bold; font-style: italic; }  /* degree line, with or without a date column */
 .b { padding-left: 3.273em; text-indent: -1.636em; break-inside: avoid; }
