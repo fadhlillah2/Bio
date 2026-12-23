@@ -38,14 +38,10 @@ h1 { font-size: 19pt; letter-spacing: 0; text-align: center; }
 .ct { text-align: center; font-size: 8.6pt; color: #444; }
 h2 { font-size: 9.8pt; letter-spacing: 1.2px; border-bottom: 1px solid #999;
      padding-bottom: 0.5mm; margin: 2mm 0 0.9mm; break-after: avoid; }
-/* job headers render as one linear line "COMPANY · LOCATION" / "Title · Date" —
-   no space-between gap, so column-aware PDF/ATS extractors keep the date with its
-   own employer instead of detaching the right column (canon() ignores the middot) */
 .crow, .trow { break-after: avoid; }
 .crow { margin-top: 1.2mm; }
 .crow .c { font-weight: bold; }
 .crow .loc, .trow .d { color: #444; font-size: 8.6pt; }
-.crow .loc::before, .trow .d::before { content: "·"; margin: 0 0.45em; color: #999; }
 .trow .t { font-style: italic; }
 .b { padding-left: 4mm; text-indent: -2.6mm; }
 .b .m { color: #666; }
@@ -95,7 +91,6 @@ h2 { font-size: 1.0909em; letter-spacing: 0; border-bottom: 1px solid #000;
                line-height: 1.15; }
 .crow { margin-top: 0; }
 .trow { margin: 0; }
-.crow .loc::before, .trow .d::before { content: none; }
 .crow .loc { font-size: 0.909em; font-weight: bold; color: #666666; white-space: nowrap; }
 .trow .t { font-weight: bold; font-style: normal; }
 .job > .crow + p.body:not(.deg) { font-weight: bold; }
@@ -138,7 +133,8 @@ def linkify(escaped: str) -> str:
     )
 
 
-PROSE = ("SUMMARY", "OBJECTIVE")  # prose sections wrap without indent
+PROSE = ("SUMMARY", "OBJECTIVE", "PROFIL")  # prose sections wrap without indent
+EDUCATION = ("EDUCATION", "PENDIDIKAN")
 
 
 def two_col(line: str):
@@ -263,8 +259,8 @@ def to_html(txt: str, stem: str) -> str:
                 close_job()
                 out.append('<div class="job">')
                 job_open = True
-                edu_deg = section == "EDUCATION"  # a degree line without a date column still renders italic
-            edu = " edu" if cls[0] == "trow" and section == "EDUCATION" else ""  # degree line is italic
+                edu_deg = section in EDUCATION  # a degree line without a date column still renders italic
+            edu = " edu" if cls[0] == "trow" and section in EDUCATION else ""  # degree line is italic
             if cls[0] == "trow":
                 edu_deg = False  # a dated degree row is the degree line itself
             out.append(f'<div class="{cls[0]}{edu}"><span class="{cls[1]}">{e(cols[0])}</span>'
@@ -309,7 +305,6 @@ def canon(s: str) -> str:
     s = re.sub(r"(?m)^\s*- ", " ", s)        # txt bullet markers
     s = s.replace("•", " ")             # rendered bullet glyphs
     s = s.replace("●", " ")
-    s = s.replace("·", " ")             # job-header separator (CSS ::before, absent from the .txt)
     return re.sub(r"\s+", "", s)             # wording only: drop all whitespace
 
 
@@ -340,7 +335,7 @@ def selftest():
     assert "<html lang='id'>" in to_html(src, "consulting-onepager-id-v9.9")
     assert canon("- a  b\nc") == canon("• a b c") and canon("ab") != canon("ac")
     assert canon("- a  b\nc") == canon("● a b c")  # reference bullet glyph ignored in verify
-    assert canon("Bank·Jakarta") == canon("Bank Jakarta")  # header separator middot ignored in verify
+    assert canon("Bank·Jakarta") != canon("Bank Jakarta")  # a middot in the .txt counts as wording
     assert canon(visible_text("NAME\nemail <a@b.com> • GitHub <github.com/x>\n\nSUMMARY\nP <kept>\n")) == \
         canon("NAME\nemail • GitHub\n\nSUMMARY\nP <kept>\n")  # link targets dropped in the header only
     assert canon("a <b>") != canon("a")  # body angle brackets still count as wording
@@ -391,6 +386,12 @@ def selftest():
     dated = to_html("NAME\nX <a@b.com>\n\nEDUCATION\nUNIV    CITY, ID\nBachelor of Things    Mar 2016 – May 2020\nActivities: none\n",
                     "resume-v9.9-test")  # a dated degree row does not italicize the line after it
     assert '<div class="trow edu">' in dated and '<p class="body">Activities: none</p>' in dated
+    undated = to_html("NAME\nX <a@b.com>\n\nEXPERIENCE\nFIRM    Present\nSoftware Engineer\n- x\n", "resume-onepager-v9.9")
+    assert '<span class="loc">Present</span></div><p class="body">Software Engineer</p>' in undated and \
+        ".job > .crow + p.body:not(.deg) { font-weight: bold; }" in undated  # an undated role below its company header is bold
+    id_doc = to_html("NAME\nX <a@b.com>\n\nPROFIL\nBaris satu;\nJakarta (UTC+7)\n\nPENDIDIKAN\nUNIV    KOTA, ID\n"
+                     "Sarjana    Mar 2016 – Mei 2020\n", "resume-onepager-id-v9.9")  # Indonesian section labels
+    assert '<p class="body">Baris satu; Jakarta (UTC+7)</p>' in id_doc and '<div class="trow edu">' in id_doc
     compounds = to_html(src.replace("- bullet one", "- field-level RBAC; github.com/x/rate-limiter"), "resume-v9.9-test")
     assert '<span class="nowrap">field-level</span>' in compounds
     assert '<a href="https://github.com/x/rate-limiter">github.com/x/rate-limiter</a>' in compounds

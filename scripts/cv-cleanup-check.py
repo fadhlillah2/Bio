@@ -61,6 +61,12 @@ def check():
             expected = "FAIL Chrome exited 1" if code == 1 else "Invalid PDF" if code == 0 else "FAIL Chrome produced no PDF"
             assert expected in result.stderr, result.stderr
             verify(f"Bun Chrome exit={code}")
+        chrome.write_text('#!/bin/sh\necho crash >&2\nkill -SEGV $$\n')
+        result = subprocess.run([shutil.which("bun"), str(ROOT / "cv/build-pdf.ts"), str(src)],
+                                env=env, capture_output=True, text=True, timeout=15)
+        assert result.returncode != 0 and "FAIL Chrome killed by SIGSEGV" in result.stderr \
+            and "crash" in result.stderr, result.stderr
+        verify("Bun Chrome signal")
 
         # Replay an existing PDF through the real verifier/stamp without rendering current CVs.
         current = next((ROOT / "cv").glob("resume-onepager-v*.txt"))
@@ -114,7 +120,7 @@ def check():
         finally:
             subprocess.run = original_run
     assert not failures, "\n".join(failures)
-    print("CV checks OK: positive max_pages; Bun render/verification/wording/no-PDF failure and success; Python render failure/timeout/no-PDF; original PDFs preserved on failure")
+    print("CV checks OK: positive max_pages; Bun render/signal/verification/wording/no-PDF failure and success; Python render failure/timeout/no-PDF; original PDFs preserved on failure")
 
 
 if __name__ == "__main__":

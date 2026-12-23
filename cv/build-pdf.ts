@@ -56,14 +56,10 @@ h1 { font-size: 19pt; letter-spacing: 0; text-align: center; }
 .ct { text-align: center; font-size: 8.6pt; color: #444; }
 h2 { font-size: 9.8pt; letter-spacing: 1.2px; border-bottom: 1px solid #999;
      padding-bottom: 0.5mm; margin: 2mm 0 0.9mm; break-after: avoid; }
-/* job headers render as one linear line "COMPANY · LOCATION" / "Title · Date" —
-   no space-between gap, so column-aware PDF/ATS extractors keep the date with its
-   own employer instead of detaching the right column (canon() ignores the middot) */
 .crow, .trow { break-after: avoid; }
 .crow { margin-top: 1.2mm; }
 .crow .c { font-weight: bold; }
 .crow .loc, .trow .d { color: #444; font-size: 8.6pt; }
-.crow .loc::before, .trow .d::before { content: "·"; margin: 0 0.45em; color: #999; }
 .trow .t { font-style: italic; }
 .b { padding-left: 4mm; text-indent: -2.6mm; }
 .b .m { color: #666; }
@@ -112,7 +108,6 @@ h2 { font-size: 1.0909em; letter-spacing: 0; border-bottom: 1px solid #000;
                line-height: 1.15; }
 .crow { margin-top: 0; }
 .trow { margin: 0; }
-.crow .loc::before, .trow .d::before { content: none; }
 .crow .loc { font-size: 0.909em; font-weight: bold; color: #666666; white-space: nowrap; }
 .trow .t { font-weight: bold; font-style: normal; }
 .job > .crow + p.body:not(.deg) { font-weight: bold; }
@@ -215,7 +210,8 @@ export function twoCol(line: string): string[] | null {
   return parts.length === 2 ? parts : null;
 }
 
-const PROSE = new Set(["SUMMARY", "OBJECTIVE"]);  // prose sections wrap without indent
+const PROSE = new Set(["SUMMARY", "OBJECTIVE", "PROFIL"]);  // prose sections wrap without indent
+const EDUCATION = new Set(["EDUCATION", "PENDIDIKAN"]);
 
 const TITLE_WORDS = new Map([["id", "ID"], ["en", "EN"], ["onepager", "One-Pager"]]);
 
@@ -305,9 +301,9 @@ export function toHtml(txt: string, stem: string): string {
         closeJob();
         out.push('<div class="job">');
         jobOpen = true;
-        eduDeg = section === "EDUCATION";  // a degree line without a date column still renders italic
+        eduDeg = EDUCATION.has(section!);  // a degree line without a date column still renders italic
       }
-      const edu = cls[0] === "trow" && section === "EDUCATION" ? " edu" : "";  // degree line is italic
+      const edu = cls[0] === "trow" && EDUCATION.has(section!) ? " edu" : "";  // degree line is italic
       if (cls[0] === "trow") eduDeg = false;  // a dated degree row is the degree line itself
       out.push(`<div class="${cls[0]}${edu}"><span class="${cls[1]}">${e(cols[0])}</span>`
         + `<span class="${cls[2]}">${e(cols[1])}</span></div>`);
@@ -354,7 +350,6 @@ export function canon(s: string): string {
   s = s.replace(/^\s*- /gm, " ");   // txt bullet markers
   s = s.replaceAll("•", " ");       // rendered bullet glyphs
   s = s.replaceAll("●", " ");
-  s = s.replaceAll("·", " ");       // job-header separator (CSS ::before, absent from the .txt)
   return s.replace(/\s+/g, "");     // wording only: drop all whitespace
 }
 
@@ -393,7 +388,7 @@ export function selftest(): void {
   assert(toHtml(src, "consulting-onepager-id-v9.9").includes("<html lang='id'>"), "id lang");
   assert(canon("- a  b\nc") === canon("• a b c") && canon("ab") !== canon("ac"), "canon");
   assert(canon("- a  b\nc") === canon("● a b c"), "reference bullet glyph ignored in verify");
-  assert(canon("Bank·Jakarta") === canon("Bank Jakarta"), "header separator middot ignored in verify");
+  assert(canon("Bank·Jakarta") !== canon("Bank Jakarta"), "a middot in the .txt counts as wording");
   assert(canon(visibleText("NAME\nemail <a@b.com> • GitHub <github.com/x>\n\nSUMMARY\nP <kept>\n"))
     === canon("NAME\nemail • GitHub\n\nSUMMARY\nP <kept>\n"), "link targets dropped in the header only");
   assert(canon("a <b>") !== canon("a"), "body angle brackets still count as wording");
@@ -443,6 +438,14 @@ export function selftest(): void {
     "resume-v9.9-test");
   assert(dated.includes('<div class="trow edu">') && dated.includes('<p class="body">Activities: none</p>'),
     "a dated degree row does not italicize the line after it");
+  const undated = toHtml("NAME\nX <a@b.com>\n\nEXPERIENCE\nFIRM    Present\nSoftware Engineer\n- x\n", "resume-onepager-v9.9");
+  assert(undated.includes('<span class="loc">Present</span></div><p class="body">Software Engineer</p>')
+    && undated.includes(".job > .crow + p.body:not(.deg) { font-weight: bold; }"),
+    "an undated role right below its company header is bold");
+  const idDoc = toHtml("NAME\nX <a@b.com>\n\nPROFIL\nBaris satu;\nJakarta (UTC+7)\n\nPENDIDIKAN\nUNIV    KOTA, ID\n"
+    + "Sarjana    Mar 2016 – Mei 2020\n", "resume-onepager-id-v9.9");
+  assert(idDoc.includes('<p class="body">Baris satu; Jakarta (UTC+7)</p>') && idDoc.includes('<div class="trow edu">'),
+    "Indonesian section labels: PROFIL wraps as prose, the PENDIDIKAN degree line is italic");
   const compounds = toHtml(src.replace("- bullet one", "- field-level RBAC; github.com/x/rate-limiter"), "resume-v9.9-test");
   assert(compounds.includes('<span class="nowrap">field-level</span>'), "literal hyphen survives a line wrap");
   assert(compounds.includes('<a href="https://github.com/x/rate-limiter">github.com/x/rate-limiter</a>'),
@@ -494,7 +497,7 @@ async function main(): Promise<void> {
     );
     const stderr = await new Response(proc.stderr).text();
     await proc.exited;
-    if (proc.exitCode === null) fail("FAIL Chrome timed out after 120s");
+    if (proc.exitCode === null) fail(`FAIL Chrome killed by ${proc.signalCode} (the 120s timeout sends SIGTERM): ${stderr.slice(-500)}`);
     if (proc.exitCode !== 0) fail(`FAIL Chrome exited ${proc.exitCode}: ${stderr.slice(-500)}`);
     if (!existsSync(tmpPath)) fail("FAIL Chrome produced no PDF (exit 0, nothing written)");
     const bytes = new Uint8Array(await Bun.file(tmpPath).arrayBuffer());
