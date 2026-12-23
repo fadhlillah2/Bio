@@ -1,6 +1,7 @@
 // Run: bun scripts/mario-campaign-selftest.ts — labelled fixtures are not a full-play proof.
 import assert from "node:assert/strict";
-import {createEnemy,moveActor} from "../src/lib/mario/enemies.js";
+import {createEnemy,moveActor,starImmune} from "../src/lib/mario/enemies.js";
+import {renderGame} from "../src/lib/mario/graphics.js";
 import {createWorld} from "../src/lib/mario/world.js";
 import {getLevel} from "../src/lib/mario/levels.js";
 import { createGame, startGame, restartGame, stepGame } from "../src/lib/mario/engine.js";
@@ -758,6 +759,22 @@ test("ordinary small8-2 entry traverses the first staircase without state grants
     assert.equal(g.player.invincible,0);
   }
   assert.equal(g.frame,244);assert.equal(g.player.x,481.115234375);assert.equal(g.player.y,108.9375);
+});
+test("every enemy type and its defeat effect are drawn",()=>{
+  let fills=0;
+  const ctx:any=new Proxy({},{get:(_,key)=>key==="fillRect"?()=>{fills++;}:()=>{},set:()=>true});
+  const count=(g:any)=>{fills=0;renderGame(ctx,g);return fills;};
+  for(const type of ["goomba","koopa","shell","beetle","spiny","piranha","hammerbro","lakitu","blooper","cheepcheep","bulletbill","bowser","podoboo"]) {
+    const g=arena(),empty=count(g),e:any=createEnemy({type,x:128,y:160});
+    if(type==="podoboo")e.phase="jump";
+    g.enemies=[e];assert.ok(count(g)>empty,type+" alive");
+    if(starImmune(e))continue;
+    Object.assign(g.player,{x:130,y:168,invincible:100});tick(g);
+    const effect=g.effects.find((f:any)=>f.type===type);
+    assert.ok(effect,type+" defeat creates its effect");
+    const after=count({...g,enemies:[],effects:[]});
+    assert.ok(count({...g,enemies:[],effects:[effect]})>after,type+" defeat effect");
+  }
 });
 console.log(`Mario campaign selftest: ${passed} passed, ${failed} failed (fixtures; full-flow separate)`);
 if(failed) process.exitCode=1;

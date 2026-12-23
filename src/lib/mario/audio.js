@@ -69,7 +69,7 @@ const SFX = {
 
 export function createAudio() {
   let context = null, master = null, noise = null;
-  let destroyed = false, muted = false, unlocked = false, pendingUnlock = null;
+  let destroyed = false, muted = false, unlocked = false;
   let latest = null, seenGame = null, seenFrame = null, seenEvents = null;
   let track = null, trackName = null, origin = 0, index = 0, cycle = 0, finished = false;
   let lastCue = null;
@@ -205,30 +205,25 @@ export function createAudio() {
 
   async function unlock() {
     if (destroyed) return false;
-    if (pendingUnlock) return pendingUnlock;
     const AudioContext = globalThis.AudioContext || globalThis.webkitAudioContext;
     if (!AudioContext) return false;
-    if (!context) {
-      context = new AudioContext();
-      master = context.createGain();
-      master.gain.value = muted ? 0 : .7;
-      master.connect(context.destination);
-    }
-    const target = context;
-    pendingUnlock = (async () => {
-      try {
-        await (target.state === 'suspended' ? target.resume() : Promise.resolve());
-        if (destroyed || target !== context || target.state === 'closed') return false;
-        unlocked = true;
-        if (latest && !muted) sync(latest);
-        return true;
-      } catch {
-        return false;
-      } finally {
-        pendingUnlock = null;
+    try {
+      if (!context) {
+        context = new AudioContext();
+        master = context.createGain();
+        master.gain.value = muted ? 0 : .7;
+        master.connect(context.destination);
       }
-    })();
-    return pendingUnlock;
+      const target = context;
+      // A resume() outside a user activation never settles, so every gesture must ask again.
+      await (target.state !== 'running' ? target.resume() : Promise.resolve());
+      if (destroyed || target !== context || target.state === 'closed') return false;
+      unlocked = true;
+      if (latest && !muted) sync(latest);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   function setMuted(value) {

@@ -278,38 +278,6 @@ const SCENERY = {
     '.aaaak..','.aaaak..','.kaakb..','..kkb...',
   ]),
 
-  hill: pattern([
-    '................................................................................','................................................................................','................................................................................','................................................................................',
-    '................................................................................','................................................................................','................................................................................','................................................................................',
-    '................................................................................','................................................................................','................................................................................','................................................................................',
-    '................................................................................','.....................................kkkkkk.....................................','..................................kkkggggggkkk..................................','................................kkggggggggggggkk................................',
-    '...............................kgggggggggggggkggk...............................','..............................kgggggggggggggkkkggk..............................','.............................kggggggggggggggkkkgggk.............................','............................kgggggggggggggggkkkggggk............................',
-    '...........................kgggggggggggggkkgkkkgggggk...........................','..........................kggggggggggggggkkggkgggggggk..........................','.........................kgggggggggggggggkkgggggggggggk.........................','........................kggggggggggggggggkkggggggggggggk........................',
-    '.......................kggggggggggggggggggggggggggggggggk.......................','......................kggggggggggggggggggggggggggggggggggk......................','.....................kggggggggggggggggggggggggggggggggggggk.....................','....................kggggggggggggggggggggggggggggggggggggggk....................',
-    '...................kggggggggggggggggggggggggggggggggggggggggk...................','..................kggggggggggggggggggggggggggggggggggggggggggk..................','.................kggggggggggggggggggggggggggggggggggggggggggggk.................','................kggggggggggggggggggggggggggggggggggggggggggggggk................',
-    '...............kgggggggggggggkgggggggggggggggggggggggkggggggggggk...............','..............kgggggggggggggkkkgggggggggggggggggggggkkkggggggggggk..............','.............kggggggggggggggkkkgggggggggggggggggggggkkkgggggggggggk.............','............kgggggggggggggggkkkgggggggggggggggggggggkkkggggggggggggk............',
-    '...........kgggggggggggggkkgkkkggggggggggggggggggkkgkkkgggggggggggggk...........','..........kggggggggggggggkkggkgggggggggggggggggggkkggkgggggggggggggggk..........','.........kgggggggggggggggkkggggggggggggggggggggggkkgggggggggggggggggggk.........','........kggggggggggggggggkkggggggggggggggggggggggkkggggggggggggggggggggk........',
-    '.......kggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggk.......','......kggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggk......','.....kggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggk.....','....kggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggk....',
-    '...kggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggk...','..kggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggk..','.kggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggk.','kggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggk',
-  ]),
-  smallHill: pattern([
-    '................................................','................................................','................................................','................................................',
-    '................................................','................................................','................................................','................................................',
-    '................................................','................................................','................................................','................................................',
-    '................................................','.....................kkkkkk.....................','..................kkkggggggkkk..................','................kkggggggggggggkk................',
-    '...............kgggggggggggggkggk...............','..............kgggggggggggggkkkggk..............','.............kggggggggggggggkkkgggk.............','............kgggggggggggggggkkkggggk............',
-    '...........kgggggggggggggkkgkkkgggggk...........','..........kggggggggggggggkkggkgggggggk..........','.........kgggggggggggggggkkgggggggggggk.........','........kggggggggggggggggkkggggggggggggk........',
-    '.......kggggggggggggggggggggggggggggggggk.......','......kggggggggggggggggggggggggggggggggggk......','.....kggggggggggggggggggggggggggggggggggggk.....','....kggggggggggggggggggggggggggggggggggggggk....',
-    '...kggggggggggggggggggggggggggggggggggggggggk...','..kggggggggggggggggggggggggggggggggggggggggggk..','.kggggggggggggggggggggggggggggggggggggggggggggk.','kggggggggggggggggggggggggggggggggggggggggggggggk',
-  ]),
-  cloudMiddle: pattern([
-    'kk............kk','wwk..........kww','wwwk.......kkwww','wwwk.k....kwwwww',
-    'wwwwkwk...kwwwww','wcwwwwwk..kwwwww','wwcwwwwk.kwwwccw','wwwwwwwkkwwwcwww',
-    'wwwwwwwwwwwwwwww','wwwwwwwwwwwwwwww','wwwwwwwwwwwwwwww','wwwwwwwwwwwwwwww',
-    'wwwwwwwwwwwwwwww','wwwwwwwwwwwwwwww','wwwwwwwwwwwwwwww','wwwwwwwwwwwwwwww',
-    'wcwwwwwwwwwwwwww','cwwwwwwwwcwwwwww','ccwwwwcwcccwwwcc','wcccccwwwwcccccc',
-    'wwcccwwwwwwwccww','wwwwwwwwkwwwwwwk','kkwwwwkk.kkwwwk.','..kkkk.....kkk..',
-  ]),
   bushLeft: pattern([
     '..............kk','.............kll','...........kklll','..........klllll',
     '..........klllll','..........klllll','.........klllggl','........klllglll',
@@ -398,29 +366,9 @@ const CASTLE_TILES = [
 const CASTLE_LAYOUT = [[-1, 0, 0, 0, -1], [-1, 1, 2, 3, -1], [0, 4, 4, 4, 0], [2, 2, 5, 2, 2], [2, 2, 6, 2, 2]];
 
 const GLYPHS = {
-  '0':['011110','110011','110111','111011','110011','110011','011110'],
-  '1':['001100','011100','001100','001100','001100','001100','111111'],
-  '2':['011110','110011','000011','001110','011000','110000','111111'],
-  '3':['011110','110011','000011','001110','000011','110011','011110'],
-  '4':['000110','001110','011110','110110','111111','000110','000110'],
-  '5':['111111','110000','111110','000011','000011','110011','011110'],
   '6':['001110','011000','110000','111110','110011','110011','011110'],
   '7':['111111','110011','000110','001100','011000','011000','011000'],
-  '8':['011110','110011','110011','011110','110011','110011','011110'],
   '9':['011110','110011','110011','011111','000011','000110','011100'],
-  A:['001100','011110','110011','110011','111111','110011','110011'],
-  C:['011110','110011','110000','110000','110000','110011','011110'],
-  D:['111100','110110','110011','110011','110011','110110','111100'],
-  E:['111111','110000','110000','111110','110000','110000','111111'],
-  I:['111111','001100','001100','001100','001100','001100','111111'],
-  L:['110000','110000','110000','110000','110000','110000','111111'],
-  M:['110011','111111','111111','110011','110011','110011','110011'],
-  O:['011110','110011','110011','110011','110011','110011','011110'],
-  R:['111110','110011','110011','111110','111100','110110','110011'],
-  T:['111111','001100','001100','001100','001100','001100','001100'],
-  W:['110011','110011','110011','110011','111111','111111','110011'],
-  X:['000000','110011','011110','001100','011110','110011','000000'],
-  '-':['000000','000000','000000','111111','000000','000000','000000'],
 };
 const FONT = Object.fromEntries(Object.entries(GLYPHS).map(([key, rows]) => [key, pattern(rows.map(r => r.replaceAll('0', '.').replaceAll('1', 'w')))]));
 
@@ -521,11 +469,11 @@ function sceneryPalette(game) {
   return COLORS.scenery;
 }
 
-function draw(ctx, sprite, x, y, palette, flip = false, scale = 1) {
+function draw(ctx, sprite, x, y, palette, flip = false) {
   x = Math.floor(x); y = Math.floor(y);
   for (const [sx, sy, width, key] of sprite.spans) {
     ctx.fillStyle = palette[key] || '#000000';
-    ctx.fillRect(x + (flip ? sprite.w - sx - width : sx) * scale, y + sy * scale, width * scale, scale);
+    ctx.fillRect(x + (flip ? sprite.w - sx - width : sx), y + sy, width, 1);
   }
 }
 
@@ -533,32 +481,6 @@ function text(ctx, value, x, y) {
   for (const letter of String(value).toUpperCase()) {
     if (FONT[letter]) draw(ctx, FONT[letter], x, y, COLORS.mario);
     x += 8;
-  }
-}
-
-function scenery(ctx, game, camera) {
-  if (game.world.scenery) return;
-  const theme = themeOf(game);
-  if (theme !== 'overworld' && theme !== 'sky') return;
-  const palette = sceneryPalette(game);
-  for (let section = Math.floor((camera - 192) / 768); section <= Math.floor((camera + WIDTH) / 768); section++) {
-    const base = section * 768 - camera;
-    if (theme === 'overworld') {
-      draw(ctx, SCENERY.hill, base, 160, palette);
-      draw(ctx, SCENERY.smallHill, base + 256, 176, palette);
-    }
-    for (const [offset, y, count] of [[136, 48, 1], [312, 32, 1], [440, 48, 3], [584, 32, 2]]) {
-      ctx.save(); ctx.beginPath(); ctx.rect(base + offset, y, 16, 24); ctx.clip();
-      draw(ctx, SPRITES.cloud, base + offset, y, palette); ctx.restore();
-      for (let i = 1; i < count; i++) draw(ctx, SCENERY.cloudMiddle, base + offset + i * 16, y, palette);
-      ctx.save(); ctx.beginPath(); ctx.rect(base + offset + count * 16, y, 16, 24); ctx.clip();
-      draw(ctx, SPRITES.cloud, base + offset + (count - 1) * 16, y, palette); ctx.restore();
-    }
-    if (theme === 'overworld') for (const [offset, count] of [[184, 3], [376, 1], [664, 2]]) {
-      draw(ctx, SCENERY.bushLeft, base + offset, 192, palette);
-      for (let i = 1; i < count; i++) draw(ctx, SCENERY.bushMiddle, base + offset + i * 16, 192, palette);
-      draw(ctx, SCENERY.bushRight, base + offset + count * 16, 192, palette);
-    }
   }
 }
 
@@ -617,7 +539,7 @@ function terrain(ctx, game, camera, foreground) {
       const x = Math.floor(tile.x - camera), y = Math.floor(tile.y);
       ctx.fillStyle = COLORS.scenery.l; ctx.fillRect(x + 7, y + 16, 2, Math.max(0, tile.h - 16));
       draw(ctx, SCENERY.flagCap, x, y + 8, COLORS.scenery);
-      const fy = Math.floor(game.finish?.flagY ?? tile.flagY ?? game.flagY ?? y + 16);
+      const fy = Math.floor(game.finish?.flagY ?? y + 16);
       draw(ctx, SCENERY.flag, x - 8, fy, COLORS.scenery);
       continue;
     }
@@ -691,11 +613,10 @@ function actors(ctx, game, camera) {
   }
   for (const enemy of game.enemies) {
     if (enemy.type === 'podoboo' && enemy.phase !== 'jump') continue;
-    if (!enemy.alive && !enemy.squashed && !(enemy.squashTimer > 0)) continue;
+    if (!enemy.alive) continue;
     if (enemy.x + enemy.w < camera || enemy.x > camera + WIDTH) continue;
-    const squashed = enemy.squashed || enemy.squashTimer > 0;
-    const walking = enemy.alive && !squashed && Math.floor(game.frame / 8) % 2 === 1;
-    const name = squashed ? 'squashed' : walking && ['goomba', 'koopa'].includes(enemy.type) ? enemy.type + 'Step' : enemy.type;
+    const walking = Math.floor(game.frame / 8) % 2 === 1;
+    const name = walking && ['goomba', 'koopa'].includes(enemy.type) ? enemy.type + 'Step' : enemy.type;
     const sprite = enemy.type === 'shell' && enemy.shellType === 'beetle' ? CAMPAIGN.beetleShell
       : CAMPAIGN[enemy.type + (walking ? 1 : 0)] || SPRITES[name];
     if (!sprite) continue;
@@ -731,21 +652,20 @@ function actors(ctx, game, camera) {
 function effects(ctx, game, camera) {
   for (const effect of game.effects) {
     const x = Math.floor(effect.x - camera), y = Math.floor(effect.y);
-    if (effect.type === 'score' || effect.type === 'text') text(ctx, effect.text ?? effect.value ?? '', x, y);
+    if (effect.type === 'score') text(ctx, effect.value, x, y);
     else if (effect.type === 'coin') draw(ctx, SPRITES.coin, x, y, { ...COLORS.actor, c: themeOf(game) === 'underground' ? '#008088' : '#000000' });
-    else if (effect.type === 'brick' || effect.type === 'debris' || effect.type === 'break') {
+    else if (effect.type === 'brick') {
       ctx.fillStyle = '#c84c0c'; ctx.fillRect(x, y, 6, 6);
       ctx.fillStyle = '#fca044'; ctx.fillRect(x, y, 5, 1);
       ctx.fillStyle = '#000000'; ctx.fillRect(x + 5, y + 1, 1, 5);
-    } else if (['goomba', 'koopa', 'shell'].includes(effect.type)) {
-      const sprite = effect.flattened ? SPRITES.squashed : SPRITES[effect.type];
+    } else if (SPRITES[effect.type] || CAMPAIGN[effect.type + '0']) {
+      const sprite = effect.flattened ? SPRITES.squashed : CAMPAIGN[effect.type + '0'] || SPRITES[effect.type];
       ctx.save();
       if (effect.flipped) { ctx.translate(x, y + sprite.h); ctx.scale(1, -1); }
       draw(ctx, sprite, effect.flipped ? 0 : x, effect.flipped ? 0 : y,
-        effect.type === 'goomba' ? COLORS.enemy : COLORS.actor);
+        CAMPAIGN[effect.type + '0'] ? CAMPAIGN_PALETTE : effect.type === 'goomba' ? COLORS.enemy : COLORS.actor);
       ctx.restore();
-    } else if (effect.type === 'squashed') draw(ctx, SPRITES.squashed, x, y, COLORS.enemy);
-    else if (effect.type === 'firework' || effect.type === 'explosion') {
+    } else if (effect.type === 'firework' || effect.type === 'explosion') {
       const radius = 3 + game.frame % 4;
       ctx.fillStyle = game.frame % 2 ? '#fcfcfc' : '#fca044';
       for (let d = -1; d <= 1; d++) for (let e = -1; e <= 1; e++)
@@ -825,8 +745,6 @@ function decorations(ctx, game, camera) {
 
 function mechanisms(ctx, game, camera) {
   for (const platform of game.world.platforms || []) {
-    if (Number.isFinite(platform.ropeY)) repeat(ctx, CAMPAIGN.rope,
-      { x: platform.x + platform.w / 2 - 2, y: platform.ropeY, w: 4, h: Math.max(0, platform.y - platform.ropeY) }, camera, CAMPAIGN_PALETTE);
     repeat(ctx, CAMPAIGN.platform, platform, camera, CAMPAIGN_PALETTE);
   }
   for (const vine of game.vines || []) repeat(ctx, CAMPAIGN.vine, vine, camera, CAMPAIGN_PALETTE);
@@ -872,7 +790,6 @@ export function renderGame(ctx, game) {
     ? '#000000' : theme === 'underwater' ? '#2038ec' : '#5c94fc';
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   const camera = Math.floor(game.cameraX);
-  scenery(ctx, game, camera);
   decorations(ctx, game, camera);
   terrain(ctx, game, camera, false);
   mechanisms(ctx, game, camera);

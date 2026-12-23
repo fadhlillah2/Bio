@@ -36,7 +36,8 @@ export function mountMario(root, { onState = () => {} } = {}) {
       lives: game.lives, time: Math.ceil(game.time), levelId: game.levelId, area: game.world.theme,
       finish: game.finish ? { kind: game.finish.kind, phase: game.finish.phase, message: [...finishMessage] } : null };
     const serialized = JSON.stringify(state);
-    if (serialized !== lastState) { lastState = serialized; onState(state); }
+    if (serialized === lastState) return;
+    lastState = serialized; onState(state);
     root.dataset.status = game.status;
     root.dataset.paused = String(paused);
     root.dataset.level = game.levelId;
@@ -80,6 +81,7 @@ export function mountMario(root, { onState = () => {} } = {}) {
   function resetClock() { previous = null; accumulator = 0; }
   function start() {
     if (destroyed || document.hidden) return;
+    if (running()) return;
     clearHeld(); resetClock();
     if (game.status === "won" || game.status === "gameover") { audio.stop(); restartGame(game); }
     else startGame(game);
@@ -148,7 +150,11 @@ export function mountMario(root, { onState = () => {} } = {}) {
   const actions = { start, pause: togglePause, restart, mute: toggleMute };
   for (const button of root.querySelectorAll("[data-action]")) {
     const action = actions[button.dataset.action];
-    if (action) listen(button, "click", () => { unlock(); action(); });
+    if (action) listen(button, "click", event => {
+      unlock(); action();
+      // Keyboard activation has detail 0 and keeps its focus position.
+      if (event.detail && running()) canvas.focus({ preventScroll: true });
+    });
   }
   function resize() {
     const { width, height } = canvas.parentElement.getBoundingClientRect();
