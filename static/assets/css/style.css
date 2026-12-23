@@ -401,6 +401,8 @@ html.js [data-reveal-children].is-in > :nth-child(6) { transition-delay: 275ms; 
 html.js [data-reveal-children].is-in > :nth-child(7) { transition-delay: 330ms; }
 html.js [data-reveal-children].is-in > :nth-child(8) { transition-delay: 385ms; }
 html.js [data-reveal-children].is-in > :nth-child(n + 9) { transition-delay: 440ms; }
+/* a leftover stagger delay restarts on every pointer move, freezing the card tilt */
+html.js [data-reveal-children].is-in > :hover { transition-delay: 0s; }
 
 @media (prefers-reduced-motion: reduce) {
   html.js [data-reveal],
@@ -1632,10 +1634,6 @@ section {
   color: var(--bright);
 }
 
-.about-close {
-  color: var(--text);
-}
-
 @media (max-width: 860px) {
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2240,9 +2238,9 @@ section {
   background: var(--line);
 }
 
-/* The stack should read as nine competence areas, not 44 keywords: the group
-   labels carry the weight and the chips recede. The AI/LLM group keeps a solid
-   chip — it is half the positioning and earns the one focal point here. */
+/* The stack should read as nine competence areas, not a list of keywords: the
+   group labels carry the weight and the chips recede. The lead group (Backend)
+   keeps a solid chip: the one focal point here. */
 .stack-grid .tag-row li {
   background: transparent;
   color: var(--text);
@@ -3333,7 +3331,7 @@ html:not(.js) .look-switch {
 
 .chat-form input:focus-visible {
   border-color: var(--term-accent);
-  outline: none;
+  outline: 2px solid transparent; /* forced-colors paints it; the border alone vanishes there */
 }
 
 .chat-send {
@@ -3437,11 +3435,13 @@ html:not(.js) .look-switch {
      the printout. Two mechanisms: older engines hide the slot with display,
      Chrome 131+ hides it with content-visibility on ::details-content. */
   .early-practice > *:not(summary),
-  .experience-card > *:not(summary) {
+  .experience-card > *:not(summary),
+  .contact-prompts details > *:not(summary) {
     display: block !important;
   }
   .early-practice::details-content,
-  .experience-card::details-content {
+  .experience-card::details-content,
+  .contact-prompts details::details-content {
     content-visibility: visible;
   }
   .tl-role,

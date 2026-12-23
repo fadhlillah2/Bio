@@ -1,4 +1,4 @@
-/** Print and mobile-menu regressions. Run: bun scripts/frontend-regression.ts (native Chrome required). */
+/** Print, mobile-menu and contact-form regressions. Run: bun scripts/frontend-regression.ts (native Chrome required). */
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -89,8 +89,37 @@ try {
         'contact redirect status ' + (query || '(no query)'));
       cleanupQuery();
     }
-    const report = document.createElement('pre'); report.id = 'report';
-    report.textContent = JSON.stringify(results); document.body.append(report);
+    const err = document.createElement('div'); err.id = 'contact-error';
+    const form = document.createElement('form'); form.className = 'contact-form';
+    form.innerHTML = '<input name="message"><button type="submit">Send</button>';
+    document.body.append(err, form);
+    const [message, send] = form.elements;
+    const reply = success => () => Promise.resolve({ok: true, json: () => Promise.resolve({success})});
+    (async () => {
+      history.replaceState(null, '', location.pathname);
+      for (const [label, fetchStub, delivered] of [['success "true"', reply('true'), true],
+        ['success "false"', reply('false'), false],
+        ['HTTP 500', () => Promise.resolve({ok: false, status: 500, json: () => Promise.resolve({success: 'true'})}), false],
+        ['network failure', () => Promise.reject(new TypeError('Failed to fetch')), false]]) {
+        window.fetch = fetchStub;
+        sent.textContent = ''; message.value = 'hello';
+        const cleanupForm = enhance();
+        const event = new SubmitEvent('submit', {bubbles: true, cancelable: true});
+        form.dispatchEvent(event);
+        check(event.defaultPrevented && send.disabled, 'contact form ' + label + ': submits in page');
+        // Microtasks only: --dump-dom may serialize the page before any later task runs.
+        for (let i = 0; i < 100 && send.disabled; i++) await null;
+        check(!send.disabled, 'contact form ' + label + ': button is released');
+        check((sent.textContent === 'Your message has been sent. Thank you!') === delivered
+          && (sent.textContent === '') === !delivered, 'contact form ' + label + ': status text');
+        check(err.textContent.startsWith('Sending failed') === !delivered
+          && (err.textContent === '') === delivered, 'contact form ' + label + ': error text');
+        check(message.value === (delivered ? '' : 'hello'), 'contact form ' + label + ': message field');
+        cleanupForm();
+      }
+      const report = document.createElement('pre'); report.id = 'report';
+      report.textContent = JSON.stringify(results); document.body.append(report);
+    })();
   `);
   const bundled = await Bun.build({ entrypoints: [entry], target: "browser", format: "iife" });
   if (!bundled.success) throw new Error(String(bundled.logs));

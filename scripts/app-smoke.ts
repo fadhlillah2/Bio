@@ -201,6 +201,8 @@ try {
   await send("Page.navigate", { url: origin + "/Bio/" });
   await wait("!!document.querySelector('.hero[data-sky]')");
   await check("innerWidth === 390 && scrollY === 0", "home hydrates at mobile viewport before scroll");
+  await check("dispatchEvent(new PromiseRejectionEvent('unhandledrejection', { promise: Promise.resolve() })) && document.documentElement.classList.contains('js')",
+    "a stray rejection after mount keeps the js class");
   // Floating controls must not sit on the hero buttons at first paint; the look buttons move into the drawer.
   const heroCovered = `(() => { const fixed = [...document.querySelectorAll('.look-switch, .fab, .chat-fab')]
       .filter(e => { const s = getComputedStyle(e); return s.display !== 'none' && s.visibility === 'visible' && +s.opacity > 0; })
