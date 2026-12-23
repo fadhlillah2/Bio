@@ -20,6 +20,11 @@ node_modules/
 build/
 bun-*.log
 
+# Local secrets and Wrangler state
+.env*
+.dev.vars*
+.wrangler/
+
 # staged by `bun run cv` so SvelteKit publishes only current distributable CV files
 static/cv/
 

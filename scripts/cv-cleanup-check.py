@@ -75,6 +75,13 @@ def check():
         assert pdf.read_bytes().startswith(b"%PDF-")
         assert not any(path.exists() for path in temporary), "successful run left temporary files"
 
+        src.write_bytes(current.read_bytes() + b"\nUNSOURCED TEXT\n")
+        pdf.write_bytes(b"original PDF")
+        result = subprocess.run([shutil.which("bun"), str(ROOT / "cv/build-pdf.ts"), str(src), "01"],
+                                env=env, capture_output=True, text=True, timeout=15)
+        assert result.returncode != 0 and "FAIL wording mismatch" in result.stderr, result.stdout + result.stderr
+        verify("Bun wording mismatch")
+
         # Python's failure branches run before PDF parsing; stub only the unavailable imports.
         module = runpy.run_path(str(ROOT / "cv/build-pdf.py"), run_name="cleanup_check")
         main = module["main"]
@@ -107,7 +114,7 @@ def check():
         finally:
             subprocess.run = original_run
     assert not failures, "\n".join(failures)
-    print("CV checks OK: positive max_pages; Bun render/verification/no-PDF failure and success; Python render failure/timeout/no-PDF; original PDFs preserved on failure")
+    print("CV checks OK: positive max_pages; Bun render/verification/wording/no-PDF failure and success; Python render failure/timeout/no-PDF; original PDFs preserved on failure")
 
 
 if __name__ == "__main__":

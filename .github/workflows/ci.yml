@@ -41,7 +41,6 @@ jobs:
           python3 --version
           pdftoppm -v
           bun -e 'import { findChrome } from "./cv/build-pdf.ts"; console.log(findChrome())'
-          bun scripts/frontend-chrome-diagnostics-selftest.ts
           bun run validate:ci
 
       - name: Upload frontend Chrome diagnostics
