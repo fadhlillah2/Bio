@@ -89,7 +89,8 @@ skills label from its values. No text is lost and `-raw`/`-layout`/`unpdf` are a
 wording check runs on `unpdf`; the old inline `COMPANY · LOCATION` was clean in all four modes and
 was traded away for the reference's flush-right column. Resume PDFs use a centred name and contact
 line, underlined section rules, hanging `●` bullets, a fixed-width skills label column, and unbroken
-URLs and hyphenated terms to preserve extraction order and spelling. The full resume keeps each
+URLs and hyphenated terms to preserve extraction order and spelling. A skills label, padding
+included, may take at most 13 characters before its ` : `; a longer one falls out of the label column. The full resume keeps each
 company or project group together, allowing long experience entries to break between project groups.
 Consulting one-pagers (detected by filename) keep their own Arial page-fill profile, untouched by
 the resume look. The Bun implementation uses `unpdf` for text extraction and `pdf-lib` for metadata;
@@ -104,7 +105,7 @@ python3 cv/build-pdf.py --selftest  # independent parser oracle; no pypdf needed
 
 Layout refresh (2026-09-14): both resume artifacts follow the user's own Google Docs resume export
 (`img/Resume-Fadhlillah-7.1 (6).pdf`, local-only) — A4 with 36 pt top/bottom and 43 pt side margins,
-Times New Roman (Liberation Serif locally) on a 1.35 line, a centred name at 1.45 em over a centred
+Times New Roman (Liberation Serif when it is not installed) on a 1.35 line, a centred name at 1.45 em over a centred
 contact line whose link labels are #1155cc and underlined, 1.09 em underlined section headings,
 0.91 em bold grey locations flush right, bold-italic degree lines in EDUCATION, `●` bullets hanging
 at 1.6/3.3 em, and a skills label column 6.5 em wide so every colon lines up. The reference sets
@@ -163,8 +164,7 @@ longer in the tree (see [Archive](#archive)).
   AWS/DevOps security engagement (leaked-credential purge, gitleaks CI, migration-drift gate,
   staging env + GitHub Actions→ECR pipeline), and docs (1,260-line bilingual API reference,
   38+23-request Postman collections, 987-line runbooks). Every metric was code/git-verified in the
-  FOX repo by a 6-agent audit (2026-07-18) — planned-only items (AWS SSM/KMS/OIDC/rotation) and
-  teammates' work (toolbox, inventory FE, tenant customizations) deliberately excluded.
+  FOX repo by a 6-agent audit (2026-07-18).
 - **v8.4** — full LinkedIn mirror (2 pages; adds expert-advisor-mt-5, confirmed on LinkedIn
   2026-07-12; in-place contact tweaks 2026-07-12/18).
 - **v8.3** — first full-mirror release (2 pages, ATS-hardened template).
@@ -344,7 +344,7 @@ being a newer edition of the same thing).
 Everything older was pruned from the tree 2026-08-17 (24 versions → 9; still in Git history if ever
 needed). The [Changelog](#changelog) above remains the complete record.
 
-Removed from the tracked/public tree 2026-07-10 (still in Git history if ever needed):
+Removed from the tracked/public tree 2026-07-10:
 `linkedin-profile-v1.pdf/.txt` (raw export — contained the mobile number),
 `linkedin-profile-v2.txt` and `v3.txt` (private editing drafts with strategy
 notes — must never be publicly served), `linkedin-profile-v4.txt` (the SoT
@@ -366,7 +366,7 @@ artifact.
   `build-pdf.py` remains the independent reference oracle.
 - Anti-fabrication: every metric stands alone exactly as sourced; never merge separate metrics
   into one composite claim, never use a stronger verb than the source.
-- **FOX metrics carry the date of their recount.** `resume-v8.10` / `resume-onepager-v1.13`
+- **FOX metrics carry the date of their recount.** The full resume
   refreshed them on 2026-09-20 against FOX HEAD `6709928a9` (2026-09-18): data models 24, email
   notification flows 17, Safety Hub tests 313 — every count scoped to the user's authors via
   `git blame` (teammates' tests and flows excluded). Recheck on each bump and keep the recount
