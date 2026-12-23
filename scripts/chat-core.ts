@@ -123,7 +123,13 @@ export async function replyWasOurs(reply: string, tag: unknown, key: CryptoKey):
  * never matched above MAX_CHARS: long answers silently lost their turn, and the assistant was
  * then told to deny having said what it had just said.
  */
-export const clampReply = (reply: string) => reply.slice(0, MAX_CHARS);
+export function clampReply(reply: string): string {
+  if (reply.length <= MAX_CHARS) return reply;
+  // Whitespace must follow the mark, so "99.5%" and "Node.js" stay whole; "2. " opening a line is a list marker.
+  const end = [...reply.slice(0, MAX_CHARS - 1).matchAll(/(?<!^\s*\d+)[.!?](?=\s)|\n/gm)].at(-1)?.index ?? -1;
+  const head = reply.slice(0, end + 1).trimEnd();
+  return head.length < MAX_CHARS / 2 ? reply.slice(0, MAX_CHARS) : `${head} …`;
+}
 
 /**
  * A short secret reads as protection while staying guessable — and a weak signing key can be

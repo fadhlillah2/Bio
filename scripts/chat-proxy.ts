@@ -356,6 +356,6 @@ if (import.meta.main) {
     }
   });
 
-  console.log(`chat proxy on http://127.0.0.1:${server.port} · model ${MODEL} · agent ${AGENT} (no tools)`);
+  console.log(`chat proxy on http://${HOST}:${server.port} · model ${MODEL} · agent ${AGENT} (no tools)`);
   console.log(`grounded on ${CV.replace(REPO + '/', '')} · open http://localhost:5173/Bio/ and the widget appears`);
 }

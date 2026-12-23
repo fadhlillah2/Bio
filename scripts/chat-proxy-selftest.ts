@@ -18,6 +18,7 @@ import {
   importSigningKey,
   isLoopback,
   needsToken,
+  MAX_BODY_BYTES,
   MAX_CHARS,
   normalizeTurns,
   numberEnv,
@@ -258,6 +259,15 @@ const roundTrip = await normalizeTurns(
 );
 assert.deepEqual(roundTrip.map((t) => t.role), ["user", "assistant", "user"], "a maximum-length reply still verifies as ours");
 
+// Cut mid-word or mid-number, a long answer can change what a metric claims.
+const sentence = `${"y".repeat(MAX_CHARS / 2)} He kept uptime at 99.5% with Node.js services.`;
+assert.equal(clampReply(`${sentence} ${"99.5%Node.js".repeat(200)}`), `${sentence} …`, "a long reply ends at its last whole sentence, never inside 99.5% or Node.js");
+const listed = clampReply(`${"y".repeat(MAX_CHARS - 10)}!\n2. ${"z".repeat(50)}`);
+assert.equal(listed, `${"y".repeat(MAX_CHARS - 10)}! …`, "a numbered-list marker is not a sentence end");
+const items = `${"- item without a full stop\n".repeat(60)}\n`;
+assert.equal(clampReply(items + "z".repeat(MAX_CHARS)), `${items.trimEnd()} …`, "a list without full stops ends at its last whole line");
+assert.equal(clampReply(`a.\n${"z".repeat(3000)}`), `a.\n${"z".repeat(MAX_CHARS - 3)}`, "a boundary in the first half is ignored rather than dropping most of the answer");
+
 // Both backends share one floor: a weak signing key can be recovered from the tag every reply returns.
 assert.throws(() => assertStrongSecret("CHAT_SIGNING_KEY", "x"), /at least 32 characters/, "a one-character secret is refused");
 assert.throws(() => assertStrongSecret("CHAT_TOKEN", "a".repeat(31)), /at least 32 characters/, "31 characters is still refused");
@@ -278,18 +288,13 @@ const workerEnv = (rateOk: boolean, seen: string[]) => ({
     async limit({ key }: { key: string }) { seen.push(`limit:${key}`); return { success: rateOk }; }
   }
 });
-const post = (body: string) =>
-  new Request("https://worker.test/chat", {
-    method: "POST",
-    headers: { "content-type": "application/json", origin: "https://example.test", "cf-connecting-ip": "9.9.9.9" },
-    body
-  });
 const postFrom = (ip: string, body: string) =>
   new Request("https://worker.test/chat", {
     method: "POST",
     headers: { "content-type": "application/json", origin: "https://example.test", "cf-connecting-ip": ip },
     body
   });
+const post = (body: string) => postFrom("9.9.9.9", body);
 
 const blocked: string[] = [];
 const limited = await worker.fetch(post('{"messages":[{"role":"user","content":"hi"}]}'), workerEnv(false, blocked) as never);
@@ -387,6 +392,38 @@ try {
   assert.equal(malformed.status, 400, "a malformed body is refused before any per-caller quota is spent");
   assert.equal(quotaPuts.length, putsBefore, "a malformed body is refused before any per-caller quota is spent");
   assert(!quotaPuts.some((k) => k.includes("7.7.7.7")), "a malformed body is refused before any per-caller quota is spent");
+
+  // Through worker.fetch on purpose: passing helper checks do not prove worker/chat.ts still calls them.
+  const openEnv = workerEnv(true, []);
+  const callsBefore = providerCalls.length;
+  const noOrigin = post(hi);
+  noOrigin.headers.delete("origin");
+  assert.equal((await worker.fetch(noOrigin, openEnv as never)).status, 403, "the worker refuses a request without an Origin header");
+  const noToken = await worker.fetch(post(hi), { ...openEnv, CHAT_TOKEN: "t".repeat(32) } as never);
+  assert.equal(noToken.status, 401, "the worker refuses a request without the configured token");
+  const daySpent = await worker.fetch(post(hi), {
+    ...openEnv,
+    CHAT_KV: { async get(key: string) { return key.startsWith("day:") ? "200" : null; }, async put() {} }
+  } as never);
+  assert.equal(daySpent.status, 503, "a spent global daily budget refuses every caller");
+  assert((await daySpent.json()).error.includes("daily limit"), "a spent global daily budget says so");
+  const oversized = JSON.stringify({ messages: [{ role: "user", content: "x".repeat(MAX_BODY_BYTES) }] });
+  assert.equal((await worker.fetch(post(oversized), openEnv as never)).status, 413, "a body over 128 KB is refused");
+  assert.equal(providerCalls.length, callsBefore, "a request refused by a gate never reaches the provider");
+
+  upstream = () => Response.json({ choices: [{ message: { content: "He handled 2M+ requ" }, finish_reason: "length" }] });
+  assert.equal((await worker.fetch(post(hi), openEnv as never)).status, 502, "an answer cut off by the token budget is discarded");
+
+  const longAnswer = "He handled 2M+ requests/day. ".repeat(100);
+  upstream = () => Response.json({ choices: [{ message: { content: longAnswer }, finish_reason: "stop" }] });
+  const clamped = await (await worker.fetch(post(hi), openEnv as never)).json();
+  assert.equal(clamped.reply, clampReply(longAnswer.trim()), "the worker clamps a long provider answer");
+  assert(clamped.reply.length <= MAX_CHARS, "the clamped answer fits the length the transcript keeps");
+  const workerKey = await importSigningKey(new TextEncoder().encode(openEnv.CHAT_SIGNING_KEY));
+  assert(await replyWasOurs(clamped.reply, clamped.sig, workerKey), "the worker signs exactly the text it returns");
+  const [system] = providerCalls.at(-1)!.body.messages;
+  assert.equal(system.role, "system", "the assistant's rules travel as the system message");
+  assert.equal(system.content, WORKER.RULES, "the assistant's rules travel as the system message");
 } finally {
   globalThis.fetch = realFetch;
 }
