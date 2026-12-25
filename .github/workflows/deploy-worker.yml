@@ -2,7 +2,7 @@ name: Deploy chat worker
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - worker/**
       - scripts/chat-core.ts

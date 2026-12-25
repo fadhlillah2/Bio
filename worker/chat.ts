@@ -8,7 +8,7 @@
  * There is no CLI, so there is also no tool-capable agent to fall back to: the assistant's rules
  * travel as a system message and the model has no tools at all.
  *
- * Deploy: .github/workflows/deploy-worker.yml deploys automatically on push to master (after the
+ * Deploy: .github/workflows/deploy-worker.yml deploys automatically on push to main (after the
  * content-check and selftest gates) once the GitHub secrets and the KV id are in place. The manual
  * path below remains the fallback (you run these; they touch your account, not this repo):
  *   cd worker && bunx wrangler kv namespace create CHAT_KV      # paste the id into wrangler.toml
