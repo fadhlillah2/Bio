@@ -133,7 +133,7 @@ If the endpoint is being abused, emptying `PROD_ENDPOINT` is not enough: the wor
 direct requests. Revoke `CHAT_API_KEY` at the provider, or set `CHAT_DAILY_MAX = "0"` in
 `worker/wrangler.toml` and deploy; `/chat` then returns 503 before calling the provider, while the
 widget stays visible and shows the daily-limit message. If you delete the worker, also disable the
-`deploy-worker.yml` workflow, because a push to `master` that touches its trigger paths deploys the
+`deploy-worker.yml` workflow, because a push to `main` that touches its trigger paths deploys the
 worker again.
 
 Pushes to `main` also run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), build
