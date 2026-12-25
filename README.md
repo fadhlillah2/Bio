@@ -5,7 +5,7 @@
 [![Portfolio](https://img.shields.io/badge/Portfolio-fadhlillah2.github.io%2FBio-5ce1c6?style=for-the-badge&labelColor=0b0f17)](https://fadhlillah2.github.io/Bio/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&labelColor=0b0f17)](https://www.linkedin.com/in/fadhlillah2)
 [![Email](https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&labelColor=0b0f17)](mailto:fadhlillah949699@gmail.com)
-[![Build and deploy](https://img.shields.io/github/actions/workflow/status/fadhlillah2/Bio/deploy.yml?branch=master&style=for-the-badge&label=Build%20%26%20deploy&labelColor=0b0f17)](https://github.com/fadhlillah2/Bio/actions/workflows/deploy.yml)
+[![Build and deploy](https://img.shields.io/github/actions/workflow/status/fadhlillah2/Bio/deploy.yml?branch=main&style=for-the-badge&label=Build%20%26%20deploy&labelColor=0b0f17)](https://github.com/fadhlillah2/Bio/actions/workflows/deploy.yml)
 
 </div>
 
@@ -94,14 +94,14 @@ Run `bun run check:mario` for level-data checks, simulation regressions, and an 
 - **Mario game:** level data, simulation regressions, the full-campaign replay, and gameplay in real Chrome.
 - **Open Graph cards:** the cards render in Chrome, and their headlines and some supporting text are checked against the components they mirror.
 
-Pushes to `master` run the gate before deploying ([`deploy.yml`](.github/workflows/deploy.yml)). Pull requests run the same gate through [`ci.yml`](.github/workflows/ci.yml), which deploys nothing and reads no secret. The chat worker deploy has its own, narrower gate (see Deployment below).
+Pushes to `main` run the gate before deploying ([`deploy.yml`](.github/workflows/deploy.yml)). Pull requests run the same gate through [`ci.yml`](.github/workflows/ci.yml), which deploys nothing and reads no secret. The chat worker deploy has its own, narrower gate (see Deployment below).
 
 ## Deployment
 
 The chat backend (`worker/` — a Cloudflare Worker that calls the provider API directly, with no
 opencode CLI and no personal credential file on a public host) is deployed automatically by
 [`.github/workflows/deploy-worker.yml`](.github/workflows/deploy-worker.yml) whenever a push to
-`master` touches the worker bundle or its grounding sources (the resume, the agent definition, the
+`main` touches the worker bundle or its grounding sources (the resume, the agent definition, the
 site components the facts are quoted from). Two gates run before the deploy step:
 `bun run chat:worker:build --check` (generated bundle matches its sources) and
 `bun scripts/chat-proxy-selftest.ts` (the guard selftest). Production provider: GLM `glm-5.3-flash`
@@ -136,7 +136,7 @@ widget stays visible and shows the daily-limit message. If you delete the worker
 `deploy-worker.yml` workflow, because a push to `master` that touches its trigger paths deploys the
 worker again.
 
-Pushes to `master` also run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), build
+Pushes to `main` also run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), build
 the static site, and deploy the resulting `build/` artifact. The repository's Pages source must be
 set to **GitHub Actions**; branch publishing is incompatible because the repository root contains
 source files rather than generated HTML.
