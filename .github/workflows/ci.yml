@@ -1,6 +1,6 @@
 name: CI
 
-# Pull requests get the same gate that guards the deploy on master (deploy.yml), so a change is
+# Pull requests get the same gate that guards the deploy on main (deploy.yml), so a change is
 # validated before it can merge instead of after. Nothing here deploys or reads a secret.
 on:
   pull_request:
