@@ -69,7 +69,7 @@ bun run build        # prerendered output in build/
 bun run validate     # core checks + build + sky check; requires Chrome, Python 3, and pdftoppm (poppler-utils)
 bun run validate:ci  # all checks, including browser acceptance; requires native Chrome, Python 3, and pdftoppm (poppler-utils)
 bun run chat         # local dev backend for the chat widget (needs the opencode CLI; CHAT_MODEL overrides the model)
-bun run chat:worker  # the deployable backend (worker/chat.ts) run locally; needs CHAT_API_KEY + CHAT_SIGNING_KEY; the per-caller daily quota applies here too (all local requests are one caller, 127.0.0.1) — override with CHAT_DAILY_PER_CALLER
+bun run chat:worker  # the deployable backend (worker/chat.ts) run locally; needs CHAT_API_URL + CHAT_API_KEY + CHAT_MODEL (an OpenAI-compatible endpoint) + CHAT_SIGNING_KEY; the per-caller daily quota applies here too (all local requests are one caller, 127.0.0.1) — override with CHAT_DAILY_PER_CALLER
 ```
 
 ## Super Mario Bros.
@@ -104,15 +104,15 @@ opencode CLI and no personal credential file on a public host) is deployed autom
 `main` touches the worker bundle or its grounding sources (the resume, the agent definition, the
 site components the facts are quoted from). Two gates run before the deploy step:
 `bun run chat:worker:build --check` (generated bundle matches its sources) and
-`bun scripts/chat-proxy-selftest.ts` (the guard selftest). Production provider: GLM `glm-5.3-flash`
-through the OpenCode Go gateway (see `worker/wrangler.toml`).
+`bun scripts/chat-proxy-selftest.ts` (the guard selftest). Production provider: Cloudflare Workers AI,
+model `@cf/google/gemma-4-26b-a4b-it`, through the worker's `AI` binding, so there is no provider key
+(see `worker/wrangler.toml`).
 
 One-time setup — the secrets and the KV namespace live in your accounts, not in this repo:
 
-- GitHub repo secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CHAT_API_KEY` (an
-  OpenCode Go key), `CHAT_SIGNING_KEY` (`openssl rand -hex 32`). The action copies the two worker
-  secrets to Cloudflare on every deploy; its preflight step fails with `::error::` naming anything
-  missing.
+- GitHub repo secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CHAT_SIGNING_KEY`
+  (`openssl rand -hex 32`). The action copies `CHAT_SIGNING_KEY` to Cloudflare on every deploy; its
+  preflight step fails with `::error::` naming anything missing.
 - Create the KV namespace once (`cd worker && bunx wrangler kv namespace create CHAT_KV`) and
   paste the id into `worker/wrangler.toml`.
 
@@ -120,17 +120,17 @@ A private instance that also wants the optional access token sets it by hand —
 `bunx wrangler secret put CHAT_TOKEN` (32+ characters) — deliberately not part of the action's
 `secrets:` list, because the public page cannot hold a secret.
 
-What actually bounds spending: the OpenCode Go plan's quota on top of the worker's own daily
-quotas (200 answers global, 20 per caller) and the edge rate limit (about 5 per minute per caller —
-an IPv4 address or an IPv6 /64 — counted per Cloudflare location). The gateway key cannot carry a
-per-key limit.
+What actually bounds spending: the free Workers AI allocation of 10,000 neurons per day (on the
+Workers Free plan requests past it fail; on Workers Paid they are billed) on top of the worker's own
+daily quotas (130 answers global, 20 per caller) and the edge rate limit (about 5 per minute per
+caller, meaning an IPv4 address or an IPv6 /64, counted per Cloudflare location).
 
 Kill switch: empty `PROD_ENDPOINT` in `src/lib/chat.js` and rebuild, or delete the worker — the
 widget's probe fails and the widget disappears with no errors. Production endpoint:
 `https://bio-chat.fadhlillah2.workers.dev`.
 
 If the endpoint is being abused, emptying `PROD_ENDPOINT` is not enough: the worker still answers
-direct requests. Revoke `CHAT_API_KEY` at the provider, or set `CHAT_DAILY_MAX = "0"` in
+direct requests. Set `CHAT_DAILY_MAX = "0"` in
 `worker/wrangler.toml` and deploy; `/chat` then returns 503 before calling the provider, while the
 widget stays visible and shows the daily-limit message. If you delete the worker, also disable the
 `deploy-worker.yml` workflow, because a push to `main` that touches its trigger paths deploys the

@@ -30,27 +30,31 @@ namespace_id = "1001"
   limit = 5
   period = 60
 
+# Production provider: Workers AI, billed to this account, so there is no provider key to expire.
+[ai]
+binding = "AI"
+
 [vars]
 # The site origin. Only requests carrying one of these is answered; the dev origins are NOT
 # unioned in here, or anyone could pass the gate by sending Origin: http://localhost:5173.
 CHAT_ORIGINS = "https://fadhlillah2.github.io"
-# Production provider: GLM glm-5.3-flash through the OpenCode Go gateway (it requires the
-# x-opencode-session routing header the worker sends). Any OpenAI-compatible endpoint works too
-# (verified: https://api.deepseek.com / deepseek-chat).
-CHAT_API_URL = "https://opencode.ai/zen/go/v1"
-CHAT_MODEL = "glm-5.3-flash"
+# A Workers AI model id. To leave Workers AI, set CHAT_API_URL here to an OpenAI-compatible endpoint,
+# CHAT_MODEL to one of its models, and the CHAT_API_KEY secret.
+CHAT_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 # Keep in step with the ratelimits binding above; this value only shapes the 429 message.
 CHAT_RATE_PER_MIN = "5"
-# A signal, not a hard limit — KV cannot count a burst exactly. The real ceilings are the OpenCode
-# Go plan's quota, this daily quota and the edge rate limit.
-CHAT_DAILY_MAX = "200"
+# A signal, not a hard limit — KV cannot count a burst exactly. Sized to the free Workers AI
+# allocation: 10,000 neurons a day over about 74 for the longest answer to ordinary English or
+# Indonesian text (estimated at 4 characters per token), rounded down. Dense or non-Latin input can
+# cost several times more, so the allocation can run out sooner. Recompute when the model, the CV or
+# the prompt size changes.
+CHAT_DAILY_MAX = "130"
 # Daily answers per caller, so one visitor cannot spend the whole site's day; other callers keep
 # being served. Same KV-counter softness as CHAT_DAILY_MAX, same two-day TTL on the counter.
 CHAT_DAILY_PER_CALLER = "20"
 
 # Secrets — never in this file, set them with `bunx wrangler secret put <NAME>`:
-#   CHAT_API_KEY      provider key (OpenCode Go). The plan's quota is the ceiling — a per-key
-#                     limit cannot be minted on it.
+#   CHAT_API_KEY      only with CHAT_API_URL set: that endpoint's key. Workers AI needs none.
 #   CHAT_SIGNING_KEY  any 32+ random chars (openssl rand -hex 32). Tags the assistant turns so a
 #                     forged one cannot pass as something the assistant actually said.
 #   CHAT_TOKEN        optional. Only for a private instance or a proxy that injects it — the

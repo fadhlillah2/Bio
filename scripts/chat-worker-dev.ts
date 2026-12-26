@@ -5,7 +5,10 @@
  * own checks. The KV binding is replaced by an in-memory stand-in; everything else — the gates,
  * the prompt assembly, the provider call — is the same code the worker runs.
  *
- *   CHAT_API_KEY=… CHAT_SIGNING_KEY=… bun scripts/chat-worker-dev.ts
+ *   CHAT_API_URL=… CHAT_API_KEY=… CHAT_MODEL=… CHAT_SIGNING_KEY=… bun scripts/chat-worker-dev.ts
+ *
+ * Workers AI, the production provider, has no local simulation, so a local run needs an
+ * OpenAI-compatible endpoint: without CHAT_API_URL and CHAT_API_KEY every request answers 503.
  *
  * Locally every request is the same caller (cf-connecting-ip is forced to 127.0.0.1 below), so the
  * per-caller daily quota applies to the whole process: the 21st question in one run hits the 429
@@ -58,5 +61,5 @@ const server = Bun.serve({
     )
 });
 
-console.log(`worker (local) on http://127.0.0.1:${server.port} · model ${env.CHAT_MODEL || 'glm-5.3-flash'} · KV in memory`);
+console.log(`worker (local) on http://127.0.0.1:${server.port} · model ${env.CHAT_MODEL || '@cf/google/gemma-4-26b-a4b-it'} · KV in memory`);
 console.log(`origins ${env.CHAT_ORIGINS}${env.CHAT_TOKEN ? ' · token required' : ''}`);

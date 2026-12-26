@@ -1,10 +1,12 @@
 /**
- * Public chat backend: browser → this worker → the model provider's HTTPS API.
+ * Public chat backend: browser → this worker → Workers AI, through the AI binding.
  *
  * The alternative, hosting scripts/chat-proxy.ts, would put the opencode CLI and the author's
- * personal `auth.json` — every provider credential at once — on a public machine. Here the blast
- * radius is one API key that can be revoked without disturbing anything else, bounded by the
- * OpenCode Go plan's quota plus this worker's daily quotas and the edge rate limit.
+ * personal `auth.json` — every provider credential at once — on a public machine. Here there is no
+ * provider key at all; use is bounded by the Workers AI allocation (Workers Free only: Paid bills
+ * the excess) plus this worker's daily quotas and the edge rate limit. Setting CHAT_API_URL (with
+ * CHAT_API_KEY) sends the same prompt to an OpenAI-compatible endpoint instead: the local runner
+ * needs that, and it is the way back.
  * There is no CLI, so there is also no tool-capable agent to fall back to: the assistant's rules
  * travel as a system message and the model has no tools at all.
  *
@@ -12,7 +14,6 @@
  * content-check and selftest gates) once the GitHub secrets and the KV id are in place. The manual
  * path below remains the fallback (you run these; they touch your account, not this repo):
  *   cd worker && bunx wrangler kv namespace create CHAT_KV      # paste the id into wrangler.toml
- *   bunx wrangler secret put CHAT_API_KEY                       # provider key (OpenCode Go)
  *   bunx wrangler secret put CHAT_SIGNING_KEY                   # openssl rand -hex 32
  *   bunx wrangler deploy
  * Then set PROD_ENDPOINT in src/lib/chat.js to the worker URL and CHAT_ORIGINS to the site origin.
@@ -40,8 +41,14 @@ interface RateLimiter {
   limit(options: { key: string }): Promise<{ success: boolean }>;
 }
 
+/** The one Workers AI method used here. */
+interface AiBinding {
+  run(model: string, input: unknown, options?: { signal?: AbortSignal }): Promise<unknown>;
+}
+
 export interface Env {
-  CHAT_API_KEY: string;
+  AI?: AiBinding;
+  CHAT_API_KEY?: string;
   CHAT_SIGNING_KEY: string;
   CHAT_ORIGINS: string;
   CHAT_API_URL?: string;
@@ -56,6 +63,8 @@ export interface Env {
 
 const ANSWER_TIMEOUT_MS = 60_000;
 const MAX_ANSWER_TOKENS = 700;
+// Every turn sent is paid for again on each question, out of a fixed daily allocation.
+const PROMPT_TURNS = 5;
 
 /**
  * A day counter on KV, and only a counter.
@@ -63,7 +72,7 @@ const MAX_ANSWER_TOKENS = 700;
  * It is NOT a hard cap: KV is read-then-write, so a concurrent burst all reads the same old value
  * and every writer stores it + 1 — an adversarial burst was measured passing 40 requests while
  * the counter moved by one. Per-caller limiting therefore uses the edge rate limiter above, and
- * the real ceilings on spend are the OpenCode Go plan's quota over these daily quotas. This
+ * the real ceiling is the Workers AI allocation, on Workers Free only (Paid bills the excess). This
  * bounds the ordinary case and gives the widget a polite way to stop.
  */
 async function countDay(kv: KVNamespace, key: string, limit: number): Promise<boolean> {
@@ -103,18 +112,19 @@ export default {
     let dailyPerCaller: number;
     try {
       if (!env.CHAT_KV) throw new Error('CHAT_KV binding is missing');
-      if (!env.CHAT_API_KEY) throw new Error('CHAT_API_KEY is missing');
+      if (!env.CHAT_API_URL && !env.AI) throw new Error('AI binding is missing');
+      if (env.CHAT_API_URL && !env.CHAT_API_KEY) throw new Error('CHAT_API_KEY is missing');
       assertStrongSecret('CHAT_SIGNING_KEY', env.CHAT_SIGNING_KEY || '');
       if (env.CHAT_TOKEN) assertStrongSecret('CHAT_TOKEN', env.CHAT_TOKEN);
       perMin = numberEnv('CHAT_RATE_PER_MIN', env.CHAT_RATE_PER_MIN, 5);
-      dailyMax = numberEnv('CHAT_DAILY_MAX', env.CHAT_DAILY_MAX, 200);
+      dailyMax = numberEnv('CHAT_DAILY_MAX', env.CHAT_DAILY_MAX, 130);
       dailyPerCaller = numberEnv('CHAT_DAILY_PER_CALLER', env.CHAT_DAILY_PER_CALLER, 20);
     } catch (e) {
       console.error(`refusing to serve: ${(e as Error).message}`);
       return json({ error: 'The assistant is not configured.' }, 503, cors);
     }
 
-    const model = env.CHAT_MODEL || 'glm-5.3-flash';
+    const model = env.CHAT_MODEL || '@cf/google/gemma-4-26b-a4b-it';
     if (pathname === '/health') return json({ ok: true, model }, 200, cors);
 
     // Set by the Cloudflare edge, not by the caller — unlike x-forwarded-for, which a client can
@@ -191,40 +201,46 @@ export default {
     }
 
     try {
-      // Parsed inside the try: a malformed CHAT_API_URL must surface as the same 502 as any other
-      // provider failure, not as an uncaught TypeError after the day's quotas were already spent.
-      const endpoint = `${(env.CHAT_API_URL || 'https://opencode.ai/zen/go/v1').replace(/\/+$/, '')}/chat/completions`;
-      // bigmodel-only: GLM burns the 700-token budget on reasoning unless disabled; other endpoints reject the parameter.
-      const bigmodel = new URL(endpoint).hostname.endsWith('bigmodel.cn');
-      const upstream = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          authorization: `Bearer ${env.CHAT_API_KEY}`,
-          // The OpenCode Go gateway refuses a request without a session header (400 MissingSessionID);
-          // it only routes, any stable value works.
-          'x-opencode-session': 'bio-chat'
-        },
-        body: JSON.stringify({
-          model,
-          max_tokens: MAX_ANSWER_TOKENS,
-          temperature: 0.2,
-          ...(bigmodel && { thinking: { type: 'disabled' } }),
-          messages: [
-            { role: 'system', content: RULES },
-            { role: 'user', content: buildPrompt(CV, SITE_FACTS, messages, newNonce()) }
-          ]
-        }),
-        signal: AbortSignal.timeout(ANSWER_TIMEOUT_MS)
-      });
+      const input = {
+        max_tokens: MAX_ANSWER_TOKENS,
+        temperature: 0.2,
+        messages: [
+          { role: 'system', content: RULES },
+          { role: 'user', content: buildPrompt(CV, SITE_FACTS, messages.slice(-PROMPT_TURNS), newNonce()) }
+        ]
+      };
+      const signal = AbortSignal.timeout(ANSWER_TIMEOUT_MS);
+      let data: any;
+      if (env.CHAT_API_URL) {
+        // Parsed inside the try: a malformed CHAT_API_URL must surface as the same 502 as any other
+        // provider failure, not as an uncaught TypeError after the day's quotas were already spent.
+        const endpoint = `${env.CHAT_API_URL.replace(/\/+$/, '')}/chat/completions`;
+        // bigmodel-only: GLM burns the 700-token budget on reasoning unless disabled; other endpoints reject the parameter.
+        const bigmodel = new URL(endpoint).hostname.endsWith('bigmodel.cn');
+        const upstream = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            authorization: `Bearer ${env.CHAT_API_KEY}`,
+            // The OpenCode Go gateway refuses a request without a session header (400 MissingSessionID);
+            // it only routes, any stable value works.
+            'x-opencode-session': 'bio-chat'
+          },
+          body: JSON.stringify({ model, ...input, ...(bigmodel && { thinking: { type: 'disabled' } }) }),
+          signal
+        });
 
-      if (!upstream.ok) {
-        // The provider's body can echo request details; only the status crosses back.
-        console.error(`provider answered ${upstream.status}`);
-        return json({ error: 'The model did not answer.' }, 502, cors);
+        if (!upstream.ok) {
+          // The provider's body can echo request details; only the status crosses back.
+          console.error(`provider answered ${upstream.status}`);
+          return json({ error: 'The model did not answer.' }, 502, cors);
+        }
+        data = await upstream.json();
+      } else {
+        // Thinking is on by default for this model and would burn the 700-token budget.
+        data = await env.AI!.run(model, { ...input, chat_template_kwargs: { enable_thinking: false } }, { signal });
       }
 
-      const data = (await upstream.json()) as any;
       // `content` only: reasoning models also return `reasoning_content`, which is thinking aloud
       // and not an answer anyone should be shown. Clamped to the same length the transcript keeps,
       // so the tag below still verifies when the turn comes back.
@@ -240,7 +256,8 @@ export default {
 
       return json({ reply, sig: await signReply(reply, signingKey), model }, 200, cors);
     } catch (e) {
-      console.error('provider call failed:', (e as Error).name);
+      // Leading code only (Workers AI 3036: daily neurons used up); the message can echo request details.
+      console.error('provider call failed:', (e as Error).name, /^\d+/.exec((e as Error).message)?.[0] ?? '');
       return json({ error: 'The model did not answer.' }, 502, cors);
     }
   }

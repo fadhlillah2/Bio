@@ -295,6 +295,7 @@ assertStrongSecret("CHAT_TOKEN", "a".repeat(32));
 // counted per Cloudflare location, but it is what limits callers in production, which makes "is it
 // actually consulted" worth pinning.
 const workerEnv = (rateOk: boolean, seen: string[]) => ({
+  CHAT_API_URL: "https://provider.test/v1",
   CHAT_API_KEY: "dummy",
   CHAT_SIGNING_KEY: "s".repeat(32),
   CHAT_ORIGINS: "https://example.test",
@@ -335,10 +336,11 @@ assert.equal(unconfigured.status, 503, "a weak signing key takes the whole worke
 
 const wrangler = readFileSync(join(ROOT, "worker", "wrangler.toml"), "utf8");
 
-// The provider call itself. Production points at the OpenCode Go gateway; the bigmodel-direct
-// endpoint burns its completion budget on hidden reasoning unless `thinking` is explicitly
-// disabled — and an endpoint that does not know the parameter rejects it, so it may only travel
-// to a bigmodel hostname. The stub captures the request; no provider is contacted.
+// The provider call itself. Production runs on the Workers AI binding; CHAT_API_URL selects an
+// OpenAI-compatible endpoint instead. The bigmodel-direct endpoint burns its completion budget on
+// hidden reasoning unless `thinking` is explicitly disabled — and an endpoint that does not know the
+// parameter rejects it, so it may only travel to a bigmodel hostname. The stubs capture the request;
+// no provider is contacted.
 const realFetch = globalThis.fetch;
 const providerCalls: { url: string; body: any; headers: Record<string, string> }[] = [];
 let upstream = () => Response.json({ choices: [{ message: { content: "He works at Fineksi." }, finish_reason: "stop" }] });
@@ -371,12 +373,63 @@ try {
   } as never);
   assert(!("thinking" in providerCalls.at(-1)!.body), "a non-bigmodel endpoint never receives the bigmodel-only parameter");
 
-  // Unset vars must fall back to production's provider, or the key is sent to a different company.
+  // Without CHAT_API_URL the worker answers through the binding and contacts no other company.
   const { vars } = Bun.TOML.parse(wrangler) as { vars: Record<string, string> };
-  await worker.fetch(post('{"messages":[{"role":"user","content":"hi"}]}'), workerEnv(true, []) as never);
-  const fallback = providerCalls.at(-1)!;
-  assert.equal(fallback.body.model, vars.CHAT_MODEL, "without CHAT_MODEL the worker uses the wrangler.toml model");
-  assert.equal(fallback.url, `${vars.CHAT_API_URL}/chat/completions`, "without CHAT_API_URL the worker uses the wrangler.toml endpoint");
+  const aiCalls: { model: string; input: any; options: any }[] = [];
+  let aiAnswer = async (): Promise<unknown> =>
+    ({ choices: [{ message: { content: "He works at Fineksi." }, finish_reason: "stop" }] });
+  const aiEnv = {
+    ...workerEnv(true, []),
+    CHAT_API_URL: undefined,
+    CHAT_API_KEY: undefined,
+    AI: { run(model: string, input: unknown, options: unknown) { aiCalls.push({ model, input, options }); return aiAnswer(); } }
+  };
+  const hi = '{"messages":[{"role":"user","content":"hi"}]}';
+  const sevenTurns = JSON.stringify({ messages: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ role: "user", content: `question ${n}` })) });
+  const fetchesBefore = providerCalls.length;
+  const bound = await worker.fetch(post(sevenTurns), aiEnv as never);
+  assert.equal(aiCalls.length, 1, "without CHAT_API_URL the worker calls the Workers AI binding");
+  assert.equal(bound.status, 200, "a Workers AI answer round-trips");
+  assert.equal((await bound.json()).reply, "He works at Fineksi.", "the Workers AI answer is what the visitor gets");
+  const { model: aiModel, input: aiInput, options: aiOptions } = aiCalls[0];
+  assert.equal(aiModel, vars.CHAT_MODEL, "without CHAT_MODEL the worker uses the wrangler.toml model");
+  assert.equal(aiInput.max_tokens, 700, "the Workers AI call carries max_tokens 700");
+  assert.equal(aiInput.temperature, 0.2, "the Workers AI call carries temperature 0.2");
+  assert(aiOptions?.signal instanceof AbortSignal, "the Workers AI call carries the answer timeout");
+  assert.equal(aiInput.chat_template_kwargs?.enable_thinking, false, "thinking is off, or it eats the 700-token budget");
+  assert.equal(aiInput.messages[0].content, WORKER.RULES, "the rules travel as the system message on the binding too");
+  const sentTurns = aiInput.messages[1].content.match(/question \d/g);
+  assert.deepEqual(sentTurns, [3, 4, 5, 6, 7].map((n) => `question ${n}`), "only the last five turns reach the model");
+  assert.equal(providerCalls.length, fetchesBefore, "the Workers AI path never calls fetch");
+
+  aiAnswer = async () => { throw new Error("3036: daily free allocation used up"); };
+  const realError = console.error;
+  const errorLines: string[] = [];
+  console.error = (...args: unknown[]) => { errorLines.push(args.join(" ")); };
+  let aiFailed: Response;
+  try {
+    aiFailed = await worker.fetch(post(sevenTurns), aiEnv as never);
+  } finally {
+    console.error = realError;
+  }
+  assert(errorLines.some((line) => line.includes("3036")), "the log names the Workers AI error code");
+  assert(!errorLines.some((line) => line.includes("daily free allocation used up")), "the log never carries the provider's message");
+  assert.equal(aiFailed.status, 502, "a failing Workers AI call answers 502");
+  assert.equal(await aiFailed.text(), '{"error":"The model did not answer."}', "a failing Workers AI call answers without provider detail");
+
+  const noProvider = await worker.fetch(post(sevenTurns), { ...aiEnv, AI: undefined } as never);
+  assert.equal(noProvider.status, 503, "without the AI binding and without CHAT_API_URL the worker is out of service");
+  assert.equal(await noProvider.text(), '{"error":"The assistant is not configured."}', "a missing provider reads as not configured");
+
+  const aiCallsBefore = aiCalls.length;
+  const both = await worker.fetch(post(hi), { ...workerEnv(true, []), AI: aiEnv.AI } as never);
+  assert.equal(both.status, 200, "CHAT_API_URL still answers when the AI binding is present");
+  assert.equal(providerCalls.at(-1)!.url, "https://provider.test/v1/chat/completions", "CHAT_API_URL wins over the AI binding");
+  assert.equal(aiCalls.length, aiCallsBefore, "CHAT_API_URL wins over the AI binding");
+
+  const keyless = await worker.fetch(post(hi), { ...workerEnv(true, []), CHAT_API_KEY: undefined } as never);
+  assert.equal(keyless.status, 503, "CHAT_API_URL without CHAT_API_KEY takes the worker out of service");
+  assert.equal(await keyless.text(), '{"error":"The assistant is not configured."}', "a missing key reads as not configured");
 
   const badUrl = await worker.fetch(post('{"messages":[{"role":"user","content":"hi"}]}'), {
     ...workerEnv(true, []),
@@ -400,6 +453,7 @@ try {
   upstream = () => Response.json({ choices: [{ message: { content: "He works at Fineksi." }, finish_reason: "stop" }] });
   const quotaPuts: string[] = [];
   const quotaEnv = {
+    CHAT_API_URL: "https://provider.test/v1",
     CHAT_API_KEY: "dummy",
     CHAT_SIGNING_KEY: "s".repeat(32),
     CHAT_ORIGINS: "https://example.test",
@@ -409,7 +463,6 @@ try {
     } as never,
     RATE_LIMITER: { async limit() { return { success: true }; } }
   };
-  const hi = '{"messages":[{"role":"user","content":"hi"}]}';
   const refused = await worker.fetch(postFrom("9.9.9.9", hi), quotaEnv as never);
   assert.equal(refused.status, 429, "a caller over its daily allowance is refused while another caller is served");
   assert((await refused.json()).error.includes("contact"), "a caller over its daily allowance is refused while another caller is served");
@@ -470,11 +523,10 @@ assert(
     wrangler.includes('CHAT_ORIGINS = "https://fadhlillah2.github.io"'),
   "the wrangler config still binds the edge rate limiter and the site origin"
 );
-assert(
-  wrangler.includes('CHAT_API_URL = "https://opencode.ai/zen/go/v1"') &&
-    wrangler.includes('CHAT_MODEL = "glm-5.3-flash"'),
-  "the wrangler config points production at the OpenCode Go gateway"
-);
+const production = Bun.TOML.parse(wrangler) as { ai?: { binding?: string }; vars: Record<string, string> };
+assert.equal(production.ai?.binding, "AI", "the wrangler config binds Workers AI as env.AI");
+assert.equal(production.vars.CHAT_MODEL, "@cf/google/gemma-4-26b-a4b-it", "the wrangler config names the Workers AI model");
+assert(!("CHAT_API_URL" in production.vars), "no CHAT_API_URL in production, or the worker would leave Workers AI");
 
 // The panel's opening line is widget UI copy, but it still may not promise more than the bot
 // delivers: grounding now reaches past the CV, so the old categorical guarantee gives way to a
