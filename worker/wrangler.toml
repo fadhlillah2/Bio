@@ -2,6 +2,10 @@ name = "bio-chat"
 main = "chat.ts"
 compatibility_date = "2026-09-01"
 
+# Keep the console.error lines: they alone say why the provider refused.
+[observability]
+enabled = true
+
 # Counters for the rate limit and the daily cap. Without it the worker refuses to answer, because
 # a worker isolate is too short-lived for an in-memory counter to bound anything.
 # Create with: bunx wrangler kv namespace create CHAT_KV — then paste the id below.
