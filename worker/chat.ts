@@ -20,6 +20,7 @@
 import {
   assertStrongSecret,
   buildPrompt,
+  callerKey,
   clampReply,
   importSigningKey,
   MAX_BODY_BYTES,
@@ -34,7 +35,7 @@ import {
 } from '../scripts/chat-core.ts';
 import { CV, RULES, SITE_FACTS } from './content.generated.ts';
 
-/** Cloudflare's rate limiting binding: atomic at the edge, unlike anything built on KV. */
+/** Cloudflare's rate limiting binding: approximate, counted per Cloudflare location. */
 interface RateLimiter {
   limit(options: { key: string }): Promise<{ success: boolean }>;
 }
@@ -113,19 +114,19 @@ export default {
       return json({ error: 'The assistant is not configured.' }, 503, cors);
     }
 
-    const model = env.CHAT_MODEL || 'deepseek-chat';
+    const model = env.CHAT_MODEL || 'glm-5.3-flash';
     if (pathname === '/health') return json({ ok: true, model }, 200, cors);
 
     // Set by the Cloudflare edge, not by the caller — unlike x-forwarded-for, which a client can
     // simply invent to get a fresh rate-limit bucket per request.
-    const caller = request.headers.get('cf-connecting-ip') || 'unknown';
+    const caller = callerKey(request.headers.get('cf-connecting-ip') || 'unknown');
     try {
       if (env.RATE_LIMITER) {
         if (!(await env.RATE_LIMITER.limit({ key: caller })).success) {
           return json({ error: `Too many questions — up to ${perMin} per minute.` }, 429, cors);
         }
       } else if (!(await countDay(env.CHAT_KV, `rate:${caller}:${Math.floor(Date.now() / 60_000)}`, perMin))) {
-        // Local fallback only; the deployed binding above handles concurrent bursts atomically.
+        // Local fallback only; the deployment uses the binding above, which is itself approximate.
         return json({ error: `Too many questions — up to ${perMin} per minute.` }, 429, cors);
       }
     } catch {
@@ -192,7 +193,7 @@ export default {
     try {
       // Parsed inside the try: a malformed CHAT_API_URL must surface as the same 502 as any other
       // provider failure, not as an uncaught TypeError after the day's quotas were already spent.
-      const endpoint = `${(env.CHAT_API_URL || 'https://api.deepseek.com').replace(/\/+$/, '')}/chat/completions`;
+      const endpoint = `${(env.CHAT_API_URL || 'https://opencode.ai/zen/go/v1').replace(/\/+$/, '')}/chat/completions`;
       // bigmodel-only: GLM burns the 700-token budget on reasoning unless disabled; other endpoints reject the parameter.
       const bigmodel = new URL(endpoint).hostname.endsWith('bigmodel.cn');
       const upstream = await fetch(endpoint, {
@@ -234,6 +235,8 @@ export default {
         return json({ error: 'The model did not answer.' }, 502, cors);
       }
       const reply = clampReply(content.trim());
+      // Token counts only (never request or reply text): the per-answer bill and cache hits, for the operator.
+      console.log(`answered · usage ${JSON.stringify(data?.usage ?? null)}`);
 
       return json({ reply, sig: await signReply(reply, signingKey), model }, 200, cors);
     } catch (e) {

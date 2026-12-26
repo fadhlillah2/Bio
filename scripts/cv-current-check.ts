@@ -89,9 +89,13 @@ async function checkCurrent(root: string): Promise<void> {
   }
   const referenced = new Set<string>();
   for await (const path of new Bun.Glob("src/**/*.svelte").scan({ cwd: root })) {
-    for (const match of readFileSync(join(root, path), "utf8").matchAll(/\/cv\/([^"'{}\s]+\.(?:pdf|txt))/g)) {
+    const markup = readFileSync(join(root, path), "utf8");
+    for (const match of markup.matchAll(/\/cv\/([^"'{}\s]+\.(?:pdf|txt))/g)) {
       assert(expected.includes(match[1]), `${path}: stale or missing CV reference ${match[1]}`);
       referenced.add(match[1]);
+    }
+    for (const [tag] of markup.matchAll(/<a\s[^>]*\/cv\/[^"'{}\s]+\.pdf[^>]*>/g)) {
+      assert(/\sdownload="[^"]+\.pdf"/.test(tag), `${path}: CV link lacks a download="….pdf" name: ${tag}`);
     }
   }
   for (const file of expected.filter(n => n.endsWith(".pdf"))) {
@@ -149,6 +153,7 @@ async function selftest() {
     await rejects(join(root, "static/cv", name), "stale copy", /static copy/);
     const component = join(root, "src/lib/components/Topbar.svelte");
     await rejects(component, readFileSync(component, "utf8").replace(name.replace(/\.txt$/, ".pdf"), "resume-onepager-v0.0.pdf"), /reference/);
+    await rejects(component, readFileSync(component, "utf8").replace(/\sdownload="[^"]+\.pdf"/, ""), /lacks a download=/);
     const readme = join(root, "cv/README.md");
     await rejects(readme, readFileSync(readme, "utf8").replaceAll(name.replace(/\.txt$/, ".pdf"), "resume-onepager-v0.0.pdf"), /README Current/);
     await rejects(pdf, null, /current files/);

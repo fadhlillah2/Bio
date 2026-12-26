@@ -65,11 +65,17 @@
       const { reply, sig } = await ask(endpoint, $state.snapshot(messages));
       messages.push({ role: "assistant", content: reply, sig });
     } catch (e) {
-      error = e.name === "AbortError" ? "The answer took too long." : e.message;
+      messages.pop();
+      draft = question;
+      error = e.name === "AbortError" ? "The answer took too long."
+        : e.name === "TypeError" ? "The chat service could not be reached. Please try again."
+        : e.message;
     } finally {
       busy = false;
       await scrollLog();
-      if (open) inputEl?.focus();
+      // body is where focus lands when the focused input is disabled during the wait
+      const active = document.activeElement;
+      if (open && (active === document.body || active?.closest("#chat-panel"))) inputEl?.focus();
     }
   }
 

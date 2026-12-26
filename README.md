@@ -48,12 +48,13 @@ International remote roles preferred; open to hybrid in Jakarta (UTC+7). Not ava
 
 ## About This Repo
 
-Source of my portfolio site, live at **[fadhlillah2.github.io/Bio](https://fadhlillah2.github.io/Bio/)**. It is a fully prerendered SvelteKit site with a console theme that shifts between morning, dusk, and night looks (picked from the visitor's local time, switchable from the bottom-left control), handwritten CSS, and progressive client-side enhancements. Fonts are self-hosted, icons are inline SVG, and production is deployed to GitHub Pages through GitHub Actions.
+Source of my portfolio site, live at **[fadhlillah2.github.io/Bio](https://fadhlillah2.github.io/Bio/)**. It is a fully prerendered SvelteKit site with a console theme that shifts between morning, dusk, and night looks (picked from the visitor's local time, switchable from the bottom-left control, or the menu on small screens on the home page), handwritten CSS, and progressive client-side enhancements. Fonts are self-hosted, icons are inline SVG, and production is deployed to GitHub Pages through GitHub Actions.
 
-- [`src/routes/`](src/routes/) contains the home page and technical writeup routes.
+- [`src/routes/`](src/routes/) contains the home page, the Mario game route, and technical writeup routes.
 - [`src/lib/components/`](src/lib/components/) contains the portfolio sections.
+- [`src/lib/mario/`](src/lib/mario/) contains the Mario game engine, level data, graphics, and audio.
 - [`static/`](static/) contains the stylesheet, fonts, images, metadata, and generated CV copies served as-is.
-- [`cv/`](cv/) contains the canonical `.txt` sources and distributable PDFs for the full LinkedIn-mirror resume, recruiter/ATS one-pagers in English and Bahasa Indonesia, and consulting one-pagers. Current application files: [`resume-onepager-v1.14.pdf`](cv/resume-onepager-v1.14.pdf) and [`resume-onepager-id-v1.0.pdf`](cv/resume-onepager-id-v1.0.pdf). The full mirror stays unchanged pending live LinkedIn confirmation.
+- [`cv/`](cv/) contains the canonical `.txt` sources and distributable PDFs for the full LinkedIn-mirror resume, recruiter/ATS one-pagers in English and Bahasa Indonesia, and consulting one-pagers. The current file for each use is listed in [`cv/README.md`](cv/README.md#current--which-file-do-i-send). The full mirror's text stays unchanged pending live LinkedIn confirmation.
 
 ## Local Development
 
@@ -83,13 +84,15 @@ Run `bun run check:mario` for level-data checks, simulation regressions, and an 
 
 ## Quality Gates
 
-`bun run validate:ci` is the gate for the site. It covers:
+`bun run validate:ci` is the gate for the site. The full gate must run on Linux, as it does in CI. It covers:
 
-- **Browser tests in real Chrome:** print output, mobile-menu keyboard behavior, and the no-JavaScript paths, plus a smoke test of the built site.
-- **Contrast floors:** 4.5:1 for text in all three looks (one documented exception: the night terminal title, held at its accepted 4.41:1) and 3:1 for the border of the contact-form fields and the chat input.
+- **Browser tests in real Chrome:** print output, mobile-menu keyboard behavior, contact-form outcomes (success, rejection, and network failure), and the no-JavaScript paths, plus a smoke test of the built site.
+- **Contrast floors:** 4.5:1 for text in all three looks (one documented exception: the night look's `muted` on `ink-3` token pair, used by the terminal title among others, held at its accepted 4.41:1) and 3:1 for the border of the contact-form fields and the chat input.
 - **CV integrity:** each committed PDF is checked against its `.txt` source for identical wording, clickable links, and page fit.
 - **Code health:** Svelte diagnostics, self-tests for the checkers and the chat guard, a freshness check on the chat worker bundle, and the production build.
 - **Sky rendering:** the hero sky is drawn with WebGL in headless Chrome.
+- **Mario game:** level data, simulation regressions, the full-campaign replay, and gameplay in real Chrome.
+- **Open Graph cards:** the cards render in Chrome, and their headlines and some supporting text are checked against the components they mirror.
 
 Pushes to `main` run the gate before deploying ([`deploy.yml`](.github/workflows/deploy.yml)). Pull requests run the same gate through [`ci.yml`](.github/workflows/ci.yml), which deploys nothing and reads no secret. The chat worker deploy has its own, narrower gate (see Deployment below).
 
@@ -118,12 +121,20 @@ A private instance that also wants the optional access token sets it by hand —
 `secrets:` list, because the public page cannot hold a secret.
 
 What actually bounds spending: the OpenCode Go plan's quota on top of the worker's own daily
-quotas (200 answers global, 20 per caller) and the edge rate limit (5 per minute per IP). The
-gateway key cannot carry a per-key limit.
+quotas (200 answers global, 20 per caller) and the edge rate limit (about 5 per minute per caller —
+an IPv4 address or an IPv6 /64 — counted per Cloudflare location). The gateway key cannot carry a
+per-key limit.
 
 Kill switch: empty `PROD_ENDPOINT` in `src/lib/chat.js` and rebuild, or delete the worker — the
 widget's probe fails and the widget disappears with no errors. Production endpoint:
 `https://bio-chat.fadhlillah2.workers.dev`.
+
+If the endpoint is being abused, emptying `PROD_ENDPOINT` is not enough: the worker still answers
+direct requests. Revoke `CHAT_API_KEY` at the provider, or set `CHAT_DAILY_MAX = "0"` in
+`worker/wrangler.toml` and deploy; `/chat` then returns 503 before calling the provider, while the
+widget stays visible and shows the daily-limit message. If you delete the worker, also disable the
+`deploy-worker.yml` workflow, because a push to `main` that touches its trigger paths deploys the
+worker again.
 
 Pushes to `main` also run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), build
 the static site, and deploy the resulting `build/` artifact. The repository's Pages source must be

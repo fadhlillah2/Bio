@@ -56,13 +56,15 @@ console.log(`OK   ${shipped.size} referenced card assets exist on disk with a va
 
 // Copy the templates must mirror in the components they advertise; the hybrid deck is a deliberate condensation.
 const MIRROR: [string, string, RegExp][] = [
+  ["cover", "src/lib/components/Hero.svelte", /<p class="eyebrow">([\s\S]*?)<\/p>/],
   ["cover", "src/lib/components/Hero.svelte", /<h1[^>]*>([\s\S]*?)<\/h1>/],
   ["cover", "src/lib/components/Hero.svelte", /<p class="sub">([\s\S]*?)<\/p>/],
+  ["cover", "src/lib/components/Hero.svelte", /<p class="role">([\s\S]*?)<\/p>/],
   ["writeup-hybrid-retrieval", "src/routes/writeups/hybrid-retrieval/+page.svelte", /<h1[^>]*>([\s\S]*?)<\/h1>/],
   ["writeup-fox-asset-project-management", "src/routes/writeups/fox-asset-project-management/+page.svelte", /<h1[^>]*>([\s\S]*?)<\/h1>/],
   ["writeup-fox-asset-project-management", "src/routes/writeups/fox-asset-project-management/+page.svelte", /<p class="deck">([\s\S]*?)<\/p>/],
 ];
-const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replaceAll("&middot;", "·").replace(/\s+/g, " ").trim();
 for (const [name, source, pattern] of MIRROR) {
   const copy = plain(template(name).match(pattern)![1]);
   assert(plain(readFileSync(join(repo, source), "utf8")).includes(copy), `${name}: "${copy}" is not in ${source} verbatim`);
@@ -101,9 +103,10 @@ try {
       await Bun.write(join(root, `scripts/og/${name}.html`), template(name).replace("</style>", "body { background: red; }\n</style>"));
     }
     const fresh = Bun.spawnSync([process.execPath, join(temp, "scripts/og-render.ts")], { timeout: 40_000 });
+    assert.equal(fresh.exitCode, 0, `readonly output (${directory}):\n${fresh.stdout}\n${fresh.stderr}`);
     for (let i = 0; i < outputs.length; i++) {
       const unchanged = Buffer.from(await Bun.file(outputs[i]).bytes()).equals(original[i]);
-      assert(fresh.exitCode !== 0 || !unchanged, "successful regeneration must not reuse a readonly stale PNG");
+      assert(!unchanged, "successful regeneration must not reuse a readonly stale PNG");
       chmodSync(outputs[i], 0o644);
     }
     console.log(`OK   readonly output cannot produce stale success (${directory})`);
@@ -129,6 +132,19 @@ try {
       for (let i = 0; i < outputs.length; i++) assert(Buffer.from(await Bun.file(outputs[i]).bytes()).equals(before[i]), `${fault} preserves final PNG`);
       assert.deepEqual(readdirSync(join(root, "static/assets/img")).sort(), ["og-cover.png", "og-writeup-fox-asset-project-management.png", "og-writeup-retrieval.png", "portrait.jpg"], "temporary outputs cleaned");
       console.log(`OK   ${fault}: failure preserves final PNGs and cleans temporary files`);
+    }
+
+    if (directory !== "normal") continue; // the content gates do not depend on the path; one real-Chrome pass is enough
+    const breakages: [string, string, string, RegExp][] = [
+      ["opaque overlay", "</style>", "body::after { content: ''; position: absolute; inset: 0; z-index: 9; background: #000; }\n</style>", /FAIL og-cover\.png: raster ink out of band/],
+      ["missing portrait", "portrait.jpg", "missing.jpg", /FAIL og-cover\.png: 0\/1 images loaded/],
+    ];
+    for (const [label, from, to, diagnostic] of breakages) {
+      await Bun.write(join(root, "scripts/og/cover.html"), template("cover").replace(from, to));
+      const broken = Bun.spawnSync([process.execPath, join(temp, "scripts/og-render.ts")], { timeout: 40_000 });
+      assert.equal(broken.exitCode, 1, `${label} must fail:\n${broken.stdout}\n${broken.stderr}`);
+      assert.match(broken.stderr.toString(), diagnostic);
+      console.log(`OK   ${label}: cover render is rejected`);
     }
   }
 } finally {

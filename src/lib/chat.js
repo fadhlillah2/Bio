@@ -55,10 +55,10 @@ export async function probe(endpoint) {
 /**
  * No Authorization header on purpose. The proxy accepts CHAT_TOKEN for a private deployment, but
  * this file ships to every visitor: a token pasted here would be readable in devtools and would
- * protect nothing. A public deployment is guarded by the origin allowlist, the per-IP rate limit
+ * protect nothing. A public deployment is guarded by the origin allowlist, the per-caller rate limit
  * and the daily cap instead — and a token, if one is used, belongs in the proxy in front, not here.
  */
-export async function ask(endpoint, messages, signal) {
+export async function ask(endpoint, messages) {
   const recent = messages.slice(-MAX_TURNS);
   const encoder = new TextEncoder();
   let payload = JSON.stringify({ messages: recent });
@@ -70,7 +70,6 @@ export async function ask(endpoint, messages, signal) {
 
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ASK_TIMEOUT_MS);
-  if (signal) signal.addEventListener('abort', () => ctrl.abort(), { once: true });
   try {
     const res = await fetch(endpoint + '/chat', {
       method: 'POST',
@@ -78,8 +77,9 @@ export async function ask(endpoint, messages, signal) {
       body: payload,
       signal: ctrl.signal
     });
-    const body = await res.json().catch(() => ({}));
+    const body = (await res.json().catch(() => null)) ?? {};
     if (!res.ok) throw new Error(body.error || 'The chat service returned an error.');
+    if (typeof body.reply !== 'string') throw new Error('The chat service returned an error.');
     // `sig` is the proxy's tag over this exact reply. It is carried back with the turn so the
     // proxy can tell its own words from an assistant turn someone typed into the request.
     return { reply: body.reply, sig: body.sig };

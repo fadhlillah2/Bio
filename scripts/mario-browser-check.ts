@@ -1,4 +1,6 @@
-/** Built Mario route acceptance; native Chrome + Bun, no browser library. */
+/** Built Mario route acceptance; native Chrome + Bun, no browser library. Needs `build/` first.
+ *  MARIO_CAPTURE_DIR=<dir> also writes PNGs and viewports.json there; copy its mario.png to static/assets/img/ by hand.
+ *  --audio-only runs just the audio lifecycle checks, so it never writes mario.png. */
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -117,7 +119,7 @@ try {
   chrome = Bun.spawn([findChrome(), "--headless=new", "--no-first-run", "--disable-background-networking",
     "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--remote-debugging-port=0",
     `--user-data-dir=${temp}`, "about:blank"], {stdout:"ignore",stderr:"ignore"});
-  deadline = setTimeout(() => chrome?.kill(), 180_000);
+  deadline = setTimeout(() => { console.error("Mario browser check exceeded 180 s"); chrome?.kill(); }, 180_000);
   let targets: any[] = [];
   for (let n=0;n<100 && !targets.length;n++) {
     try {
@@ -140,6 +142,7 @@ try {
   };
   socket.onclose=()=>{for(const p of pending.values())p.fail(new Error("Chrome disconnected"));pending.clear();};
   const send=(method:string,params={}):Promise<any>=>new Promise((ok,fail)=>{
+    if(socket!.readyState!==WebSocket.OPEN)return fail(new Error("Chrome disconnected"));
     pending.set(++id,{ok,fail});socket!.send(JSON.stringify({id,method,params}));
   });
   const js=async(expression:string,userGesture=false)=>{
@@ -184,11 +187,27 @@ try {
     await send("Input.dispatchKeyEvent",{type:"keyUp",code:"ArrowRight",key:"ArrowRight",windowsVirtualKeyCode:39});
   }
   await wait("+document.querySelector('[data-time]').textContent < 400");
+  const gap=await js(`(()=>{const [a,b]=['run','jump'].map(c=>document.querySelector('[data-control='+c+']').getBoundingClientRect());return{x:(a.right+b.left)/2,y:a.y+a.height/2};})()`);
+  assert(await js(`!document.elementFromPoint(${gap.x},${gap.y}).closest('button')`),"gap point misses both buttons");
+  await send("Input.dispatchMouseEvent",{type:"mousePressed",...gap,button:"left",clickCount:1});
+  await send("Input.dispatchMouseEvent",{type:"mouseReleased",...gap,button:"left",clickCount:1});
+  await check("document.querySelector('[data-mario]').dataset.paused==='false'","clicking between touch controls does not pause");
   await send("Page.addScriptToEvaluateOnNewDocument",{source:clock});
   const load=async()=>{
     await send("Page.navigate",{url:origin+"/Bio/games/mario/"});
     await wait("!!window.__clock && document.querySelector('[data-mario]')?.dataset.status === 'ready'");
   };
+  // about:blank drops the sticky activation that a same-origin navigation would carry over.
+  await send("Page.navigate",{url:"about:blank"});
+  await wait("location.href==='about:blank'");
+  await load();
+  const control=await js("(()=>{const r=document.querySelector('[data-control=right]').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};})()");
+  await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{...control,id:1}]});
+  await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+  await wait("__clock.audio.length === 1");
+  await click("[data-action=start]");
+  await wait("__clock.audio[0].state === 'running'");
+  console.log("OK Start unlocks audio after an earlier control touch");
   await load();
   await check("__clock.audio.length === 0","no AudioContext before gesture");
   await click("[data-action=start]");

@@ -7,7 +7,7 @@ repo** since 2026-07-10 — see "Removed from the tree" below) → **resume mirr
 that is not on LinkedIn). Files at this level are **current**; `archive/` is the audit trail.
 
 > **Source boundary (reviewed 2026-11-14):** live LinkedIn could not be read (HTTP 999).
-> The full CV stays byte-for-byte unchanged until live LinkedIn is confirmed. Its historical FOX
+> The full CV text remains unchanged until live LinkedIn is confirmed. Its historical FOX
 > and expert-advisor publication gaps remain unresolved. The website and curated ATS editions may
 > independently include user-approved, repository-supported work, including Fineksi and personal
 > AI engineering tooling. They must not invent employment titles, ownership, metrics or runtime results.
@@ -44,8 +44,8 @@ unsuffixed name for compatibility; every `.pdf` sits next to the same-named `.tx
 | File                                                                 | Use it for                                                                                                        |
 |----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
 | [`resume-v8.10.pdf`](resume-v8.10.pdf)                               | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
-| [`resume-onepager-v1.14.pdf`](resume-onepager-v1.14.pdf)             | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
-| [`resume-onepager-id-v1.0.pdf`](resume-onepager-id-v1.0.pdf)         | Bahasa Indonesia companion for applications — same facts and target roles, 1 page                                 |
+| [`resume-onepager-v1.15.pdf`](resume-onepager-v1.15.pdf)             | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
+| [`resume-onepager-id-v1.1.pdf`](resume-onepager-id-v1.1.pdf)         | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
 | [`consulting-onepager-en-v1.9.pdf`](consulting-onepager-en-v1.9.pdf) | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
 | [`consulting-onepager-id-v1.9.pdf`](consulting-onepager-id-v1.9.pdf) | Business buyer / consulting lead (Bahasa Indonesia) — faithful translation of EN, same claims verbatim            |
 
@@ -89,12 +89,14 @@ skills label from its values. No text is lost and `-raw`/`-layout`/`unpdf` are a
 wording check runs on `unpdf`; the old inline `COMPANY · LOCATION` was clean in all four modes and
 was traded away for the reference's flush-right column. Resume PDFs use a centred name and contact
 line, underlined section rules, hanging `●` bullets, a fixed-width skills label column, and unbroken
-URLs and hyphenated terms to preserve extraction order and spelling. The full resume keeps each
-company or project group together, allowing long experience entries to break between project groups.
-Consulting one-pagers (detected by filename) keep their own Arial page-fill profile, untouched by
-the resume look. The Bun implementation uses `unpdf` for text extraction and `pdf-lib` for metadata;
-install root dependencies first with `bun install`. The Python implementation remains available as
-an independent parity oracle and needs `pypdf` for full PDF generation.
+URLs and hyphenated terms to preserve extraction order and spelling. A skills label, padding
+included, may take at most 13 characters before its ` : `; a longer one falls out of the label
+column. The full resume keeps each company or project group together, allowing long experience
+entries to break between project groups. Consulting one-pagers (detected by filename) keep their own
+Arial page-fill profile, untouched by the resume look. The Bun implementation uses `unpdf` for text
+extraction and `pdf-lib` for metadata; install root dependencies first with `bun install`. The
+Python implementation remains available as an independent parity oracle and needs `pypdf` for full
+PDF generation.
 
 ```bash
 bun run cv:selftest
@@ -104,15 +106,16 @@ python3 cv/build-pdf.py --selftest  # independent parser oracle; no pypdf needed
 
 Layout refresh (2026-09-14): both resume artifacts follow the user's own Google Docs resume export
 (`img/Resume-Fadhlillah-7.1 (6).pdf`, local-only) — A4 with 36 pt top/bottom and 43 pt side margins,
-Times New Roman (Liberation Serif locally) on a 1.35 line, a centred name at 1.45 em over a centred
-contact line whose link labels are #1155cc and underlined, 1.09 em underlined section headings,
-0.91 em bold grey locations flush right, bold-italic degree lines in EDUCATION, `●` bullets hanging
-at 1.6/3.3 em, and a skills label column 6.5 em wide so every colon lines up. The reference sets
-body text at 11 pt. The recruiter one-pager keeps that size and is cut to fit instead (one line per
-bullet — see the latest one-pager entry in the Changelog); the full mirror cannot be cut, so its profile scales the same
-look to 8.5 pt, the largest size that still fits 2 pages (9.5 → 8.6 pt all spill onto a third page;
-~78 pt spare on page 2). Consulting one-pagers are untouched — both generators still emit
-byte-identical HTML for them. The earlier refresh (2026-09-05) had put both resumes on 9/8.9 pt Arial.
+Times New Roman (Liberation Serif when it is not installed) on a 1.35 line, a centred name at 1.45
+em over a centred contact line whose link labels are #1155cc and underlined, 1.09 em underlined
+section headings, 0.91 em bold grey locations flush right, bold-italic degree lines in EDUCATION,
+`●` bullets hanging at 1.6/3.3 em, and a skills label column 6.5 em wide so every colon lines up.
+The reference sets body text at 11 pt. The recruiter one-pager keeps that size and is cut to fit
+instead (one line per bullet — see the latest one-pager entry in the Changelog); the full mirror
+cannot be cut, so its profile scales the same look to 8.5 pt, the largest size that still fits 2
+pages (9.5 → 8.6 pt all spill onto a third page; ~78 pt spare on page 2). Consulting one-pagers are
+untouched — both generators still emit byte-identical HTML for them. The earlier refresh
+(2026-09-05) had put both resumes on 9/8.9 pt Arial.
 
 ## Changelog
 
@@ -163,8 +166,7 @@ longer in the tree (see [Archive](#archive)).
   AWS/DevOps security engagement (leaked-credential purge, gitleaks CI, migration-drift gate,
   staging env + GitHub Actions→ECR pipeline), and docs (1,260-line bilingual API reference,
   38+23-request Postman collections, 987-line runbooks). Every metric was code/git-verified in the
-  FOX repo by a 6-agent audit (2026-07-18) — planned-only items (AWS SSM/KMS/OIDC/rotation) and
-  teammates' work (toolbox, inventory FE, tenant customizations) deliberately excluded.
+  FOX repo by a 6-agent audit (2026-07-18).
 - **v8.4** — full LinkedIn mirror (2 pages; adds expert-advisor-mt-5, confirmed on LinkedIn
   2026-07-12; in-place contact tweaks 2026-07-12/18).
 - **v8.3** — first full-mirror release (2 pages, ATS-hardened template).
@@ -176,6 +178,20 @@ longer in the tree (see [Archive](#archive)).
 - **v7.1** — **stale, do not distribute**.
 
 ### resume-onepager — recruiter/ATS edition
+
+- **v1.15 EN / v1.1 ID** (2026-11-15, objective and role-format correction) — replaces the
+  job-seeking objective with an evidence-based summary of backend experience, Java/Spring Boot,
+  the existing microservice scale/latency claims, Python/Django and Node.js, LLM/RAG integrations,
+  and AI-assisted tooling as personal projects; retains the banking, healthcare and fintech domains
+  and the v1.14 availability (international remote preferred, Jakarta hybrid accepted, fully
+  on-site roles excluded). The ID profile translates the same facts. All experience bullets, dates
+  and other sections are unchanged.
+  Both generators now bold an undated role immediately below a company header, including Fineksi;
+  dated roles are unchanged. They also accept the Indonesian section labels PROFIL and PENDIDIKAN,
+  so the ID degree line is now bold-italic like the EN one. All current PDFs regenerated, now
+  embedding Times New Roman/Arial instead of Liberation in the full CV and consulting files; their
+  text is unchanged, with no new LinkedIn parity claim. Both ATS PDFs remain one page at 11pt.
+  Previous EN/ID pairs archived byte-for-byte; older archives retained.
 
 - **v1.14 EN / v1.0 ID** (2026-11-14, approved backend/AI profile refresh) — targets Senior Backend
   Engineer / Software Engineer roles with Java/Spring Boot, AI integration and agent tooling;
@@ -334,7 +350,7 @@ being a newer edition of the same thing).
 Everything older was pruned from the tree 2026-08-17 (24 versions → 9; still in Git history if ever
 needed). The [Changelog](#changelog) above remains the complete record.
 
-Removed from the tracked/public tree 2026-07-10 (still in Git history if ever needed):
+Removed from the tracked/public tree 2026-07-10:
 `linkedin-profile-v1.pdf/.txt` (raw export — contained the mobile number),
 `linkedin-profile-v2.txt` and `v3.txt` (private editing drafts with strategy
 notes — must never be publicly served), `linkedin-profile-v4.txt` (the SoT
@@ -356,7 +372,7 @@ artifact.
   `build-pdf.py` remains the independent reference oracle.
 - Anti-fabrication: every metric stands alone exactly as sourced; never merge separate metrics
   into one composite claim, never use a stronger verb than the source.
-- **FOX metrics carry the date of their recount.** `resume-v8.10` / `resume-onepager-v1.13`
+- **FOX metrics carry the date of their recount.** The full resume
   refreshed them on 2026-09-20 against FOX HEAD `6709928a9` (2026-09-18): data models 24, email
   notification flows 17, Safety Hub tests 313 — every count scoped to the user's authors via
   `git blame` (teammates' tests and flows excluded). Recheck on each bump and keep the recount
@@ -408,4 +424,4 @@ artifact.
   LinkedIn mirror. Label personal AI tooling separately from employment. "Senior" is target
   positioning, not a rewrite of historical job titles. Fineksi keeps "Present" without a displayed
   start date. Source implementation is not proof of production operation or measured impact.
-  The full mirror remains frozen while live LinkedIn cannot be confirmed.
+  The full mirror text remains frozen while live LinkedIn cannot be confirmed.

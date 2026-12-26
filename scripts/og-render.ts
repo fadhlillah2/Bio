@@ -10,11 +10,11 @@ import { inflateSync } from "node:zlib";
 import { findChrome, chromePath } from "../cv/build-pdf.ts";
 
 const ROOT = resolve(import.meta.dir, "..");
-// visible/text: DOM floors measured on healthy cards (cover 44/508, hybrid 12/279, fox 13/305).
+// visible/text: DOM floors measured on healthy cards (cover 44/470, hybrid 12/275, fox 13/301).
 // ink: lit-pixel band of the raster itself, because those DOM counters stay high when the paint layer
 // breaks (opaque overlay, transparent text, content pushed off canvas). Both re-measure with a render.
 const CARDS: Record<string, { png: string; visible: number; text: number; ink: [number, number] }> = {
-  cover: { png: "og-cover.png", visible: 40, text: 470, ink: [18000, 52000] }, // healthy 25845 lit px
+  cover: { png: "og-cover.png", visible: 40, text: 435, ink: [18000, 52000] }, // healthy 25390 lit px
   "writeup-hybrid-retrieval": { png: "og-writeup-retrieval.png", visible: 11, text: 250, ink: [16000, 47000] }, // healthy 23510
   "writeup-fox-asset-project-management": { png: "og-writeup-fox-asset-project-management.png", visible: 11, text: 250, ink: [19000, 55000] }, // healthy 27581
 };

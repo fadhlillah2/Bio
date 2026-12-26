@@ -314,7 +314,7 @@ export function mountSky(hero) {
   ro.observe(lede);
   var mo = new MutationObserver(onLook);
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-look'] });
-  var io = new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; update(); });
+  var io = new IntersectionObserver(function (entries) { inView = entries[entries.length - 1].isIntersecting; update(); });
   io.observe(hero);
   document.addEventListener('visibilitychange', update);
   motion.addEventListener('change', onMotion);

@@ -12,12 +12,14 @@ import { AGENT, agentFile, collect, currentResume, fellBackToDefaultAgent, parse
 import {
   assertStrongSecret,
   buildPrompt,
+  callerKey,
   clampReply,
   createDailyCap,
   createRateLimiter,
   importSigningKey,
   isLoopback,
   needsToken,
+  MAX_BODY_BYTES,
   MAX_CHARS,
   normalizeTurns,
   numberEnv,
@@ -149,6 +151,22 @@ assert(limiter.take("a", 1100), "the window reopens");
 // both windows had aged out by 1100, so only the freshly opened one may remain
 assert.equal(limiter.size(), 1, "stale windows are dropped instead of growing forever");
 
+// One IPv6 subscriber holds a whole /64, so keying on the full address hands out a fresh allowance per request.
+const PREFIX = "2001:db8:0:1::/64";
+for (const ip of ["2001:db8:0:1::1", "2001:db8:0:1:ffff:0:0:2", "2001:DB8::1:0:0:0:3", "2001:0db8:0000:0001::"]) {
+  assert.equal(callerKey(ip), PREFIX, `${ip} is keyed by its /64`);
+}
+assert.notEqual(callerKey("2001:db8:0:2::1"), PREFIX, "another /64 is another caller");
+assert.equal(callerKey("::1:2:3:4:5"), "0:0:0:1::/64", "a leading :: expands before the prefix is cut");
+assert.equal(callerKey("1::"), "1:0:0:0::/64", "a trailing :: expands before the prefix is cut");
+for (const ip of ["9.9.9.9", "::ffff:9.9.9.9", "::ffff:909:909", "unknown", "", "1:2:3", "fe80::1%eth0", "1::]/[2"]) {
+  assert.equal(callerKey(ip), ip, `${JSON.stringify(ip)} is IPv4 or unparseable and keeps its own key`);
+}
+assert(
+  readFileSync(join(ROOT, "scripts", "chat-proxy.ts"), "utf8").includes("callerKey(forwarded || server.requestIP"),
+  "the proxy keys callers through callerKey"
+);
+
 const DAY = 24 * 60 * 60 * 1000;
 const cap = createDailyCap(2);
 assert(cap.take(0) && cap.take(1), "the daily budget is spendable");
@@ -258,14 +276,24 @@ const roundTrip = await normalizeTurns(
 );
 assert.deepEqual(roundTrip.map((t) => t.role), ["user", "assistant", "user"], "a maximum-length reply still verifies as ours");
 
+// Cut mid-word or mid-number, a long answer can change what a metric claims.
+const sentence = `${"y".repeat(MAX_CHARS / 2)} He kept uptime at 99.5% with Node.js services.`;
+assert.equal(clampReply(`${sentence} ${"99.5%Node.js".repeat(200)}`), `${sentence} …`, "a long reply ends at its last whole sentence, never inside 99.5% or Node.js");
+const listed = clampReply(`${"y".repeat(MAX_CHARS - 10)}!\n2. ${"z".repeat(50)}`);
+assert.equal(listed, `${"y".repeat(MAX_CHARS - 10)}! …`, "a numbered-list marker is not a sentence end");
+const items = `${"- item without a full stop\n".repeat(60)}\n`;
+assert.equal(clampReply(items + "z".repeat(MAX_CHARS)), `${items.trimEnd()} …`, "a list without full stops ends at its last whole line");
+assert.equal(clampReply(`a.\n${"z".repeat(3000)}`), `a.\n${"z".repeat(MAX_CHARS - 3)}`, "a boundary in the first half is ignored rather than dropping most of the answer");
+
 // Both backends share one floor: a weak signing key can be recovered from the tag every reply returns.
 assert.throws(() => assertStrongSecret("CHAT_SIGNING_KEY", "x"), /at least 32 characters/, "a one-character secret is refused");
 assert.throws(() => assertStrongSecret("CHAT_TOKEN", "a".repeat(31)), /at least 32 characters/, "31 characters is still refused");
 assertStrongSecret("CHAT_TOKEN", "a".repeat(32));
 
 // The worker must lean on the edge rate limiter when it is bound. A KV counter is read-then-write,
-// so a concurrent burst all reads the same value and passes together; the binding is atomic and is
-// what holds in production, which makes "is it actually consulted" worth pinning.
+// so a concurrent burst all reads the same value and passes together; the binding is approximate,
+// counted per Cloudflare location, but it is what limits callers in production, which makes "is it
+// actually consulted" worth pinning.
 const workerEnv = (rateOk: boolean, seen: string[]) => ({
   CHAT_API_KEY: "dummy",
   CHAT_SIGNING_KEY: "s".repeat(32),
@@ -278,18 +306,13 @@ const workerEnv = (rateOk: boolean, seen: string[]) => ({
     async limit({ key }: { key: string }) { seen.push(`limit:${key}`); return { success: rateOk }; }
   }
 });
-const post = (body: string) =>
-  new Request("https://worker.test/chat", {
-    method: "POST",
-    headers: { "content-type": "application/json", origin: "https://example.test", "cf-connecting-ip": "9.9.9.9" },
-    body
-  });
 const postFrom = (ip: string, body: string) =>
   new Request("https://worker.test/chat", {
     method: "POST",
     headers: { "content-type": "application/json", origin: "https://example.test", "cf-connecting-ip": ip },
     body
   });
+const post = (body: string) => postFrom("9.9.9.9", body);
 
 const blocked: string[] = [];
 const limited = await worker.fetch(post('{"messages":[{"role":"user","content":"hi"}]}'), workerEnv(false, blocked) as never);
@@ -297,12 +320,20 @@ assert.equal(limited.status, 429, "a refused edge limit stops the request");
 assert(blocked.includes("limit:9.9.9.9"), "the limiter is keyed on the edge-supplied caller address");
 assert(!blocked.some((c) => c.startsWith("kv.")), "KV is not consulted for per-caller limiting when the binding exists");
 
+const sameNet: string[] = [];
+for (const ip of ["2001:db8:0:1::1", "2001:db8:0:1:a:b:c:d"]) {
+  await worker.fetch(postFrom(ip, "{}"), workerEnv(false, sameNet) as never);
+}
+assert.deepEqual(sameNet, [`limit:${PREFIX}`, `limit:${PREFIX}`], "two addresses in one /64 share one limiter key");
+
 const allowed2: string[] = [];
 const passed = await worker.fetch(post('{"nope":1}'), workerEnv(true, allowed2) as never);
 assert.equal(passed.status, 400, "an allowed caller reaches body validation");
 
 const unconfigured = await worker.fetch(post('{"messages":[]}'), { ...workerEnv(true, []), CHAT_SIGNING_KEY: "short" } as never);
 assert.equal(unconfigured.status, 503, "a weak signing key takes the whole worker out of service");
+
+const wrangler = readFileSync(join(ROOT, "worker", "wrangler.toml"), "utf8");
 
 // The provider call itself. Production points at the OpenCode Go gateway; the bigmodel-direct
 // endpoint burns its completion budget on hidden reasoning unless `thinking` is explicitly
@@ -339,6 +370,13 @@ try {
     CHAT_MODEL: "deepseek-chat"
   } as never);
   assert(!("thinking" in providerCalls.at(-1)!.body), "a non-bigmodel endpoint never receives the bigmodel-only parameter");
+
+  // Unset vars must fall back to production's provider, or the key is sent to a different company.
+  const { vars } = Bun.TOML.parse(wrangler) as { vars: Record<string, string> };
+  await worker.fetch(post('{"messages":[{"role":"user","content":"hi"}]}'), workerEnv(true, []) as never);
+  const fallback = providerCalls.at(-1)!;
+  assert.equal(fallback.body.model, vars.CHAT_MODEL, "without CHAT_MODEL the worker uses the wrangler.toml model");
+  assert.equal(fallback.url, `${vars.CHAT_API_URL}/chat/completions`, "without CHAT_API_URL the worker uses the wrangler.toml endpoint");
 
   const badUrl = await worker.fetch(post('{"messages":[{"role":"user","content":"hi"}]}'), {
     ...workerEnv(true, []),
@@ -387,6 +425,38 @@ try {
   assert.equal(malformed.status, 400, "a malformed body is refused before any per-caller quota is spent");
   assert.equal(quotaPuts.length, putsBefore, "a malformed body is refused before any per-caller quota is spent");
   assert(!quotaPuts.some((k) => k.includes("7.7.7.7")), "a malformed body is refused before any per-caller quota is spent");
+
+  // Through worker.fetch on purpose: passing helper checks do not prove worker/chat.ts still calls them.
+  const openEnv = workerEnv(true, []);
+  const callsBefore = providerCalls.length;
+  const noOrigin = post(hi);
+  noOrigin.headers.delete("origin");
+  assert.equal((await worker.fetch(noOrigin, openEnv as never)).status, 403, "the worker refuses a request without an Origin header");
+  const noToken = await worker.fetch(post(hi), { ...openEnv, CHAT_TOKEN: "t".repeat(32) } as never);
+  assert.equal(noToken.status, 401, "the worker refuses a request without the configured token");
+  const daySpent = await worker.fetch(post(hi), {
+    ...openEnv,
+    CHAT_KV: { async get(key: string) { return key.startsWith("day:") ? "200" : null; }, async put() {} }
+  } as never);
+  assert.equal(daySpent.status, 503, "a spent global daily budget refuses every caller");
+  assert((await daySpent.json()).error.includes("daily limit"), "a spent global daily budget says so");
+  const oversized = JSON.stringify({ messages: [{ role: "user", content: "x".repeat(MAX_BODY_BYTES) }] });
+  assert.equal((await worker.fetch(post(oversized), openEnv as never)).status, 413, "a body over 128 KB is refused");
+  assert.equal(providerCalls.length, callsBefore, "a request refused by a gate never reaches the provider");
+
+  upstream = () => Response.json({ choices: [{ message: { content: "He handled 2M+ requ" }, finish_reason: "length" }] });
+  assert.equal((await worker.fetch(post(hi), openEnv as never)).status, 502, "an answer cut off by the token budget is discarded");
+
+  const longAnswer = "He handled 2M+ requests/day. ".repeat(100);
+  upstream = () => Response.json({ choices: [{ message: { content: longAnswer }, finish_reason: "stop" }] });
+  const clamped = await (await worker.fetch(post(hi), openEnv as never)).json();
+  assert.equal(clamped.reply, clampReply(longAnswer.trim()), "the worker clamps a long provider answer");
+  assert(clamped.reply.length <= MAX_CHARS, "the clamped answer fits the length the transcript keeps");
+  const workerKey = await importSigningKey(new TextEncoder().encode(openEnv.CHAT_SIGNING_KEY));
+  assert(await replyWasOurs(clamped.reply, clamped.sig, workerKey), "the worker signs exactly the text it returns");
+  const [system] = providerCalls.at(-1)!.body.messages;
+  assert.equal(system.role, "system", "the assistant's rules travel as the system message");
+  assert.equal(system.content, WORKER.RULES, "the assistant's rules travel as the system message");
 } finally {
   globalThis.fetch = realFetch;
 }
@@ -394,7 +464,6 @@ try {
 // wrangler.toml is rewritten for the production provider and no other gate reads it back, so the
 // edge binding and the site origin are pinned here: a rewrite that drops them deploys fine and
 // silently downgrades limiting to the non-atomic KV counter.
-const wrangler = readFileSync(join(ROOT, "worker", "wrangler.toml"), "utf8");
 assert(
   wrangler.includes("[[ratelimits]]") &&
     wrangler.includes('name = "RATE_LIMITER"') &&

@@ -82,6 +82,7 @@ export function enhance() {
    * the hour map lives); this only wires the buttons and remembers the choice.
    */
   var lookBtns = Array.prototype.slice.call(document.querySelectorAll('.look-btn'));
+  var lookTimer = null;
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   var setLook = function (look) {
     document.documentElement.setAttribute('data-look', look);
@@ -103,7 +104,9 @@ export function enhance() {
       if (reduced) return;
       // the colour crossfade is scoped to this class so it never drags an ordinary hover
       document.documentElement.classList.add('is-switching');
-      later(function () { document.documentElement.classList.remove('is-switching'); }, 500);
+      clearTimeout(lookTimer);
+      lookTimer = setTimeout(function () { document.documentElement.classList.remove('is-switching'); }, 500);
+      timers.push(lookTimer);
     });
   });
 
@@ -124,6 +127,8 @@ export function enhance() {
     targets.forEach(function (section, i) {
       if (section && section.getBoundingClientRect().top <= 140) active = i;
     });
+    // on tall viewports the page bottoms out before the last section reaches that line
+    if (links.length && window.innerHeight + y >= document.documentElement.scrollHeight - 2) active = links.length - 1;
     links.forEach(function (a, i) {
       if (i === active) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
@@ -145,7 +150,7 @@ export function enhance() {
   var fabIo = null;
   if (contactSection && fabContact && window.IntersectionObserver) {
     fabIo = new IntersectionObserver(function (entries) {
-      fabContact.classList.toggle('is-off', entries[0].isIntersecting);
+      fabContact.classList.toggle('is-off', entries[entries.length - 1].isIntersecting);
     }, { threshold: 0.12 });
     fabIo.observe(contactSection);
   }
@@ -262,6 +267,10 @@ export function enhance() {
         signal: ctrl ? ctrl.signal : undefined
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(function (d) {
+        // FormSubmit rejects with HTTP 200 and the string "false", which is truthy
+        if (String(d.success) !== 'true') throw new Error(d.message);
         sent.textContent = SENT_MSG;
         form.reset();
       }).catch(function () {

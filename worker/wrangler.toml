@@ -2,6 +2,15 @@ name = "bio-chat"
 main = "chat.ts"
 compatibility_date = "2026-09-01"
 
+# Keep the console.error lines: they alone say why the provider refused.
+[observability]
+enabled = true
+
+# Console lines only: invocation logs would keep visitor IPs for 7 days, past the 48 hours the
+# widget promises.
+[observability.logs]
+invocation_logs = false
+
 # Counters for the rate limit and the daily cap. Without it the worker refuses to answer, because
 # a worker isolate is too short-lived for an in-memory counter to bound anything.
 # Create with: bunx wrangler kv namespace create CHAT_KV — then paste the id below.
@@ -9,9 +18,10 @@ compatibility_date = "2026-09-01"
 binding = "CHAT_KV"
 id = "d8d9a8dbed0840bcaea9e2b2f3d60e0e"
 
-# Atomic per-caller limiting at the edge. A counter built on KV is read-then-write, so a
-# concurrent burst all reads the same value and passes together — measured at 40 requests through
-# a limit of 5. This binding is what actually holds the line in production.
+# Per-caller limiting at the edge: approximate, counted per Cloudflare location. A counter built
+# on KV is read-then-write, so a concurrent burst all reads the same value and passes together —
+# measured at 40 requests through a limit of 5. Production limits callers through this binding
+# instead; it is not a hard cap either.
 [[ratelimits]]
 name = "RATE_LIMITER"
 namespace_id = "1001"

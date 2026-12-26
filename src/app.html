@@ -2,8 +2,10 @@
 <html lang="en">
 
 <head>
-  <!-- stamps .js before CSS loads; html:not(.js) rules keep [data-reveal] content visible without JS -->
-  <script>document.documentElement.classList.add('js')</script>
+  <!-- stamps .js before CSS loads; html:not(.js) rules keep [data-reveal] content visible without JS, or when the app bundle fails to load (unhandled rejection) -->
+  <script>document.documentElement.classList.add('js');
+    function dropJs() { document.documentElement.classList.remove('js'); }
+    addEventListener('unhandledrejection', dropJs);</script>
   <!-- inline and before the stylesheet so the look is on <html> at first paint, never a flash of
        the wrong palette. Only place the hour map lives: 05–14 morning, 14–19 dusk, else night -->
   <script>(function () {

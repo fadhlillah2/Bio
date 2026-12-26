@@ -27,7 +27,7 @@
     <p class="game-lives">Lives <span data-lives>{state.lives}</span></p>
     <h1>Super Mario Bros. <span>World {state.levelId}</span></h1>
   </header>
-  <section bind:this={root} data-mario aria-label="Super Mario Bros. game" aria-describedby="mario-instructions">
+  <section bind:this={root} data-mario tabindex="-1" aria-label="Super Mario Bros. game" aria-describedby="mario-instructions">
     <div class="game-stage">
       <canvas width="256" height="240" tabindex="0" aria-label={"World " + state.levelId + " game screen"} aria-describedby="mario-instructions">
         Mario needs JavaScript and a browser with Canvas support.
@@ -39,12 +39,12 @@
       </div>
     </div>
     <div class="game-panel">
-      <div class="game-actions" aria-label="Game actions">
+      <div class="game-actions" role="group" aria-label="Game actions">
         <button type="button" data-action="pause" disabled>Pause</button>
         <button type="button" data-action="mute" aria-pressed="false">Mute</button>
         <button type="button" data-action="restart">Restart</button>
       </div>
-      <div class="touch-controls" aria-label="Touch controls">
+      <div class="touch-controls" role="group" aria-label="Touch controls">
         <div class="directions">
           <button type="button" data-control="left" aria-label="Move left">←</button>
           <button type="button" data-control="down" aria-label="Crouch or enter pipe">↓</button>
