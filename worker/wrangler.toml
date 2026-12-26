@@ -6,6 +6,11 @@ compatibility_date = "2026-09-01"
 [observability]
 enabled = true
 
+# Console lines only: invocation logs would keep visitor IPs for 7 days, past the 48 hours the
+# widget promises.
+[observability.logs]
+invocation_logs = false
+
 # Counters for the rate limit and the daily cap. Without it the worker refuses to answer, because
 # a worker isolate is too short-lived for an in-memory counter to bound anything.
 # Create with: bunx wrangler kv namespace create CHAT_KV — then paste the id below.
