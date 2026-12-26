@@ -181,9 +181,11 @@ longer in the tree (see [Archive](#archive)).
 
 - **v1.15 EN / v1.1 ID** (2026-11-15, objective and role-format correction) — replaces the
   job-seeking objective with an evidence-based summary of backend experience, Java/Spring Boot,
-  the existing microservice scale/latency claims, Python/Django and Node.js, LLM/RAG integrations
-  and AI-assisted tooling; retains international remote or Jakarta hybrid availability. The ID
-  profile translates the same facts. All experience bullets, dates and other sections are unchanged.
+  the existing microservice scale/latency claims, Python/Django and Node.js, LLM/RAG integrations,
+  and AI-assisted tooling as personal projects; retains the banking, healthcare and fintech domains
+  and the v1.14 availability (international remote preferred, Jakarta hybrid accepted, fully
+  on-site roles excluded). The ID profile translates the same facts. All experience bullets, dates
+  and other sections are unchanged.
   Both generators now bold an undated role immediately below a company header, including Fineksi;
   dated roles are unchanged. They also accept the Indonesian section labels PROFIL and PENDIDIKAN,
   so the ID degree line is now bold-italic like the EN one. All current PDFs regenerated, now

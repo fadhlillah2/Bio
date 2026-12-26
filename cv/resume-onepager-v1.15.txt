@@ -2,7 +2,7 @@ FADHLILLAH
 South Jakarta, Indonesia • email <fadhlillah949699@gmail.com> • phone <wa.me/6285157043131> • LinkedIn <linkedin.com/in/fadhlillah2> • GitHub <github.com/fadhlillah2>
 
 OBJECTIVE
-Backend Software Engineer with 6+ years of experience across banking, healthcare, and SaaS, specializing in Java and Spring Boot. Built and operated microservices serving 2M+ requests/day at sub-200ms, with additional backend experience in Python/Django and Node.js. Develops LLM/RAG integrations and AI-assisted engineering tooling. Available for international remote or Jakarta hybrid roles only.
+Backend Software Engineer with 6+ years of experience across banking, healthcare, and fintech, specializing in Java and Spring Boot. Built and operated microservices serving 2M+ requests/day at sub-200ms, with additional backend experience in Python/Django and Node.js. Develops LLM/RAG integrations, and AI-assisted engineering tooling as personal projects. International remote preferred; open to hybrid in Jakarta. Not available for fully on-site roles.
 
 EXPERIENCE
 FINEKSI                                                                                     Present
