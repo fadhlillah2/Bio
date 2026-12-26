@@ -6,9 +6,8 @@ __pycache__/
 Thumbs.db
 *.print.html
 .playwright-mcp/
-# Third-party agent skills are tracked; the rest of .claude/ stays local
-.claude/*
-!.claude/skills/
+# Agent tooling stays local
+.claude/
 CLAUDE.md
 *.tmp.pdf
 cv/drafts/
