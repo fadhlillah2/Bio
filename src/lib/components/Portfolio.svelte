@@ -108,7 +108,7 @@
               <div class="game-body">
                 <p class="flagship-badge">Interactive experiment &middot; WebGL2</p>
                 <h4 class="game-title">Gunung Arunika</h4>
-                <p class="game-desc">An open-world ski mountain built with Three.js on real Swiss elevation data. Ride the lifts, enter races, and ski the terrain park. Needs a desktop with a keyboard. The first load is about 75 MB, and the in-game text is in Indonesian.</p>
+                <p class="game-desc">An open-world ski mountain built with Three.js on real Swiss elevation data. Ride the lifts, enter races, and ski the terrain park. Needs a desktop with a keyboard. The first load is about 75 MB.</p>
                 <div class="flagship-cta">
                   <a href="https://fadhlillah2.github.io/ski-open-world/" class="btn btn-solid btn-sm" target="_blank" rel="noopener" aria-label="Play the Gunung Arunika demo (opens in new tab)">Play the demo</a>
                   <a href="https://github.com/fadhlillah2/ski-open-world" class="btn btn-ghost btn-sm" target="_blank" rel="noopener" aria-label="View the Gunung Arunika source on GitHub (opens in new tab)">View source <svg class="ico" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
