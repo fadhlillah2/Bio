@@ -188,7 +188,7 @@
             <ul class="cred-list">
               <li><strong>Problem:</strong> contract analysis for scanned and digital documents</li>
               <li><strong>Approach:</strong> RAG with hybrid search and EasyOCR ingestion for scanned contracts</li>
-              <li><strong>Stack:</strong> LangChain, Flask, ChromaDB, Groq (Llama 3.3 70B), Hugging Face embeddings, Next.js/TypeScript</li>
+              <li><strong>Stack:</strong> LangChain, Flask, ChromaDB embeddings, Groq (Llama 3.3 70B), Next.js/TypeScript</li>
               <li>Source: <a href="https://github.com/fadhlillah2/llama-docs-auditor" target="_blank" rel="noopener">github.com/fadhlillah2/llama-docs-auditor</a></li>
             </ul>
             <p class="cred-lead cred-lead-2">Rate Limiter (Go)</p>
