@@ -7,11 +7,11 @@
           <p class="section-deck">Reach me directly via <a href="https://wa.me/6285157043131?text=Hi%20Fadhlillah%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener">WhatsApp</a> or <a href="mailto:fadhlillah949699@gmail.com">email</a>, or use the form below.</p>
           <div class="contact-prompts">
             <details>
-              <summary>Hiring for a Role</summary>
-              <p>I am targeting Senior Backend Engineer / Software Engineer roles: international remote roles preferred, or hybrid in Jakarta. Not available for fully on-site roles. Share the job description, main stack and working arrangement. You can review my <a href="#resume">experience and CV</a> before reaching out.</p>
+              <summary>Have a Role for Me?</summary>
+              <p>I am open to work as a Senior Backend Engineer / Software Engineer: international remote roles preferred, or hybrid in Jakarta. Not available for fully on-site roles. Share the job description, main stack and working arrangement. You can review my <a href="#resume">experience and CV</a> before reaching out.</p>
             </details>
             <details>
-              <summary>Discussing a Project</summary>
+              <summary>Have a Project for Me?</summary>
               <p>Share the problem, your current system, the result you need, and any target delivery date. If you have a scope or budget range, include it. The next step is a short chat to clarify the work before agreeing scope and milestones.</p>
             </details>
           </div>
