@@ -334,7 +334,8 @@ try {
       const card = matches[0].closest('.game-card');
       const hrefs = [...card.querySelectorAll('.flagship-cta a')].map(a => a.href);
       const img = card.querySelector('img');
-      if (card !== [...document.querySelectorAll('#portfolio .game-card')].at(-1)
+      if (card !== document.querySelector('#portfolio .game-card')
+        || card.nextElementSibling?.querySelector('.game-title')?.textContent.trim() !== 'Super Mario Bros.'
         || hrefs.length !== 2 || hrefs[0] !== 'https://fadhlillah2.github.io/ski-open-world/'
         || hrefs[1] !== 'https://github.com/fadhlillah2/ski-open-world'
         || !img || img.getAttribute('src') !== '/Bio/assets/img/gunung-arunika.jpg'
@@ -342,7 +343,7 @@ try {
       img.scrollIntoView({ block: 'center', behavior: 'instant' });
       await img.decode();
       return img.complete && img.naturalWidth === 1200 && img.naturalHeight === 675; })()`,
-    "unique Gunung Arunika card sits last with exact demo and source links and a loaded 1200x675 screenshot");
+    "unique Gunung Arunika card sits first, directly before Super Mario Bros., with exact demo and source links and a loaded 1200x675 screenshot");
   await js("window.scrollTo(0, 0)");
   await check(`[...document.querySelectorAll('#portfolio .flagship-title')].filter(e => e.textContent.trim().startsWith('Fineksi')).length === 1`,
     "only the Fineksi card title starts with Fineksi");
