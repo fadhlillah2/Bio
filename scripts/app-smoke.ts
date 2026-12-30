@@ -328,6 +328,22 @@ try {
         && !!img && img.getAttribute('src').endsWith('/assets/img/gridlock.png')
         && img.getAttribute('width') === '1200' && img.getAttribute('height') === '675'; })()`,
     "Gridlock card links demo and source with a sized screenshot");
+  await check(`(async () => { const titles = [...document.querySelectorAll('#portfolio .game-title')];
+      const matches = titles.filter(e => e.textContent.trim() === 'Gunung Arunika');
+      if (matches.length !== 1) return false;
+      const card = matches[0].closest('.game-card');
+      const hrefs = [...card.querySelectorAll('.flagship-cta a')].map(a => a.href);
+      const img = card.querySelector('img');
+      if (card !== [...document.querySelectorAll('#portfolio .game-card')].at(-1)
+        || hrefs.length !== 2 || hrefs[0] !== 'https://fadhlillah2.github.io/ski-open-world/'
+        || hrefs[1] !== 'https://github.com/fadhlillah2/ski-open-world'
+        || !img || img.getAttribute('src') !== '/Bio/assets/img/gunung-arunika.jpg'
+        || img.getAttribute('width') !== '1200' || img.getAttribute('height') !== '675') return false;
+      img.scrollIntoView({ block: 'center', behavior: 'instant' });
+      await img.decode();
+      return img.complete && img.naturalWidth === 1200 && img.naturalHeight === 675; })()`,
+    "unique Gunung Arunika card sits last with exact demo and source links and a loaded 1200x675 screenshot");
+  await js("window.scrollTo(0, 0)");
   await check(`[...document.querySelectorAll('#portfolio .flagship-title')].filter(e => e.textContent.trim().startsWith('Fineksi')).length === 1`,
     "only the Fineksi card title starts with Fineksi");
   const originalLook = await js("document.documentElement.getAttribute('data-look')");
