@@ -4,7 +4,7 @@ This is the source of my portfolio site, live at [fadhlillah2.github.io/Bio](htt
 
 ## About me
 
-I am a software engineer with 6+ years across banking, healthcare and fintech, targeting Senior Backend Engineer / Software Engineer roles. Java/Spring Boot is my core: at Danamon, I built and operated microservices serving 2M+ requests/day. My current work at Fineksi covers document extraction, cross-document checks and financial-data pipelines, and my freelance work at FOX Asset covers multi-tenant Django REST Framework backends. I prefer international remote roles and am open to hybrid in Jakarta (UTC+7) and to consulting, but not to fully on-site roles. The details are on [the site](https://fadhlillah2.github.io/Bio/), and [cv/README.md](cv/README.md#current--which-file-do-i-send) lists the current CV files.
+I am a software engineer with 6+ years across banking, healthcare and fintech, open to work as a Senior Backend Engineer / Software Engineer. Java/Spring Boot is my core: at Danamon, I built and operated microservices serving 2M+ requests/day. My current work at Fineksi covers document extraction, cross-document checks and financial-data pipelines, and my freelance work at FOX Asset covers multi-tenant Django REST Framework backends. I prefer international remote roles and am open to hybrid in Jakarta (UTC+7) and to consulting, but not to fully on-site roles. The details are on [the site](https://fadhlillah2.github.io/Bio/), and [cv/README.md](cv/README.md#current--which-file-do-i-send) lists the current CV files.
 
 ## Layout
 

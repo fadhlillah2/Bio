@@ -28,7 +28,7 @@
     "@type": "Person",
     "name": "Fadhlillah",
     "jobTitle": "Software Engineer",
-    "description": "Software Engineer with 6+ years in backend development, targeting Senior Backend Engineer roles. Java/Spring Boot, AI integration and personal agent-tooling projects. International remote preferred; Jakarta hybrid; remote or hybrid only.",
+    "description": "Software Engineer with 6+ years in backend development, open to work as a Senior Backend Engineer. Java/Spring Boot, AI integration and personal agent-tooling projects. International remote preferred; Jakarta hybrid; remote or hybrid only.",
     "url": "https://fadhlillah2.github.io/Bio/",
     "email": "fadhlillah949699@gmail.com",
     "image": "https://fadhlillah2.github.io/Bio/assets/img/portrait.jpg",

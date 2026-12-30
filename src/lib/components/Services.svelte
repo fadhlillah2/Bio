@@ -48,20 +48,20 @@
           <li class="service-card">
             <span class="service-icon"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span>
             <h3>Technical Consulting</h3>
-            <p>Make architecture and technology choices before committing budget, grounded in hands-on delivery across banking, healthcare, SaaS, and cloud environments.</p>
+            <p>I help you choose architecture and technology before you commit budget, grounded in hands-on delivery across banking, healthcare, SaaS, and cloud environments.</p>
           </li>
         </ul>
 
         <div class="how-we-work" data-reveal>
           <h3>One Backend Workflow, Delivered</h3>
-          <p class="section-deck">Build or improve one defined workflow in your existing product—for example, project status, approvals, or a reporting API.</p>
+          <p class="section-deck">I build or improve one defined workflow in your existing product—for example, project status, approvals, or a reporting API.</p>
           <ol>
-            <li>Share the current system, affected users, desired result, and any target date</li>
-            <li>Agree scope and code ownership in writing before implementation</li>
-            <li>Deliver scoped backend changes and tests for the agreed behavior, with regular check-ins</li>
-            <li>Hand over source code, API examples, documentation, and deployment details for the maintaining team</li>
+            <li>You share the current system, affected users, desired result, and any target date</li>
+            <li>We agree scope and code ownership in writing before implementation</li>
+            <li>I deliver scoped backend changes and tests for the agreed behavior, with regular check-ins</li>
+            <li>I hand over source code, API examples, documentation, and deployment details to the maintaining team</li>
           </ol>
-          <p class="section-deck"><strong>Freelance Availability: 40–60 hours/week &middot; Jakarta (UTC+7).</strong> Milestones, price, delivery dates, and support are agreed for each engagement. <a href="https://wa.me/6285157043131?text=Hi%20Fadhlillah%2C%20I%20would%20like%20to%20discuss%20one%20backend%20workflow%20for%20my%20business.%20My%20current%20system%20is%3A%20...%20The%20result%20I%20need%20is%3A%20..." target="_blank" rel="noopener">Discuss your workflow on WhatsApp</a>.</p>
+          <p class="section-deck"><strong>Freelance Availability: open, hours agreed per project &middot; Jakarta (UTC+7).</strong> Milestones, price, delivery dates, and support are agreed for each engagement. <a href="https://wa.me/6285157043131?text=Hi%20Fadhlillah%2C%20I%20would%20like%20to%20discuss%20one%20backend%20workflow%20for%20my%20business.%20My%20current%20system%20is%3A%20...%20The%20result%20I%20need%20is%3A%20..." target="_blank" rel="noopener">Discuss your workflow on WhatsApp</a>.</p>
           <p class="how-we-work-scale">My delivery history includes a 2-week AWS/DevOps security engagement, an SFTP automation platform built in 10 days against a 17-day plan, and an ongoing multi-module backend build (~21,000 lines of Python across two modules).</p>
         </div>
 

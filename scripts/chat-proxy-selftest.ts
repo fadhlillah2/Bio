@@ -556,7 +556,7 @@ assert(
 const FACTS = siteFacts(ROOT);
 assert(FACTS.includes('"Software Engineer — Fineksi"'), "site facts quote the About Current fact verbatim");
 assert(
-  FACTS.includes('"Freelance Availability: 40–60 hours/week · Jakarta (UTC+7)."') && !FACTS.includes("&middot;"),
+  FACTS.includes('"Freelance Availability: open, hours agreed per project · Jakarta (UTC+7)."') && !FACTS.includes("&middot;"),
   "site facts quote the Services availability sentence with the entity decoded"
 );
 assert(
@@ -572,12 +572,12 @@ assert.equal(
 - About section, "Current" fact: "Software Engineer — Fineksi"
 - About section, commercial experience: "At Danamon, I built and operated Spring Boot microservices serving 2M+ requests/day. My current work at Fineksi covers document extraction, cross-document checks and financial-data pipelines with Node.js, Express, MySQL and React. My freelance work for FOX Asset covers multi-tenant Django REST Framework backends and release safeguards."
 - About section, personal AI projects: "Alongside commercial work, I develop and maintain AI-assisted engineering tooling: multi-agent workflows, tool-calling and streaming adapters, and reproducible prompt evaluation. My project work also includes Contract Advisor RAG, a Top 50 entry at the Meta Llama Hackathon 2025."
-- About section, target roles and availability: "Targeting Senior Backend Engineer / Software Engineer roles focused on AI integration and agent tooling. International remote roles preferred; open to hybrid in Jakarta. Not available for fully on-site roles. Also open to consulting engagements."
+- About section, target roles and availability: "Open to work as a Senior Backend Engineer / Software Engineer, focused on AI integration and agent tooling. International remote roles preferred; open to hybrid in Jakarta. Not available for fully on-site roles. Also open to consulting engagements."
 - Experience timeline, Fineksi entry: "Software Engineer", dates "Present"
 - Hero proof list "Commercial experience": "Fineksi"
 - Project Showcase, flagship card: "Fineksi — Financial Document Processing"
 - JSON-LD "worksFor": "Fineksi"
-- Services section: "Freelance Availability: 40–60 hours/week · Jakarta (UTC+7)."
+- Services section: "Freelance Availability: open, hours agreed per project · Jakarta (UTC+7)."
 - Skills section, "DevOps / Cloud" group: "Kubernetes"`,
   "site facts output equals the contract block exactly"
 );
