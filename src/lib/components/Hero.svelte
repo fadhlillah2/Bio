@@ -30,12 +30,12 @@
           </nav>
 
           <div class="hero-cta">
-            <a href={base + "/cv/resume-onepager-v1.17.pdf"} class="btn btn-solid" download="Fadhlillah - Backend Software Engineer - CV (1 page).pdf">Download CV — 1 page (PDF)</a>
+            <a href={base + "/cv/Fadhlillah-CV-1-Page-EN.pdf"} class="btn btn-solid" download="Fadhlillah - Backend Software Engineer - CV (1 page).pdf">Download CV — 1 page (PDF)</a>
             <a href="https://wa.me/6285157043131?text=Hi%20Fadhlillah%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" class="btn btn-ghost" aria-label="Message on WhatsApp (opens in new tab)"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg> Message on WhatsApp</a>
-            <a href={base + "/cv/resume-v8.12.pdf"} class="plain-link" download="Fadhlillah - Backend Software Engineer - CV (full).pdf">Full CV (PDF)</a>
+            <a href={base + "/cv/Fadhlillah-CV-Full-EN.pdf"} class="plain-link" download="Fadhlillah - Backend Software Engineer - CV (full).pdf">Full CV (PDF)</a>
           </div>
 
-          <p class="hero-buyer">Scaling a business and need software built? <a href="#services">See services &amp; proven outcomes <span aria-hidden="true">&rarr;</span></a> &middot; <a href={base + "/cv/consulting-onepager-en-v1.10.pdf"} download="Fadhlillah - Software Engineering Services.pdf">Consulting one-pager (PDF)</a></p>
+          <p class="hero-buyer">Scaling a business and need software built? <a href="#services">See services &amp; proven outcomes <span aria-hidden="true">&rarr;</span></a> &middot; <a href={base + "/cv/Fadhlillah-Services-EN.pdf"} download="Fadhlillah - Software Engineering Services.pdf">Consulting one-pager (PDF)</a></p>
         </div>
 
         <div class="term" id="hero-term" role="img" aria-label="Terminal profile: Senior Backend Engineer, Java/Spring Boot, Python and Node.js. Banking microservices served 2M+ requests per day at sub-200ms. Personal projects cover RAG and agent tooling. Based in Jakarta, seeking international remote roles first or Jakarta hybrid; remote or hybrid only.">

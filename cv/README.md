@@ -18,36 +18,43 @@ Git history (see [Superseded versions](#superseded-versions)).
 
 ```
 cv/
-├── README.md                               ← this file: which file to use + full version history
-├── build-pdf.ts                            ← Bun .txt → .pdf generator and verifier
-├── build-pdf.py                            ← independent Python reference oracle
-├── resume-vX.Y.txt / .pdf                  ← official full CV — LinkedIn mirror, 2 pages
-├── resume-onepager-vX.Y.txt / .pdf         ← English recruiter/ATS edition, 1 page
-├── resume-onepager-id-vX.Y.txt / .pdf      ← Bahasa Indonesia companion, same facts, 1 page
-├── consulting-onepager-en-vX.Y.txt / .pdf  ← business-buyer one-pager, English
-├── consulting-onepager-id-vX.Y.txt / .pdf  ← business-buyer one-pager, Bahasa Indonesia
-└── drafts/                                 ← LinkedIn paste-ready drafts (gitignored, local-only)
+├── README.md                           ← this file: which file to use + full version history
+├── build-pdf.ts                        ← Bun .txt → .pdf generator and verifier
+├── build-pdf.py                        ← independent Python reference oracle
+├── Fadhlillah-CV-1-Page-EN.txt / .pdf  ← English recruiter/ATS edition, 1 page
+├── Fadhlillah-CV-1-Page-ID.txt / .pdf  ← Bahasa Indonesia companion, same facts, 1 page
+├── Fadhlillah-CV-Full-EN.txt / .pdf    ← official full CV, LinkedIn mirror, 2 pages
+├── Fadhlillah-Services-EN.txt / .pdf   ← business-buyer one-pager, English
+├── Fadhlillah-Services-ID.txt / .pdf   ← business-buyer one-pager, Bahasa Indonesia
+└── drafts/                             ← LinkedIn paste-ready drafts (gitignored, local-only)
 ```
 
 The version numbers in play right now are listed once, under [Current](#current--which-file-do-i-send)
 — nowhere else in this file outside the Changelog.
 
-Naming convention: `<artifact>[-<lang>]-v<major.minor>.<ext>` — artifact ∈ {`resume`,
-`resume-onepager`, `consulting-onepager`}; `-en`/`-id` identifies language companions; the English recruiter edition keeps its existing
-unsuffixed name for compatibility; every `.pdf` sits next to the same-named `.txt` it is generated from.
+Naming convention: `Fadhlillah-<document>-<LANG>.<ext>`, where the document is `CV-1-Page`, `CV-Full`
+or `Services` and the language is `EN` or `ID`. The name says what the file is and never carries a
+version number, so public links keep working when a CV is updated. Every `.pdf` sits next to the
+same-named `.txt` it is generated from. Both generators choose the layout and the language from the
+file name.
 
-> Naming normalized 2026-07-19 (`resume-1pager-*` → `resume-onepager-*`, EN consulting gained its
-> `-en` suffix; content unchanged, no bump). Current PDFs carry Titles matching the new naming.
+> Renamed 2026-12-31. Only the names and the PDF titles changed; the text, the layout and the
+> version numbers are the same. The Changelog below still uses the old names:
+> `resume-onepager-v1.17` → `Fadhlillah-CV-1-Page-EN`, `resume-onepager-id-v1.3` →
+> `Fadhlillah-CV-1-Page-ID`, `resume-v8.12` → `Fadhlillah-CV-Full-EN`,
+> `consulting-onepager-en-v1.10` → `Fadhlillah-Services-EN`, `consulting-onepager-id-v1.10` →
+> `Fadhlillah-Services-ID`. An earlier rename on 2026-07-19 turned `resume-1pager-*` into
+> `resume-onepager-*`.
 
 ## Current — which file do I send?
 
-| File                                                                   | Use it for                                                                                                        |
-|------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| [`resume-v8.12.pdf`](resume-v8.12.pdf)                                 | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
-| [`resume-onepager-v1.17.pdf`](resume-onepager-v1.17.pdf)               | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
-| [`resume-onepager-id-v1.3.pdf`](resume-onepager-id-v1.3.pdf)           | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
-| [`consulting-onepager-en-v1.10.pdf`](consulting-onepager-en-v1.10.pdf) | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
-| [`consulting-onepager-id-v1.10.pdf`](consulting-onepager-id-v1.10.pdf) | Business buyer / consulting lead (Bahasa Indonesia) — faithful translation of EN, same claims verbatim            |
+| File                                                         | Version | Use it for                                                                                                        |
+|--------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------------------|
+| [`Fadhlillah-CV-Full-EN.pdf`](Fadhlillah-CV-Full-EN.pdf)     | 8.12    | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
+| [`Fadhlillah-CV-1-Page-EN.pdf`](Fadhlillah-CV-1-Page-EN.pdf) | 1.17    | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
+| [`Fadhlillah-CV-1-Page-ID.pdf`](Fadhlillah-CV-1-Page-ID.pdf) | 1.3     | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
+| [`Fadhlillah-Services-EN.pdf`](Fadhlillah-Services-EN.pdf)   | 1.10    | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
+| [`Fadhlillah-Services-ID.pdf`](Fadhlillah-Services-ID.pdf)   | 1.10    | Business buyer / consulting lead (Bahasa Indonesia) — faithful translation of EN, same claims verbatim            |
 
 Each `.pdf` is generated from its same-named `.txt` (the `.txt` is the editable source of truth
 for that artifact); `build-pdf.ts` is the current generator and `build-pdf.py` is its reference
@@ -100,7 +107,8 @@ PDF generation.
 
 ```bash
 bun run cv:selftest
-bun cv/build-pdf.ts cv/resume-vX.Y.txt [max_pages]
+bun cv/build-pdf.ts cv/Fadhlillah-CV-1-Page-EN.txt
+bun cv/build-pdf.ts cv/Fadhlillah-CV-Full-EN.txt 2
 python3 cv/build-pdf.py --selftest  # independent parser oracle; no pypdf needed
 ```
 
@@ -395,7 +403,8 @@ This folder holds one version per artifact: the current one. The `archive/` fold
 2026-12-31 at the user's request, `resume-v8.2` included, so that there is a single source. Nothing
 is lost: the last commit that has the folder is `0f7dbce`, so
 `git show 0f7dbce:cv/archive/<file>` prints any of those files. Versions pruned earlier are in older
-commits. Never distribute a superseded version. The [Changelog](#changelog) above remains the
+commits, and versions from before the 2026-12-31 rename are there under their old names. Never
+distribute a superseded version. The [Changelog](#changelog) above remains the
 complete record.
 
 Removed from the tracked/public tree 2026-07-10:
@@ -436,36 +445,21 @@ artifact.
   `bun run chat:worker:build` in the same commit, and `.github/workflows/deploy-worker.yml`
   redeploys the worker automatically on the push; the `chat:worker:build --check` gate (part of
   `check:regressions`) fails the build on a stale bundle.
-- On version bump, also update ALL version-pinned links:
-  (a) in-repo — scan every home component and writeup route:
-  `rg -o 'cv/(resume|consulting)[^"} ]+' src/lib/components src/routes | wc -l`.
-  Each artifact is linked in more than one spot; update every one or the live site 404s:
-  - `cv/resume-vX.Y.pdf` ×4 (hero **secondary** "Full CV" + both Experience-section CTA rows
-    + the **FOX delivery writeup**) and
-    `cv/resume-vX.Y.txt` ×2 ("Plain-text version" in both CTA rows);
-  - `cv/resume-onepager-vX.Y.pdf` ×5 (**top-bar** "Download CV" + hero **primary** "Download CV"
-    + both Experience-section CTA rows + the **writeup top bar**) — bumps on its OWN `v1.x`
-    scheme, not with the resume's `v8.x`;
-  - `cv/resume-onepager-id-vX.Y.pdf` ×2 (both Experience-section CTA rows);
-  - `cv/consulting-onepager-en-vX.Y.pdf` ×2 (hero buyer line + Services) and
-    `cv/consulting-onepager-id-vX.Y.pdf` ×2 (Services button + the Bahasa Indonesia line);
-  (b) outside this repo — the **Resume badge in the GitHub profile README**
-  (repo `fadhlillah2/fadhlillah2`) points to
-  `https://fadhlillah2.github.io/Bio/cv/resume-vX.Y.pdf` (the full CV). Every
-  full-CV bump breaks that link until it is updated in the separate profile repository; local
-  edits here do not update its badge.
-- Version scheme: resume = `vX.Y`, LinkedIn profile = `vN`, 1-pagers = `v1.0`-style per artifact.
-  Bump on any content change.
-- **Artifact roles:** `resume-vX.Y` = official CV (LinkedIn mirror);
-  `resume-onepager` / `resume-onepager-id` = EN/ID recruiter/ATS editions (curated; may use
+- **To update a CV:** overwrite the `.txt` under the same name, regenerate the PDF, run
+  `bun run chat:worker:build` if the full CV changed, raise the version in **Current**, and add a
+  **Changelog** entry, all in the same commit. The file name stays the same, so the links on the site
+  and in the GitHub profile README (repo `fadhlillah2/fadhlillah2`) need no change.
+- Version scheme: each CV has its own `X.Y` number, kept in **Current** and the **Changelog** and never
+  in the file name; LinkedIn profile snapshots use `vN`. Bump on any content change.
+- **Artifact roles:** `Fadhlillah-CV-Full-EN` = official CV (LinkedIn mirror);
+  `Fadhlillah-CV-1-Page-EN` / `Fadhlillah-CV-1-Page-ID` = EN/ID recruiter/ATS editions (curated; may use
   user-approved, repository-supported facts independently of the full mirror; keep the same claims
-  across languages and never *contradict* verified LinkedIn facts); `consulting-onepager-{en,id}` = business-buyer artifact
+  across languages and never *contradict* verified LinkedIn facts); `Fadhlillah-Services-{EN,ID}` = business-buyer artifact
   (site-Services wording; metrics must be resume-sourced or, for portfolio projects, verified
   against the project repo's README the same way the site's portfolio cards are; keep EN/ID in
   lock-step — same claims, translated wording only). Regenerate each PDF via `build-pdf.ts` on any change.
-- New version → add a **Changelog** entry, swap the file in **Current**, and delete the superseded
-  `.txt` and `.pdf` in the same commit; Git history keeps them. **Current**, the **Changelog** and
-  **Superseded versions** are the only places a version number appears in this README — keep it that
+- Git history keeps every superseded version. **Current**, the **Changelog**, the rename note and
+  **Superseded versions** are the only places a version number appears in this README; keep it that
   way.
 - **Website and ATS policy (user-approved 2026-11-14):** the website and curated recruiter editions
   may add repository-supported commercial work and personal projects independently of the full

@@ -69,7 +69,7 @@ def check():
         verify("Bun Chrome signal")
 
         # Replay an existing PDF through the real verifier/stamp without rendering current CVs.
-        current = next((ROOT / "cv").glob("resume-onepager-v*.txt"))
+        current = ROOT / "cv/Fadhlillah-CV-1-Page-EN.txt"
         src.write_bytes(current.read_bytes())
         env["CV_CLEANUP_PDF"] = str(current.with_suffix(".pdf"))
         chrome.write_text('#!/bin/sh\nfor arg in "$@"; do\n'
