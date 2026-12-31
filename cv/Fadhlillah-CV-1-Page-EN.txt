@@ -3,15 +3,15 @@ Backend Software Engineer | Java, Spring Boot, Node.js, Python, Go | AI Integrat
 Central Jakarta, Indonesia (UTC+7) • email <fadhlillah949699@gmail.com> • phone <wa.me/6285157043131> • LinkedIn <linkedin.com/in/fadhlillah2> • GitHub <github.com/fadhlillah2> • Portfolio <fadhlillah2.github.io/Bio>
 
 SUMMARY
-Backend engineer with 6+ years of experience in banking, healthcare and fintech. Main stack: Java and Spring Boot. Built and operated microservices serving 2M+ requests/day, delivered a file transfer (SFTP) automation platform in 10 days against a 17-day plan, and made healthcare reports 700% faster. Builds AI agent tools as personal projects. Open to full-time or contract roles, remote worldwide or hybrid in Jakarta.
+Backend engineer with 6+ years of experience in banking, healthcare and fintech. Main stack: Java and Spring Boot. Built and operated bank microservices serving 2M+ requests/day, and automated daily reconciliation. Builds AI agent tools as personal projects. Open to full-time or contract roles, remote worldwide or hybrid in Jakarta.
 
 EXPERIENCE
 FINEKSI                                                                       JAKARTA, ID (REMOTE)
 Software Engineer                                                               Feb 2026 – Present
 - Built resumable document uploads for corporate onboarding (Node.js, Express, MySQL)
 - Built pipelines that turn financial statements into company and industry ratios
-- Moved Excel report generation from browser to server, with automated tests to confirm the same output
-- Worked on document extraction, cross-document checks and React interfaces for document review
+- Moved Excel report generation to the server; wrote 900+ unit tests for the document-checking backend
+- Added support for analyst review of company ownership/control and an audit trail for document review
 
 FOX ASSET — INFINITY WAVE SDN BHD                                                MALAYSIA (REMOTE)
 Backend Software Engineer | Freelance                                           Dec 2025 – Present
@@ -21,12 +21,14 @@ Backend Software Engineer | Freelance                                           
 
 BANK DANAMON                                                                             JAKARTA, ID
 Software Engineer                                                                Aug 2023 – Aug 2026
-- Built and operated 12 Spring Boot microservices serving 2M+ requests/day at sub-200ms response times
-- Built and maintained iRecon, the bank's central engine for settling corporate transaction data (Java)
+- Built and operated 12 Spring Boot microservices: 2M+ requests/day at sub-200ms, 500k+ transactions/day
+- Built and maintained iRecon (Java), the bank's central reconciliation engine for corporate transaction data
 - Automated daily reconciliation and reporting, with 10 report formats including SWIFT MT940/942/950
+- Shipped Financial Supply Chain modules: core-banking integration, maker-checker approval, audit trail
 - Delivered an SFTP automation platform in 10 days against a 17-day plan using AI-assisted development
 - Used LLM tools to cut documentation time from 40 hours to 4 and lift core-module test coverage to 95%
 - Implemented OAuth 2.0, JWT and AES-256 across the services, passing internal security audits
+- Shared service ownership within a 5-person engineering team and informally mentored peers
 
 IDSTAR                                                                             SOUTH JAKARTA, ID
 Backend Software Engineer | Remote                                               Mar 2023 – Jul 2023
@@ -34,8 +36,8 @@ Backend Software Engineer | Remote                                              
 
 ASSIST.ID                                                                    PEKANBARU CITY, RIAU, ID
 Backend Software Engineer                                                        Jul 2020 – Feb 2023
-- Built 100+ RESTful APIs for a healthcare system and integrated 40+ external APIs (payments, SMS)
-- Made reports 700% faster through query tuning and MongoDB materialized views
+- Built 100+ Node.js REST APIs for a healthcare system; integrated 40+ external APIs (payments, SMS)
+- Made reports 700% faster (from 10–15 minutes) with query tuning and MongoDB materialized views
 
 SKILLS
 Languages    : Java, Python, JavaScript/TypeScript, Go, SQL
@@ -44,7 +46,6 @@ Architecture : Microservices, REST, event-driven systems, hexagonal architecture
 Data         : PostgreSQL, MySQL, SQL Server, MongoDB, Redis, Kafka
 AI/Tooling   : RAG, LangChain, Claude Code, Codex, agent orchestration, tool calling, prompt evaluation
 Delivery     : Docker, Kubernetes, CI/CD (GitHub Actions), AWS (ECS, ECR), Azure, JUnit 5, Mockito
-Security     : OAuth 2.0, JWT, SSO, AES-256, OWASP Top 10
 
 PERSONAL PROJECTS
 - AI agent tooling: adapter between Claude Code and Codex, multi-agent workflows, prompt A/B tests

@@ -3,15 +3,15 @@ Backend Software Engineer | Java, Spring Boot, Node.js, Python, Go | Integrasi A
 Jakarta Pusat, Indonesia (UTC+7) • email <fadhlillah949699@gmail.com> • telepon <wa.me/6285157043131> • LinkedIn <linkedin.com/in/fadhlillah2> • GitHub <github.com/fadhlillah2> • Portofolio <fadhlillah2.github.io/Bio>
 
 PROFIL
-Backend engineer berpengalaman 6+ tahun di perbankan, kesehatan, dan fintech. Stack utama: Java dan Spring Boot. Membangun dan mengoperasikan microservice dengan 2 juta+ request/hari, merilis platform otomasi SFTP dalam 10 hari dari rencana 17 hari, dan mempercepat laporan kesehatan 700%. Membangun tool agen AI sebagai proyek pribadi. Terbuka untuk full-time atau kontrak, remote internasional atau hybrid di Jakarta.
+Backend engineer berpengalaman 6+ tahun di perbankan, kesehatan, dan fintech. Stack utama: Java dan Spring Boot. Membangun dan mengoperasikan microservice bank (2 juta+ request/hari) dan mengotomatiskan rekonsiliasi harian. Proyek pribadi: tool agen AI. Terbuka untuk full-time/kontrak, remote internasional atau hybrid Jakarta.
 
 PENGALAMAN
 FINEKSI                                                                       JAKARTA, ID (REMOTE)
 Software Engineer                                                              Feb 2026 – Saat ini
 - Membangun unggah dokumen resumable untuk onboarding perusahaan (Node.js, Express, MySQL)
 - Membangun pipeline yang mengubah laporan keuangan menjadi rasio perusahaan dan industri
-- Memindahkan pembuatan laporan Excel dari browser ke server, dengan tes otomatis agar hasilnya sama
-- Mengerjakan ekstraksi dokumen, cek lintas dokumen, dan antarmuka React untuk review dokumen
+- Memindahkan pembuatan laporan Excel ke server; menulis 900+ unit test backend pemeriksaan dokumen
+- Menambah dukungan review analis atas kepemilikan/kendali perusahaan dan audit trail review dokumen
 
 FOX ASSET — INFINITY WAVE SDN BHD                                                MALAYSIA (REMOTE)
 Backend Software Engineer | Freelance                                           Des 2025 – Saat ini
@@ -21,12 +21,14 @@ Backend Software Engineer | Freelance                                           
 
 BANK DANAMON                                                                             JAKARTA, ID
 Software Engineer                                                                Agu 2023 – Agu 2026
-- Membangun dan mengoperasikan 12 microservice Spring Boot: 2 juta+ request/hari, respons sub-200ms
-- Membangun dan merawat iRecon, mesin pusat bank untuk penyelesaian data transaksi korporat (Java)
+- Membuat dan mengelola 12 microservice Spring Boot: 2 jt+ request/hari (<200ms), 500 rb+ transaksi/hari
+- Membangun dan merawat iRecon (Java), mesin rekonsiliasi pusat bank untuk data transaksi korporat
 - Mengotomatiskan rekonsiliasi dan pelaporan harian; 10 format laporan termasuk SWIFT MT940/942/950
+- Merilis modul Financial Supply Chain: integrasi core banking, persetujuan maker-checker, audit trail
 - Merilis platform otomasi SFTP dalam 10 hari dari rencana 17 hari dengan pengembangan berbantuan AI
 - Memakai LLM: waktu dokumentasi turun dari 40 jam ke 4, test coverage modul inti naik hingga 95%
 - Menerapkan OAuth 2.0, JWT, dan AES-256 di seluruh layanan; lolos audit keamanan internal
+- Berbagi tanggung jawab layanan di tim engineer 5 orang; membimbing rekan secara informal
 
 IDSTAR                                                                       JAKARTA SELATAN, ID
 Backend Software Engineer | Remote                                               Mar 2023 – Jul 2023
@@ -34,8 +36,8 @@ Backend Software Engineer | Remote                                              
 
 ASSIST.ID                                                                    KOTA PEKANBARU, RIAU, ID
 Backend Software Engineer                                                        Jul 2020 – Feb 2023
-- Membangun 100+ RESTful API untuk sistem kesehatan; integrasi 40+ API eksternal (pembayaran, SMS)
-- Membuat laporan 700% lebih cepat lewat query tuning dan materialized view MongoDB
+- Membangun 100+ REST API Node.js untuk sistem kesehatan; integrasi 40+ API eksternal (payment, SMS)
+- Mempercepat laporan 700% dari semula 10–15 menit (query tuning, materialized view MongoDB)
 
 KEAHLIAN
 Bahasa       : Java, Python, JavaScript/TypeScript, Go, SQL
@@ -44,7 +46,6 @@ Arsitektur   : Microservices, REST, event-driven systems, hexagonal architecture
 Data         : PostgreSQL, MySQL, SQL Server, MongoDB, Redis, Kafka
 AI/Tooling   : RAG, LangChain, Claude Code, Codex, orkestrasi agen, tool calling, evaluasi prompt
 Delivery     : Docker, Kubernetes, CI/CD (GitHub Actions), AWS (ECS, ECR), Azure, JUnit 5, Mockito
-Keamanan     : OAuth 2.0, JWT, SSO, AES-256, OWASP Top 10
 
 PROYEK PRIBADI
 - Tooling agen AI: adapter antara Claude Code dan Codex, alur multi-agen, uji A/B prompt

@@ -51,8 +51,8 @@ file name.
 | File                                                         | Version | Use it for                                                                                                        |
 |--------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------------------|
 | [`Fadhlillah-CV-Full-EN.pdf`](Fadhlillah-CV-Full-EN.pdf)     | 8.12    | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
-| [`Fadhlillah-CV-1-Page-EN.pdf`](Fadhlillah-CV-1-Page-EN.pdf) | 1.17    | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
-| [`Fadhlillah-CV-1-Page-ID.pdf`](Fadhlillah-CV-1-Page-ID.pdf) | 1.3     | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
+| [`Fadhlillah-CV-1-Page-EN.pdf`](Fadhlillah-CV-1-Page-EN.pdf) | 1.18    | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
+| [`Fadhlillah-CV-1-Page-ID.pdf`](Fadhlillah-CV-1-Page-ID.pdf) | 1.4     | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
 | [`Fadhlillah-Services-EN.pdf`](Fadhlillah-Services-EN.pdf)   | 1.10    | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
 | [`Fadhlillah-Services-ID.pdf`](Fadhlillah-Services-ID.pdf)   | 1.10    | Business buyer / consulting lead (Bahasa Indonesia) — faithful translation of EN, same claims verbatim            |
 
@@ -213,6 +213,18 @@ archived refer to the `archive/` folder, removed on 2026-12-31.
 
 ### resume-onepager — recruiter/ATS edition
 
+- **v1.18 EN / v1.4 ID** (2026-12-31, stronger evidence for fintech backend roles) — SUMMARY (ID:
+  PROFIL) now names daily bank reconciliation instead of the SFTP and 700% claims, which stay in the
+  bullets. Danamon regains facts that earlier versions cut to fit one page: the Financial Supply Chain
+  modules, 500k+ transactions/day, and the 5-person team and peer mentoring line (user-confirmed, not
+  on LinkedIn). iRecon is now "the bank's central reconciliation engine for corporate transaction
+  data". In Fineksi, analyst review of company ownership and control and the audit trail replace the
+  bullet on extraction, cross-document checks and React; **900+ unit tests** (author-scoped recount
+  2026-12-31) joins the Excel bullet, which drops "from browser" and "to confirm the same output".
+  Assist.id names Node.js for the 100+ APIs and the 10–15 minutes the reports took before the 700%
+  speed-up (both confirmed by the user on 2026-12-31). To make room, SKILLS loses its Security row:
+  OAuth 2.0, JWT, SSO and AES-256 stay in the bullets, and "OWASP Top 10" leaves this edition. The ID
+  edition carries the same claims; 1 page each verified by both generators.
 - **v1.17 EN / v1.3 ID** (2026-12-31, recruiter rewrite) — the header gains the LinkedIn headline,
   "UTC+7" and a Portfolio link. OBJECTIVE becomes SUMMARY (ID keeps PROFIL) and states availability
   positively: "Open to full-time or contract roles, remote worldwide or hybrid in Jakarta". The
