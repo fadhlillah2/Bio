@@ -70,7 +70,7 @@ export function currentResume(repo: string): string {
 }
 
 /**
- * Facts the site publishes but the CV does not (Fineksi, freelance availability, the Kubernetes
+ * Facts the site publishes, some of which the CV does not (freelance availability, the Kubernetes
  * tag), quoted from the rendered components so the wording can only be what the page ships. Every
  * anchor must match exactly once: a moved anchor throws, refusing startup rather than grounding
  * the bot on stale text. The worker bundle generator inlines this same output.

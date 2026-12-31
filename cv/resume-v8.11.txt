@@ -1,0 +1,164 @@
+                                             FADHLILLAH
+Backend Software Engineer | Java, Spring Boot, Node.js, Python, Go | AI Integration & Agent Tooling
+Central Jakarta, ID · UTC+7 • email <fadhlillah949699@gmail.com> • phone <wa.me/6285157043131> • LinkedIn <linkedin.com/in/fadhlillah2> • GitHub <github.com/fadhlillah2> • Portfolio <fadhlillah2.github.io/Bio>
+
+SUMMARY
+Backend software engineer with 6+ years of experience in banking, healthcare and fintech. Mainly
+Java and Spring Boot, plus Node.js, Python and Go.
+
+At Bank Danamon, I built and operated 12 Spring Boot microservices that served 2M+ requests/day
+with sub-200ms response times. AI-assisted development helped me deliver an SFTP automation
+platform there in 10 days against a 17-day plan. At Assist.id, my query tuning and MongoDB
+materialized views made healthcare reports 700% faster.
+
+Now at Fineksi, I work on software that reads company documents, checks them against each other
+and helps analysts review them. Another part of the job is turning financial statements into
+company and industry ratios. The stack is Node.js, Express, MySQL and React.
+
+Outside of work, I build tools for AI coding agents, including an adapter between Claude Code and
+Codex and tests that compare prompt versions. My Contract Advisor project, a Top 50 entry at the
+Meta Llama Hackathon 2025, is an AI app (RAG) that reads a contract and answers questions about
+it in Indonesian or English.
+
+EXPERIENCE
+FINEKSI                                                                       JAKARTA, ID (REMOTE)
+Software Engineer                                                               Feb 2026 – Present
+- Built resumable document uploads for corporate onboarding, so an interrupted upload picks up
+  where it stopped (Node.js, Express, MySQL, tus)
+- Moved Excel report generation from the browser to the server, with automated tests to confirm
+  the reports stayed the same
+- Built pipelines that collect and process financial statements and calculate company and industry
+  ratios
+- Added support for analyst review of company ownership and control, and an audit trail for the
+  document review workflow
+- Worked on document extraction, cross-document consistency checks and corrections to extracted
+  data
+- Worked on React interfaces for document review, analytics and account-opening workflows
+
+FOX ASSET — INFINITY WAVE SDN BHD                                                MALAYSIA (REMOTE)
+Backend Software Engineer | Freelance                                           Dec 2025 – Present
+- Primary backend engineer of the Safety Hub (Permit-to-Work/HIRARC forms + safety induction) on
+  FOX Asset, a multi-tenant asset management & maintenance (CMMS) SaaS built on Django REST
+  Framework — 24 data models, 50+ REST endpoints, ~21,000 lines of Python across the two modules
+- Built a multi-tier digital approval workflow (PIC acceptance + up to 3 sequential approvers)
+  with digital signatures, rejection/resubmission cycles, and 17 email notification flows
+- Engineered async document pipelines: Celery + wkhtmltopdf permit PDFs with embedded QR codes,
+  and a WeasyPrint + Pillow certificate engine with QR verification, watermarks, and expiry
+- Solely built the Project Management module backend: 21 REST endpoints, 10 models, Kanban and
+  timeline views, weightage distribution, and S-Curve planned-vs-actual analytics with adaptive
+  daily/weekly/monthly bucketing
+- Enforced role-based access control with field-level write restrictions and cross-company data
+  isolation; wrote 196 unit tests for Project Management and 313 for the Safety Hub apps
+- Delivered a 2-week AWS/DevOps security engagement: purged leaked credentials from tracked env
+  templates, added gitleaks secret-scanning CI and a migration-drift gate, and built the staging
+  environment definition and GitHub Actions CI/CD pipeline to AWS ECR
+- Authored a 1,260-line bilingual (EN/ID) API reference, Postman collections (38 + 23 requests),
+  and 987 lines of deployment runbooks
+
+PT BANK DANAMON INDONESIA, TBK.                                                          JAKARTA, ID
+Software Engineer | Full-time                                                    Aug 2023 – Aug 2026
+- Built and maintained iRecon, a Java/GWT reconciliation platform spanning 660+ classes that serves
+  as the bank's central engine for settling corporate transaction data end to end
+- Automated the daily reconciliation and reporting cycle with scheduled batch jobs producing 10
+  report formats, including SWIFT MT940/942/950 statements, securely delivered to corporate clients
+  via Email, SFTP, and MFT with PGP/AES encryption
+- Shipped the FSC (Financial Supply Chain) modules, integrating with core-banking middleware over
+  encrypted REST APIs and enforcing banking-grade controls: maker-checker approval, LDAP-based
+  access management, and full audit trail
+- Tuned queries and caching on the corporate reporting pipeline to consistently meet 48-hour
+  reporting SLAs
+- Delivered an SFTP automation platform in 10 days against a 17-day plan by leaning on AI-assisted
+  development to compress the build cycle
+- Applied LLM-assisted workflows across the delivery cycle, cutting technical documentation
+  turnaround from 40 hours to 4 and lifting core-module test coverage to 95%
+- Built and operated 12 Spring Boot microservices on a hexagonal architecture, serving 2M+
+  requests/day at sub-200ms response times across 500k+ daily transactions
+- Implemented OAuth 2.0, JWT, and AES-256 encryption across the services, passing internal security
+  audits
+
+PT. IDSTAR CIPTA TEKNOLOGI (IDSTAR)                                                SOUTH JAKARTA, ID
+Backend Software Engineer | Remote                                               Mar 2023 – Jul 2023
+- Developed and optimized 40+ RESTful APIs for the OML Innovoice platform
+- Implemented enterprise SSO (OAuth 2.0/JWT) and session tracking to enforce authenticated access
+- Secured the app against OWASP Top 10 (input validation, SQLi)
+- Cut unauthorized access by 95% by adding multi-layer auth
+- Managed sessions with Redis
+- Built an MSSQL email logging system to meet compliance audits
+- Dockerized services and hosted on Azure (Apache Tomcat)
+- Kept code quality score at 90+ using SonarLint and peer reviews
+
+FREELANCE & PERSONAL PROJECTS                                                                 REMOTE
+Full Stack Developer | Freelance                                                 Apr 2022 – Feb 2023
+- Set up Apache Kafka for real-time event processing
+- Hooked up 3+ external systems via REST APIs to automate our data flow
+- Built the restaurant booking alerts system using Kafka
+- Added Redis caching to reduce database load
+- Handled Postgres migration using Flyway with a staged rollout
+- Built a notification service delivering email and SMS
+- Synced orders with Kitchen Displays and POS terminals using REST APIs
+- Built a simulation app using Quarkus microservices. It's event-driven
+- Shipped a home-stay booking site (Next.js/Postgres). Integrated Stripe
+- Coded an Instagram clone. Used WebSockets for live feeds and MongoDB
+- Developed a context-aware AI chatbot on the MERN stack using OpenAI
+- Wrote REST and GraphQL APIs using Spring Boot and FastAPI
+- Deployed Docker containers to AWS ECS
+
+GitHub - fadhlillah2/ai-chatbot-mern: A beautiful MERN stack chatbot application with a
+cosmic-themed UI that connects to various AI models including OpenAI, Mistral, and local LLM
+models
+
+ASSIST.ID                                                                   PEKANBARU CITY, RIAU, ID
+Backend Software Engineer | Full-time · Hybrid                                   Jul 2020 – Feb 2023
+- Built 100+ RESTful APIs for the IBBR healthcare system
+- Integrated 40+ external APIs (payments, logistics, SMS)
+- Synced ERP data in real time via REST and webhooks
+- Designed a request engine handling multi-level approvals
+- Accelerated reports 700% via query tuning and MongoDB materialized views
+- Wrote an auto-cleanup job for 10,000+ daily bookings
+- Built the auto check-in/out feature using MongoDB time triggers
+- Resolved ~100 bugs/month while maintaining 99.5% uptime
+
+EDUCATION
+UNIVERSITAS GADJAH MADA                                                               YOGYAKARTA, ID
+Bachelor's degree, Mathematics and Computer Science
+Activities and societies: Coordinator of LMNAS-28 UGM
+
+CERTIFICATIONS
+- Meta Llama Hackathon 2025 - Top 50 — Hacktiv8 Indonesia, Nov 2025 (Credential ID 032/H8/META/XI/2025)
+- Machine Learning with Python — freeCodeCamp, Nov 2025
+- College Algebra with Python — freeCodeCamp, Nov 2025
+- Scientific Computing with Python — freeCodeCamp, Nov 2025
+- SQL (Basic) — HackerRank, Feb 2023 (Credential ID 61C45ED8B59F)
+- HTML, CSS & JavaScript training — Digital Talent Scholarship, Apr 2021
+- JavaScript Course — Progate, Apr 2021
+- JavaScript Algorithms and Data Structures — freeCodeCamp, Jan 2021
+
+PROJECTS
+- Portfolio Website (Jul 2021 – Present): My portfolio site, with work experience, selected
+  projects, case studies and CV. Built with SvelteKit and Bun.
+- AI Integration & Agent Tooling: Personal project. I develop and maintain tools for Claude Code
+  and Codex. Workflows that plan, build, test and review code changes, based on Anthropic's
+  AI-native SDLC playbook. Independent tasks run in parallel in separate Git worktrees. An adapter
+  between Claude Code and Codex that translates tool calls and streams responses. Prompt A/B tests
+  that run both versions on the same frozen cases, so the results can be compared.
+- Contract Advisor RAG (github.com/fadhlillah2/llama-docs-auditor): Ask questions about a contract
+  in Indonesian or English. Upload a PDF, a DOCX or text file, or a photo of the document. The app
+  extracts the text, finds the relevant passages and answers from them with Llama 3.3 70B on Groq.
+  Top 50 at the Meta Llama Hackathon 2025. The project started from
+  eyaya/High-Precision-Contract-Advisor-RAG on GitHub. I added image OCR, hybrid search, sessions,
+  and the move from OpenAI to Groq. Stack: Flask, LangChain, ChromaDB embeddings, EasyOCR,
+  Next.js, TypeScript
+- Rate Limiter in Go (github.com/fadhlillah2/rate-limiter-project-go): A rate limiter in Go that
+  works as a library, as net/http middleware, or through a small demo server. It has fixed window,
+  sliding window log and token bucket algorithms in memory, plus a Redis limiter that shares
+  request counts between instances.
+
+SKILLS
+Top skills   : MySQL, Python (Programming Language), Retrieval-Augmented Generation (RAG), Java
+Also listed  : Go (Programming Language), Django REST Framework, Docker, Node.js, Echo, Dart, Fiber
+
+RECOMMENDATIONS
+- "Fadhli is a consistent, friendly, and hard worker person. He is straightforward to be a
+  collaborative person." — Fajri Illahi, Tech Lead at IFG Life (Apr 2023)
+- "ambisi sangat dengan language technology,, so this person it's comfortable in software
+  learning, and also in web developer.." — anshori kasri (Jan 2021)

@@ -22,9 +22,11 @@ Runtime reported `go version go1.24.7 linux/amd64`. The toolchain, source snapsh
 
 Documentation cleanup 1 October 2026: no tests rerun; the recorded results remain from 16 September 2026 and the CI run for `cb4bced819d2b1ece7c7662a908844586acf6fc1` linked above.
 
+History rewrite 31 December 2026: author metadata in the repository changed, so commit hashes did too. `cb4bced` is now `88a248c2c79c59d04168e83ea8940c07115e543c` and `543b62b` is now `afe3fef30c88c95e8e2b06f3a48abe54076c210d`, with identical file contents. The CI run linked above still shows the old hash.
+
 The approved download resolved the locked module graph without changing manifests; `go mod verify` returned `all modules verified`. These environment settings isolate caches and prevent implicit toolchain/module downloads during tests:
 
-For reproduction, choose your own `PROOF_WORKDIR`, extract the verified toolchain into its `go/` directory, and check out `cb4bced819d2b1ece7c7662a908844586acf6fc1` into its `source/` directory. Replace the placeholder path below with that work directory.
+For reproduction, choose your own `PROOF_WORKDIR`, extract the verified toolchain into its `go/` directory, and check out `88a248c2c79c59d04168e83ea8940c07115e543c` into its `source/` directory. Replace the placeholder path below with that work directory.
 
 ```sh
 export PROOF_WORKDIR="/path/to/go-proof"

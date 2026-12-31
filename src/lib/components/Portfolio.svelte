@@ -52,11 +52,11 @@
         <article class="flagship" data-reveal>
           <div class="flagship-body">
             <p class="flagship-badge">Top 50 &middot; Meta Llama Hackathon 2025 &middot; Hacktiv8 Indonesia</p>
-            <h3 class="flagship-title">High-Precision Contract Advisor RAG</h3>
+            <h3 class="flagship-title">Contract Advisor RAG</h3>
             <p class="flagship-desc">A retrieval-augmented contract analysis project using EasyOCR, ChromaDB embeddings, and Groq Llama&nbsp;3.3&nbsp;70B, with hybrid semantic and TF-IDF retrieval and an exact search for clause numbers.</p>
             <p class="flagship-result"><a class="plain-link" href="https://github.com/fadhlillah2/llama-docs-auditor/blob/76909029aaa432d2e1025433ba9c015c4311eb63/README.md#L72" target="_blank" rel="noopener">An earlier project README</a> reported <strong>88%+ OCR accuracy</strong>; the measurement method is not documented in the linked source. Read the writeup for the implementation and known limitations.</p>
             <ul class="tag-row">
-              <li>RAG</li><li>LangChain</li><li>ChromaDB</li><li>Groq · Llama 3.3 70B</li><li>EasyOCR</li><li>Flask</li><li>Next.js / TypeScript</li>
+              <li>RAG</li><li>LangChain</li><li>ChromaDB embeddings</li><li>Groq · Llama 3.3 70B</li><li>EasyOCR</li><li>Flask</li><li>Next.js / TypeScript</li>
             </ul>
             <div class="flagship-cta">
               <a href={base + "/writeups/hybrid-retrieval"} class="btn btn-solid btn-sm">Read the writeup</a>
@@ -78,7 +78,7 @@
         <article class="flagship" data-reveal>
           <div class="flagship-body">
             <p class="flagship-badge">Backend systems &middot; Go</p>
-            <h3 class="flagship-title">Distributed Rate Limiter (Go)</h3>
+            <h3 class="flagship-title">Rate Limiter in Go</h3>
             <p class="flagship-desc">A Go rate-limiting service implementing fixed window, sliding window, and token bucket, with Redis-backed atomic Lua scripts and HTTP middleware. Tests and race checks passed in CI; Redis tests use miniredis.</p>
             <p class="flagship-result">Statement coverage: <strong>86.1% limiter &middot; 74.4% middleware</strong>. Whole repository: 51.2%; server and examples: 0%.</p>
             <ul class="tag-row">

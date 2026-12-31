@@ -549,7 +549,7 @@ assert(
   "the panel discloses that the visitor's IP is kept for the quota's 48-hour window"
 );
 
-// The site publishes facts the CV does not (Fineksi, availability, the Kubernetes tag); the shared
+// The site publishes facts the CV does not (availability, the Kubernetes tag); the shared
 // extractor quotes them from the components themselves. "Contains" asserts alone would let
 // component leftovers ride into the public bot's CONTEXT block, so the output is also pinned to
 // the contract byte for byte — only trailing whitespace is tolerated.
@@ -573,7 +573,7 @@ assert.equal(
 - About section, commercial experience: "At Danamon, I built and operated Spring Boot microservices serving 2M+ requests/day. My current work at Fineksi covers document extraction, cross-document checks and financial-data pipelines with Node.js, Express, MySQL and React. My freelance work for FOX Asset covers multi-tenant Django REST Framework backends and release safeguards."
 - About section, personal AI projects: "Alongside commercial work, I develop and maintain AI-assisted engineering tooling: multi-agent workflows, tool-calling and streaming adapters, and reproducible prompt evaluation. My project work also includes Contract Advisor RAG, a Top 50 entry at the Meta Llama Hackathon 2025."
 - About section, target roles and availability: "Open to work as a Senior Backend Engineer / Software Engineer, focused on AI integration and agent tooling. International remote roles preferred; open to hybrid in Jakarta. Not available for fully on-site roles. Also open to consulting engagements."
-- Experience timeline, Fineksi entry: "Software Engineer", dates "Present"
+- Experience timeline, Fineksi entry: "Software Engineer", dates "Feb 2026 — Present"
 - Hero proof list "Commercial experience": "Fineksi"
 - Project Showcase, flagship card: "Fineksi — Financial Document Processing"
 - JSON-LD "worksFor": "Fineksi"
