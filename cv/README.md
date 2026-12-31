@@ -4,7 +4,8 @@ Single source of truth chain (per 2026-07-06): **live LinkedIn profile** is the 
 claims → captured verbatim in a `linkedin-profile-vN` snapshot (currently `v7`; kept **outside this
 repo** since 2026-07-10 — see "Removed from the tree" below) → **resume mirrors it in full**
 (user decision 2026-07-06: "mirror penuh" — the resume contains all LinkedIn content and nothing
-that is not on LinkedIn). Files at this level are **current**; `archive/` is the audit trail.
+that is not on LinkedIn). Only **current** versions are kept in this folder; superseded ones are in
+Git history (see [Superseded versions](#superseded-versions)).
 
 > **Source boundary (reviewed 2026-12-31):** the live profile was read in full while signed in and
 > captured as the current snapshot; this replaces the 2026-11-14 note that LinkedIn could not be
@@ -25,8 +26,7 @@ cv/
 ├── resume-onepager-id-vX.Y.txt / .pdf      ← Bahasa Indonesia companion, same facts, 1 page
 ├── consulting-onepager-en-vX.Y.txt / .pdf  ← business-buyer one-pager, English
 ├── consulting-onepager-id-vX.Y.txt / .pdf  ← business-buyer one-pager, Bahasa Indonesia
-├── drafts/                                 ← LinkedIn paste-ready drafts (gitignored, local-only)
-└── archive/                                ← superseded versions — never distribute
+└── drafts/                                 ← LinkedIn paste-ready drafts (gitignored, local-only)
 ```
 
 The version numbers in play right now are listed once, under [Current](#current--which-file-do-i-send)
@@ -37,8 +37,7 @@ Naming convention: `<artifact>[-<lang>]-v<major.minor>.<ext>` — artifact ∈ {
 unsuffixed name for compatibility; every `.pdf` sits next to the same-named `.txt` it is generated from.
 
 > Naming normalized 2026-07-19 (`resume-1pager-*` → `resume-onepager-*`, EN consulting gained its
-> `-en` suffix; content unchanged, no bump). Current PDFs carry Titles matching the new naming;
-> `archive/` files were renamed but keep their as-shipped embedded PDF titles.
+> `-en` suffix; content unchanged, no bump). Current PDFs carry Titles matching the new naming.
 
 ## Current — which file do I send?
 
@@ -52,7 +51,7 @@ unsuffixed name for compatibility; every `.pdf` sits next to the same-named `.tx
 
 Each `.pdf` is generated from its same-named `.txt` (the `.txt` is the editable source of truth
 for that artifact); `build-pdf.ts` is the current generator and `build-pdf.py` is its reference
-oracle. `archive/` holds superseded versions — never distribute from there.
+oracle.
 
 Known scrape limit: LinkedIn only exposes the top ~10 Skills entries to the scraper (each role
 shows "+N skills" tags that cannot be expanded) — the resume SKILLS section mirrors what is
@@ -106,7 +105,7 @@ python3 cv/build-pdf.py --selftest  # independent parser oracle; no pypdf needed
 ```
 
 Layout refresh (2026-09-14): both resume artifacts follow the user's own Google Docs resume export
-(`img/Resume-Fadhlillah-7.1 (6).pdf`, local-only) — A4 with 36 pt top/bottom and 43 pt side margins,
+(v7.1, not in this repo) — A4 with 36 pt top/bottom and 43 pt side margins,
 Times New Roman (Liberation Serif when it is not installed) on a 1.35 line, a centred name at 1.45
 em over a centred contact line whose link labels are #1155cc and underlined, 1.09 em underlined
 section headings, 0.91 em bold grey locations flush right, bold-italic degree lines in EDUCATION,
@@ -121,7 +120,8 @@ untouched — both generators still emit byte-identical HTML for them. The earli
 ## Changelog
 
 Newest first, and complete — this list is the full history even where the files themselves are no
-longer in the tree (see [Archive](#archive)).
+longer in the tree (see [Superseded versions](#superseded-versions)). Entries that say a version was
+archived refer to the `archive/` folder, removed on 2026-12-31.
 
 ### resume — full LinkedIn mirror
 
@@ -389,15 +389,14 @@ longer in the tree (see [Archive](#archive)).
   Contract-Advisor RAG, Llama casing, grammar fix; ID in lock-step + "konsultasi" consistency.
 - **v1.0** — initial version.
 
-## Archive
+## Superseded versions
 
-Never distribute from here. `archive/` keeps superseded versions for audit (historically the
-**two most recent per artifact**; the 2026-11-14 refresh retains existing files), plus **`resume-v8.2`** — the best curated 1-page edition, kept on purpose in case a
-curated resume is ever wanted again (it was superseded by the full-mirror decision, not by `v8.3`
-being a newer edition of the same thing).
-
-Everything older was pruned from the tree 2026-08-17 (24 versions → 9; still in Git history if ever
-needed). The [Changelog](#changelog) above remains the complete record.
+This folder holds one version per artifact: the current one. The `archive/` folder was removed on
+2026-12-31 at the user's request, `resume-v8.2` included, so that there is a single source. Nothing
+is lost: the last commit that has the folder is `0f7dbce`, so
+`git show 0f7dbce:cv/archive/<file>` prints any of those files. Versions pruned earlier are in older
+commits. Never distribute a superseded version. The [Changelog](#changelog) above remains the
+complete record.
 
 Removed from the tracked/public tree 2026-07-10:
 `linkedin-profile-v1.pdf/.txt` (raw export — contained the mobile number),
@@ -405,7 +404,7 @@ Removed from the tracked/public tree 2026-07-10:
 notes — must never be publicly served), `linkedin-profile-v4.txt` (the SoT
 snapshot itself — carries internal delta/strategy notes, so it now lives
 outside the repo) and `img/img.png` (stray personal screenshot). The repo is
-public; the SvelteKit build publishes only files staged under `static/`, so `cv/archive/`, this
+public; the SvelteKit build publishes only files staged under `static/`, so this
 README, both generators, drafts, and the ignored local `img/` workspace never enter the deployed
 artifact.
 
@@ -464,10 +463,10 @@ artifact.
   (site-Services wording; metrics must be resume-sourced or, for portfolio projects, verified
   against the project repo's README the same way the site's portfolio cards are; keep EN/ID in
   lock-step — same claims, translated wording only). Regenerate each PDF via `build-pdf.ts` on any change.
-- New version → add a **Changelog** entry, swap the file in **Current**, and move the superseded
-  files to `archive/`. Retain the existing audit trail unless archive cleanup is separately
-  authorized (`resume-v8.2` stays regardless). **Current** and the **Changelog** are the only two places a version number
-  appears in this README — keep it that way.
+- New version → add a **Changelog** entry, swap the file in **Current**, and delete the superseded
+  `.txt` and `.pdf` in the same commit; Git history keeps them. **Current**, the **Changelog** and
+  **Superseded versions** are the only places a version number appears in this README — keep it that
+  way.
 - **Website and ATS policy (user-approved 2026-11-14):** the website and curated recruiter editions
   may add repository-supported commercial work and personal projects independently of the full
   LinkedIn mirror. Label personal AI tooling separately from employment. "Senior" is target
