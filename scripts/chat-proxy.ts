@@ -21,7 +21,7 @@
  * Every guard shared with the worker lives in scripts/chat-core.ts.
  */
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import {
   assertStrongSecret,
   buildPrompt,
@@ -58,15 +58,11 @@ export function fellBackToDefaultAgent(stderr: string): boolean {
     new RegExp(`agent\\s+["']?${AGENT}["']?\\s+not found`, 'i').test(stderr);
 }
 
-/**
- * Resolved, never hardcoded: a pinned resume-v8.10.txt would be a versioned reference outside
- * every gate (cv-current-check only scans src/**\/*.svelte), so the next CV bump would break
- * startup with validate:ci still green. cv/ holds exactly one version per family by contract.
- */
+/** The CV the chat answers from: the full edition. */
 export function currentResume(repo: string): string {
-  const found = readdirSync(`${repo}/cv`).filter((name) => /^resume-v\d+\.\d+\.txt$/.test(name));
-  if (found.length !== 1) throw new Error(`expected one current resume in cv/, found ${found.length}`);
-  return `${repo}/cv/${found[0]}`;
+  const path = `${repo}/cv/Fadhlillah-CV-Full-EN.txt`;
+  if (!existsSync(path)) throw new Error(`missing resume: ${path}`);
+  return path;
 }
 
 /**

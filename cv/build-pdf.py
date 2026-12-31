@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Typeset a cv PDF from the canonical .txt — wording is preserved verbatim.
 
-Usage:  uv run --with pypdf python3 cv/build-pdf.py cv/resume-vX.Y.txt [max_pages]
+Usage:  uv run --with pypdf python3 cv/build-pdf.py cv/Fadhlillah-CV-Full-EN.txt [max_pages]
         (or plain python3 with pypdf installed)
 Output: sibling .pdf (A4) via Chrome headless print-to-pdf (native Linux/macOS
         Chrome, or Windows Chrome under WSL), then verifies the PDF's extracted
@@ -180,10 +180,8 @@ def header_html(s: str, e) -> str:
 
 
 def doc_title(stem: str, name: str) -> str:
-    # "resume-vX.Y" -> "Fadhlillah — Resume vX.Y" (viewer-facing PDF title)
-    words = [{"id": "ID", "en": "EN", "onepager": "One-Pager"}.get(w, w if re.fullmatch(r"v[\d.]+", w) else w.capitalize())
-             for w in stem.split("-")]
-    return f"{name.title()} — {' '.join(words)}"
+    # "Fadhlillah-CV-1-Page-EN" -> "Fadhlillah — CV 1 Page EN" (viewer-facing PDF title)
+    return f"{name.title()} — {' '.join(stem.split('-')[1:])}"
 
 
 def to_html(txt: str, stem: str) -> str:
@@ -195,7 +193,7 @@ def to_html(txt: str, stem: str) -> str:
     i += len(head)
     def e(s):
         linked = linkify(html.escape(s))
-        if "consulting" in stem:
+        if "Services" in stem:
             return linked
         # Keep compound words intact: PDF readers can remove a literal hyphen at a line break.
         return re.sub(r'<a\b[^>]*>.*?</a>|[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+',
@@ -205,7 +203,7 @@ def to_html(txt: str, stem: str) -> str:
     for line in head[1:]:  # a header line carrying any link is the contact line
         h = header_html(line, e)
         out.append(f'<p class="{"ct" if "<a " in h else "hl"}">{h}</p>')
-    bullet = "&bull;" if "consulting" in stem else "&#9679;"  # reference uses U+25CF
+    bullet = "&bull;" if "Services" in stem else "&#9679;"  # reference uses U+25CF
     section, unit = None, None  # unit: pending (kind, text) being accumulated
     job_open = False  # a <div class="job"> wraps each company block so it won't split across pages
     edu_deg = False  # the line right after an EDUCATION company row is the degree line
@@ -276,13 +274,13 @@ def to_html(txt: str, stem: str) -> str:
             unit = ("p", line.strip())
     flush()
     close_job()
-    lang = "id" if "-id-" in stem else "en"
+    lang = "id" if stem.endswith("-ID") else "en"
     title = html.escape(doc_title(stem, head[0]))
-    consulting = "consulting" in stem  # fills the page (see CONSULTING_CSS)
+    consulting = "Services" in stem  # fills the page (see CONSULTING_CSS)
     # Only the full resume groups experience across page boundaries.
     if consulting:
         body_attr, extra = ' class="consulting"', CONSULTING_CSS
-    elif "onepager" in stem:
+    elif "1-Page" in stem:
         body_attr, extra = ' class="onepager"', RESUME_CSS + ONEPAGER_CSS
     else:
         body_attr, extra = "", RESUME_CSS + FULL_RESUME_CSS
@@ -324,37 +322,37 @@ def selftest():
            "SUMMARY\nProse line one\nwrapping without indent.\n\nEXPERIENCE\n"
            "COMPANY    CITY, ID\nRole Title    Jan 2020 – Now\n- bullet one\n  wrapped tail\n\n"
            "SKILLS\nAI/LLM       : RAG, agents\n")
-    h = to_html(src, "resume-v9.9-test")
-    assert "<title>Name — Resume v9.9 Test</title>" in h and "<html lang='en'>" in h
+    h = to_html(src, "Fadhlillah-CV-Full-EN")
+    assert "<title>Name — CV Full EN</title>" in h and "<html lang='en'>" in h
     assert '<div class="crow"><span class="c">COMPANY</span>' in h
     assert '<div class="trow"><span class="t">Role Title</span>' in h
     assert '<div class="b"><span class="m">&#9679;</span> bullet one wrapped tail</div>' in h
-    assert '<span class="m">&bull;</span>' in to_html(src, "consulting-onepager-en-v9.9")  # consulting keeps its bullet glyph
+    assert '<span class="m">&bull;</span>' in to_html(src, "Fadhlillah-Services-EN")  # consulting keeps its bullet glyph
     assert '<div class="sk"><b>AI/LLM</b> : RAG, agents</div>' in h
     assert '<p class="body">Prose line one wrapping without indent.</p>' in h
-    assert "<html lang='id'>" in to_html(src, "consulting-onepager-id-v9.9")
+    assert "<html lang='id'>" in to_html(src, "Fadhlillah-Services-ID")
     assert canon("- a  b\nc") == canon("• a b c") and canon("ab") != canon("ac")
     assert canon("- a  b\nc") == canon("● a b c")  # reference bullet glyph ignored in verify
     assert canon("Bank·Jakarta") != canon("Bank Jakarta")  # a middot in the .txt counts as wording
     assert canon(visible_text("NAME\nemail <a@b.com> • GitHub <github.com/x>\n\nSUMMARY\nP <kept>\n")) == \
         canon("NAME\nemail • GitHub\n\nSUMMARY\nP <kept>\n")  # link targets dropped in the header only
     assert canon("a <b>") != canon("a")  # body angle brackets still count as wording
-    assert 'class="consulting"' in to_html(src, "consulting-onepager-en-v9.9") and \
-        "body.consulting" in to_html(src, "consulting-onepager-en-v9.9")  # page-fill overrides applied
-    assert 'class="consulting"' not in to_html(src, "resume-v9.9-test")  # only for consulting docs
-    assert 'class="onepager"' in to_html(src, "resume-onepager-v9.9") and \
-        "body.onepager" in to_html(src, "resume-onepager-v9.9")  # 1-pager densify applied
-    assert "<title>Name — Resume One-Pager v9.9</title>" in to_html(src, "resume-onepager-v9.9")
+    assert 'class="consulting"' in to_html(src, "Fadhlillah-Services-EN") and \
+        "body.consulting" in to_html(src, "Fadhlillah-Services-EN")  # page-fill overrides applied
+    assert 'class="consulting"' not in to_html(src, "Fadhlillah-CV-Full-EN")  # only for consulting docs
+    assert 'class="onepager"' in to_html(src, "Fadhlillah-CV-1-Page-EN") and \
+        "body.onepager" in to_html(src, "Fadhlillah-CV-1-Page-EN")  # 1-pager densify applied
+    assert "<title>Name — CV 1 Page EN</title>" in to_html(src, "Fadhlillah-CV-1-Page-EN")
     # header: name, then any number of lines up to the first blank; a line with a link is the contact line
     assert '<h1>NAME</h1><p class="hl">Headline here</p><p class="ct">' in h
-    labelled = to_html("NAME\nCity • email <a@b.com> • GitHub <github.com/x>\n\nSUMMARY\nP\n", "resume-v9.9-test")
+    labelled = to_html("NAME\nCity • email <a@b.com> • GitHub <github.com/x>\n\nSUMMARY\nP\n", "Fadhlillah-CV-Full-EN")
     assert ('<p class="ct">City • <a href="mailto:a@b.com">email</a> • '
             '<a href="https://github.com/x">GitHub</a></p>') in labelled  # link-label renders label only
     assert 'class="hl"' not in labelled  # a two-line header is name + contact, no headline
     assert header_targets("NAME\nemail <a@b.com> • WA <wa.me/1>\n\nX\n") == [
         ("email", "mailto:a@b.com"), ("WA", "https://wa.me/1")]  # header targets for the link check
     try:
-        to_html("NAME\n\nSUMMARY\n", "resume-v9.9-test")
+        to_html("NAME\n\nSUMMARY\n", "Fadhlillah-CV-Full-EN")
         raise AssertionError("a lone name line is not a header")
     except SystemExit:
         pass
@@ -363,36 +361,36 @@ def selftest():
     # scheme guard: a URL containing '@' must stay https, only bare emails get mailto
     assert 'href="https://replit.com/@X"' in lk and 'href="mailto:mail@gmail.com"' in lk
     assert '<p class="alias">Also searchable as: X, Y</p>' in to_html(
-        src + "Also searchable as: X, Y\n", "resume-v9.9-test")  # keyword footer keeps its own style
+        src + "Also searchable as: X, Y\n", "Fadhlillah-CV-Full-EN")  # keyword footer keeps its own style
     assert '<p class="alias">Target roles: X · Y</p>' in to_html(
-        src + "Target roles: X · Y\n", "resume-v9.9-test")  # role footer keeps alias style
+        src + "Target roles: X · Y\n", "Fadhlillah-CV-Full-EN")  # role footer keeps alias style
     assert 'href="https://github.com/x/y"' in linkify("github.com/x/y.")  # trailing '.' stays outside the link
     wrap = to_html(src.replace("- bullet one\n  wrapped tail",
-                               "Label line:\nAn unindented paragraph that\nwraps mid-sentence here."), "resume-v9.9-test")
+                               "Label line:\nAn unindented paragraph that\nwraps mid-sentence here."), "Fadhlillah-CV-Full-EN")
     assert '<p class="body">An unindented paragraph that wraps <span class="nowrap">mid-sentence</span> here.</p>' in wrap  # lowercase wrap joins
     assert '<p class="body">Label line:</p>' in wrap  # uppercase start stays its own paragraph
     certs = to_html(src.replace("- bullet one\n  wrapped tail",
-                                "Cert one (Org)\nfreeCodeCamp — another item"), "resume-v9.9-test")
+                                "Cert one (Org)\nfreeCodeCamp — another item"), "Fadhlillah-CV-Full-EN")
     assert '<p class="body">Cert one (Org)</p>' in certs  # lowercase-brand item after ')' is NOT merged
     assert '<p class="body">freeCodeCamp — another item</p>' in certs
     assert '<div class="b"><span class="m">&#9679;</span> a : b</div>' in to_html(
-        src.replace("- bullet one", "- a : b\n- bullet one"), "resume-v9.9-test")  # bullet with ' : ' stays a bullet
+        src.replace("- bullet one", "- a : b\n- bullet one"), "Fadhlillah-CV-Full-EN")  # bullet with ' : ' stays a bullet
     assert '<div class="trow edu">' in to_html(
-        src.replace("EXPERIENCE", "EDUCATION"), "resume-v9.9-test")  # EDUCATION degree line is marked for italics
+        src.replace("EXPERIENCE", "EDUCATION"), "Fadhlillah-CV-Full-EN")  # EDUCATION degree line is marked for italics
     no_date = to_html("NAME\nX <a@b.com>\n\nEDUCATION\nUNIV    CITY, ID\nBachelor of Things\nActivities: none\n",
-                      "resume-v9.9-test")  # a dateless degree line is italic, the line after it is not
+                      "Fadhlillah-CV-Full-EN")  # a dateless degree line is italic, the line after it is not
     assert '<p class="body deg">Bachelor of Things</p>' in no_date
     assert '<p class="body">Activities: none</p>' in no_date
     dated = to_html("NAME\nX <a@b.com>\n\nEDUCATION\nUNIV    CITY, ID\nBachelor of Things    Mar 2016 – May 2020\nActivities: none\n",
-                    "resume-v9.9-test")  # a dated degree row does not italicize the line after it
+                    "Fadhlillah-CV-Full-EN")  # a dated degree row does not italicize the line after it
     assert '<div class="trow edu">' in dated and '<p class="body">Activities: none</p>' in dated
-    undated = to_html("NAME\nX <a@b.com>\n\nEXPERIENCE\nFIRM    Present\nSoftware Engineer\n- x\n", "resume-onepager-v9.9")
+    undated = to_html("NAME\nX <a@b.com>\n\nEXPERIENCE\nFIRM    Present\nSoftware Engineer\n- x\n", "Fadhlillah-CV-1-Page-EN")
     assert '<span class="loc">Present</span></div><p class="body">Software Engineer</p>' in undated and \
         ".job > .crow + p.body:not(.deg) { font-weight: bold; }" in undated  # an undated role below its company header is bold
     id_doc = to_html("NAME\nX <a@b.com>\n\nPROFIL\nBaris satu;\nJakarta (UTC+7)\n\nPENDIDIKAN\nUNIV    KOTA, ID\n"
-                     "Sarjana    Mar 2016 – Mei 2020\n", "resume-onepager-id-v9.9")  # Indonesian section labels
+                     "Sarjana    Mar 2016 – Mei 2020\n", "Fadhlillah-CV-1-Page-ID")  # Indonesian section labels
     assert '<p class="body">Baris satu; Jakarta (UTC+7)</p>' in id_doc and '<div class="trow edu">' in id_doc
-    compounds = to_html(src.replace("- bullet one", "- field-level RBAC; github.com/x/rate-limiter"), "resume-v9.9-test")
+    compounds = to_html(src.replace("- bullet one", "- field-level RBAC; github.com/x/rate-limiter"), "Fadhlillah-CV-Full-EN")
     assert '<span class="nowrap">field-level</span>' in compounds
     assert '<a href="https://github.com/x/rate-limiter">github.com/x/rate-limiter</a>' in compounds
     # render-behaviour guards (can't run Chrome here, so lock the CSS the render depends on):
@@ -470,7 +468,7 @@ def main():
         head0 = next(l.strip() for l in txt.splitlines() if l.strip())
         writer = PdfWriter(clone_from=str(tmp_path))
         writer.add_metadata({"/Title": doc_title(txt_path.stem, head0), "/Author": head0.title()})
-        writer._root_object[NameObject("/Lang")] = TextStringObject("id" if "-id-" in txt_path.stem else "en")
+        writer._root_object[NameObject("/Lang")] = TextStringObject("id" if txt_path.stem.endswith("-ID") else "en")
         with open(tmp_path, "wb") as f:  # stamp into the verified temp, then rename: no truncated .pdf on a kill
             writer.write(f)
         tmp_path.replace(pdf_path)

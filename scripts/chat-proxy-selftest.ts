@@ -53,15 +53,11 @@ for (const tool of ["bash", "edit", "write", "read", "webfetch", "task", "skill"
   assert(new RegExp(`^\\s+${tool}:\\s*false\\s*$`, "m").test(definition), `${AGENT} must disable ${tool}`);
 }
 
-// Grounding follows whatever resume version is current; two versions is a contract violation.
-assert(/^resume-v\d+\.\d+\.txt$/.test(currentResume(ROOT).split("/").pop()!), "resolves the current resume");
+// Grounding is the full CV; a missing file must refuse startup.
+assert.equal(currentResume(ROOT), join(ROOT, "cv/Fadhlillah-CV-Full-EN.txt"), "resolves the current resume");
 const temp = mkdtempSync(join(tmpdir(), "bio-chat-proxy-"));
 try {
-  const cv = join(temp, "cv");
-  mkdirSync(cv);
-  writeFileSync(join(cv, "resume-v9.0.txt"), "");
-  writeFileSync(join(cv, "resume-v9.1.txt"), "");
-  assert.throws(() => currentResume(temp), /found 2/, "two current resumes must be refused, not silently picked");
+  assert.throws(() => currentResume(temp), /missing resume/, "a missing resume must be refused");
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }
@@ -664,7 +660,7 @@ for (const path of [
   "scripts/chat-core.ts",
   "scripts/chat-proxy.ts",
   "scripts/chat-worker-build.ts",
-  "cv/resume-v*.txt",
+  "cv/Fadhlillah-CV-Full-EN.txt",
   ".opencode/agent/bio-guide.md",
   "src/lib/components/About.svelte",
   "src/lib/components/Hero.svelte",

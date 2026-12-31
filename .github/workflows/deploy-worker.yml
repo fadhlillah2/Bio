@@ -8,7 +8,7 @@ on:
       - scripts/chat-core.ts
       - scripts/chat-proxy.ts
       - scripts/chat-worker-build.ts
-      - cv/resume-v*.txt
+      - cv/Fadhlillah-CV-Full-EN.txt
       - .opencode/agent/bio-guide.md
       - src/lib/components/About.svelte
       - src/lib/components/Hero.svelte

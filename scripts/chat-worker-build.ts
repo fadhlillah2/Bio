@@ -2,7 +2,7 @@
  * Generate worker/content.generated.ts — the CV, the site facts and the assistant's rules, inlined.
  *
  * A worker has no filesystem, so all three have to ship inside the bundle. Deriving them here keeps
- * `cv/resume-v*.txt`, the seven site components and `.opencode/agent/bio-guide.md` the only
+ * `cv/Fadhlillah-CV-Full-EN.txt`, the seven site components and `.opencode/agent/bio-guide.md` the only
  * sources: the local proxy reads those files directly, the worker reads this file, and `--check`
  * fails the gate the moment the two drift apart.
  *

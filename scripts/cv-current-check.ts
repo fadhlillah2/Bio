@@ -27,7 +27,7 @@ function pageInk(pgm: Uint8Array): number[] {
 }
 
 async function checkCurrent(root: string): Promise<void> {
-  // Artifact families are the contract; versions come only from current sources. Per family: page
+  // The file names are the contract. Per file: page
   // budget; ink floor = % mean darkness of EACH rasterised page at 36 dpi, ~75% of the lightest
   // healthy page (6.0 / 6.4 / 7.4 / 6.1+4.7 on 2026-09-21). Measured: all-white, #999 grey or
   // white bullet bodies read 2.0–4.6 and a whited-out page ~0, while a lost heading or paragraph
@@ -35,19 +35,18 @@ async function checkCurrent(root: string): Promise<void> {
   // glyph size in pt (resume/onepager: body x 1.4545; consulting: a fixed 24pt) — Chrome's
   // shrink-to-fit scales every item.
   const contract: Record<string, { pages: number; ink: number; h1: number }> = {
-    resume: { pages: 2, ink: 3.5, h1: 12.36 }, "resume-onepager": { pages: 1, ink: 5.5, h1: 15.9975 },
-    "resume-onepager-id": { pages: 1, ink: 5.5, h1: 15.9975 },
-    "consulting-onepager-en": { pages: 1, ink: 4.5, h1: 24 }, "consulting-onepager-id": { pages: 1, ink: 4.5, h1: 24 } };
+    "Fadhlillah-CV-Full-EN": { pages: 2, ink: 3.5, h1: 12.36 },
+    "Fadhlillah-CV-1-Page-EN": { pages: 1, ink: 5.5, h1: 15.9975 }, "Fadhlillah-CV-1-Page-ID": { pages: 1, ink: 5.5, h1: 15.9975 },
+    "Fadhlillah-Services-EN": { pages: 1, ink: 4.5, h1: 24 }, "Fadhlillah-Services-ID": { pages: 1, ink: 4.5, h1: 24 } };
   assert(Bun.which("pdftoppm"), "pdftoppm (poppler-utils) is required: the ink gate rasterises every PDF");
   const files = readdirSync(join(root, "cv")).filter(n => /\.(txt|pdf)$/.test(n)).sort();
   const sources = files.filter(n => n.endsWith(".txt"));
-  const families = sources.map(n => /^(.*)-v\d+\.\d+\.txt$/.exec(n)?.[1]);
-  assert.deepEqual([...families].sort(), Object.keys(contract).sort(), "current sources: exactly one version per artifact family required");
+  assert.deepEqual(sources, Object.keys(contract).map(stem => stem + ".txt").sort(), "current sources: exactly one .txt per contract name required");
   const expected = sources.flatMap(n => [n, n.replace(/\.txt$/, ".pdf")]).sort();
   assert.deepEqual(files, expected, "current files: each current source needs its matching PDF, no stale artifacts");
 
-  for (const [i, file] of sources.entries()) {
-    const stem = file.slice(0, -4), pdfFile = stem + ".pdf", spec = contract[families[i]!];
+  for (const file of sources) {
+    const stem = file.slice(0, -4), pdfFile = stem + ".pdf", spec = contract[stem];
     const txt = readFileSync(join(root, "cv", file), "utf8");
     const bytes = readFileSync(join(root, "cv", pdfFile));
     const pdf = await PDFDocument.load(bytes, { updateMetadata: false });
@@ -55,7 +54,7 @@ async function checkCurrent(root: string): Promise<void> {
     const name = headerLines(txt)[0];
     assert.equal(pdf.getTitle(), docTitle(stem, name), `${pdfFile}: title mismatch`);
     assert.equal(pdf.getAuthor(), pyTitle(name), `${pdfFile}: author mismatch`);
-    assert.equal(pdf.catalog.get(PDFName.of("Lang"))?.toString(), stem.includes("-id-") ? "(id)" : "(en)", `${pdfFile}: lang mismatch`);
+    assert.equal(pdf.catalog.get(PDFName.of("Lang"))?.toString(), stem.endsWith("-ID") ? "(id)" : "(en)", `${pdfFile}: lang mismatch`);
     const doc = await getDocumentProxy(new Uint8Array(bytes));
     const { text } = await extractText(doc, { mergePages: true });
     const actual = canon(text), wanted = canon(visibleText(txt));
@@ -118,7 +117,7 @@ async function selftest() {
     cpSync(join(ROOT, "cv/README.md"), join(root, "cv/README.md"));
     cpSync(join(ROOT, "src"), join(root, "src"), { recursive: true });
     await checkCurrent(root);
-    const name = readdirSync(join(root, "cv")).find(n => /^resume-onepager-v.*\.txt$/.test(n))!;
+    const name = "Fadhlillah-CV-1-Page-EN.txt";
     const txt = join(root, "cv", name), pdf = txt.replace(/\.txt$/, ".pdf");
     const original = readFileSync(pdf);
     let cases = 0;
@@ -145,17 +144,17 @@ async function selftest() {
       await rejects(pdf, await doc.save(), new RegExp({ links: "link", wrapped: "link annotations", ink: "ink coverage" }[field] ?? field, "i"));
     }
     // top half of the resume's page 2 whited out: page 2 reads ~2.4% but a document-wide mean ~4.2% would pass
-    const resume = join(root, "cv", readdirSync(join(root, "cv")).find(n => /^resume-v.*\.pdf$/.test(n))!);
+    const resume = join(root, "cv/Fadhlillah-CV-Full-EN.pdf");
     const twoPages = await PDFDocument.load(readFileSync(resume), { updateMetadata: false });
     const last = twoPages.getPage(twoPages.getPageCount() - 1), height = last.getHeight() / 2;
     last.drawRectangle({ x: 0, y: height, width: last.getWidth(), height, color: rgb(1, 1, 1) });
     await rejects(resume, await twoPages.save(), /page 2 ink coverage/);
     await rejects(join(root, "static/cv", name), "stale copy", /static copy/);
     const component = join(root, "src/lib/components/Topbar.svelte");
-    await rejects(component, readFileSync(component, "utf8").replace(name.replace(/\.txt$/, ".pdf"), "resume-onepager-v0.0.pdf"), /reference/);
+    await rejects(component, readFileSync(component, "utf8").replace(name.replace(/\.txt$/, ".pdf"), "Fadhlillah-CV-0-Page-EN.pdf"), /reference/);
     await rejects(component, readFileSync(component, "utf8").replace(/\sdownload="[^"]+\.pdf"/, ""), /lacks a download=/);
     const readme = join(root, "cv/README.md");
-    await rejects(readme, readFileSync(readme, "utf8").replaceAll(name.replace(/\.txt$/, ".pdf"), "resume-onepager-v0.0.pdf"), /README Current/);
+    await rejects(readme, readFileSync(readme, "utf8").replaceAll(name.replace(/\.txt$/, ".pdf"), "Fadhlillah-CV-0-Page-EN.pdf"), /README Current/);
     await rejects(pdf, null, /current files/);
     const stale = join(root, "static/cv/stale.tmp.pdf");
     writeFileSync(stale, "partial");

@@ -2,7 +2,7 @@
 /**
  * Typeset a cv PDF from the canonical .txt — wording is preserved verbatim.
  *
- * Usage:  bun cv/build-pdf.ts cv/resume-vX.Y.txt [max_pages]
+ * Usage:  bun cv/build-pdf.ts cv/Fadhlillah-CV-Full-EN.txt [max_pages]
  *         (needs unpdf + pdf-lib installed)
  * Output: sibling .pdf (A4) via Chrome headless print-to-pdf (native Linux/macOS
  *         Chrome, or Windows Chrome under WSL), then verifies the PDF's extracted
@@ -19,7 +19,7 @@ import { basename, dirname, extname, join, resolve } from "node:path";
 
 const DOC = `Typeset a cv PDF from the canonical .txt — wording is preserved verbatim.
 
-Usage:  bun cv/build-pdf.ts cv/resume-vX.Y.txt [max_pages]
+Usage:  bun cv/build-pdf.ts cv/Fadhlillah-CV-Full-EN.txt [max_pages]
         (needs unpdf + pdf-lib installed)
 Output: sibling .pdf (A4) via Chrome headless print-to-pdf (native Linux/macOS
         Chrome, or Windows Chrome under WSL), then verifies the PDF's extracted
@@ -213,14 +213,9 @@ export function twoCol(line: string): string[] | null {
 const PROSE = new Set(["SUMMARY", "OBJECTIVE", "PROFIL"]);  // prose sections wrap without indent
 const EDUCATION = new Set(["EDUCATION", "PENDIDIKAN"]);
 
-const TITLE_WORDS = new Map([["id", "ID"], ["en", "EN"], ["onepager", "One-Pager"]]);
-
 export function docTitle(stem: string, name: string): string {
-  // "resume-vX.Y" -> "Fadhlillah — Resume vX.Y" (viewer-facing PDF title)
-  const words = stem.split("-").map(
-    (w) => TITLE_WORDS.get(w) ?? (/^v[\d.]+$/.test(w) ? w : capitalize(w)),
-  );
-  return `${pyTitle(name)} — ${words.join(" ")}`;
+  // "Fadhlillah-CV-1-Page-EN" -> "Fadhlillah — CV 1 Page EN" (viewer-facing PDF title)
+  return `${pyTitle(name)} — ${stem.split("-").slice(1).join(" ")}`;
 }
 
 export function toHtml(txt: string, stem: string): string {
@@ -231,7 +226,7 @@ export function toHtml(txt: string, stem: string): string {
   i += head.length;
   const e = (s: string) => {
     const linked = linkify(escapeHtml(s));
-    if (stem.includes("consulting")) return linked;
+    if (stem.includes("Services")) return linked;
     // Keep compound words intact: PDF readers can remove a literal hyphen at a line break.
     return linked.replace(/<a\b[^>]*>.*?<\/a>|[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g,
       (part) => part.startsWith("<a ") ? part : `<span class="nowrap">${part}</span>`);
@@ -241,7 +236,7 @@ export function toHtml(txt: string, stem: string): string {
     const h = headerHtml(l, e);
     out.push(`<p class="${h.includes("<a ") ? "ct" : "hl"}">${h}</p>`);
   }
-  const bullet = stem.includes("consulting") ? "&bull;" : "&#9679;";  // reference uses U+25CF
+  const bullet = stem.includes("Services") ? "&bull;" : "&#9679;";  // reference uses U+25CF
   let section: string | null = null;
   let unit: [string, string] | null = null;  // pending (kind, text) being accumulated
   let jobOpen = false;  // a <div class="job"> wraps each company block so it won't split across pages
@@ -320,14 +315,14 @@ export function toHtml(txt: string, stem: string): string {
   }
   flush();
   closeJob();
-  const lang = stem.includes("-id-") ? "id" : "en";
+  const lang = stem.endsWith("-ID") ? "id" : "en";
   const title = escapeHtml(docTitle(stem, head[0]));
-  const consulting = stem.includes("consulting");  // fills the page (see CONSULTING_CSS)
+  const consulting = stem.includes("Services");  // fills the page (see CONSULTING_CSS)
   // Only the full resume groups experience across page boundaries.
   let bodyAttr: string, extra: string;
   if (consulting) {
     [bodyAttr, extra] = [' class="consulting"', CONSULTING_CSS];
-  } else if (stem.includes("onepager")) {
+  } else if (stem.includes("1-Page")) {
     [bodyAttr, extra] = [' class="onepager"', RESUME_CSS + ONEPAGER_CSS];
   } else {
     [bodyAttr, extra] = ["", RESUME_CSS + FULL_RESUME_CSS];
@@ -364,7 +359,7 @@ export function chromePath(p: string, chrome: string): string {
   return abs;
 }
 
-/** Path.with_suffix — replaces the last extension only ("resume-v8.7.txt" -> "resume-v8.7.pdf") */
+/** Path.with_suffix — replaces the last extension only ("Fadhlillah-CV-Full-EN.txt" -> "Fadhlillah-CV-Full-EN.pdf") */
 const withSuffix = (p: string, suffix: string) =>
   join(dirname(p), basename(p, extname(p)) + suffix);
 
@@ -377,76 +372,76 @@ export function selftest(): void {
     + "SUMMARY\nProse line one\nwrapping without indent.\n\nEXPERIENCE\n"
     + "COMPANY    CITY, ID\nRole Title    Jan 2020 – Now\n- bullet one\n  wrapped tail\n\n"
     + "SKILLS\nAI/LLM       : RAG, agents\n";
-  const h = toHtml(src, "resume-v9.9-test");
-  assert(h.includes("<title>Name — Resume v9.9 Test</title>") && h.includes("<html lang='en'>"), "title/lang");
+  const h = toHtml(src, "Fadhlillah-CV-Full-EN");
+  assert(h.includes("<title>Name — CV Full EN</title>") && h.includes("<html lang='en'>"), "title/lang");
   assert(h.includes('<div class="crow"><span class="c">COMPANY</span>'), "crow");
   assert(h.includes('<div class="trow"><span class="t">Role Title</span>'), "trow");
   assert(h.includes('<div class="b"><span class="m">&#9679;</span> bullet one wrapped tail</div>'), "bullet wrap");
-  assert(toHtml(src, "consulting-onepager-en-v9.9").includes('<span class="m">&bull;</span>'), "consulting keeps its bullet glyph");
+  assert(toHtml(src, "Fadhlillah-Services-EN").includes('<span class="m">&bull;</span>'), "consulting keeps its bullet glyph");
   assert(h.includes('<div class="sk"><b>AI/LLM</b> : RAG, agents</div>'), "skills row");
   assert(h.includes('<p class="body">Prose line one wrapping without indent.</p>'), "summary wrap");
-  assert(toHtml(src, "consulting-onepager-id-v9.9").includes("<html lang='id'>"), "id lang");
+  assert(toHtml(src, "Fadhlillah-Services-ID").includes("<html lang='id'>"), "id lang");
   assert(canon("- a  b\nc") === canon("• a b c") && canon("ab") !== canon("ac"), "canon");
   assert(canon("- a  b\nc") === canon("● a b c"), "reference bullet glyph ignored in verify");
   assert(canon("Bank·Jakarta") !== canon("Bank Jakarta"), "a middot in the .txt counts as wording");
   assert(canon(visibleText("NAME\nemail <a@b.com> • GitHub <github.com/x>\n\nSUMMARY\nP <kept>\n"))
     === canon("NAME\nemail • GitHub\n\nSUMMARY\nP <kept>\n"), "link targets dropped in the header only");
   assert(canon("a <b>") !== canon("a"), "body angle brackets still count as wording");
-  assert(toHtml(src, "consulting-onepager-en-v9.9").includes('class="consulting"')
-    && toHtml(src, "consulting-onepager-en-v9.9").includes("body.consulting"), "page-fill overrides applied");
-  assert(!toHtml(src, "resume-v9.9-test").includes('class="consulting"'), "only for consulting docs");
-  assert(toHtml(src, "resume-onepager-v9.9").includes('class="onepager"')
-    && toHtml(src, "resume-onepager-v9.9").includes("body.onepager"), "1-pager densify applied");
-  assert(toHtml(src, "resume-onepager-v9.9").includes("<title>Name — Resume One-Pager v9.9</title>"), "1-pager title");
+  assert(toHtml(src, "Fadhlillah-Services-EN").includes('class="consulting"')
+    && toHtml(src, "Fadhlillah-Services-EN").includes("body.consulting"), "page-fill overrides applied");
+  assert(!toHtml(src, "Fadhlillah-CV-Full-EN").includes('class="consulting"'), "only for consulting docs");
+  assert(toHtml(src, "Fadhlillah-CV-1-Page-EN").includes('class="onepager"')
+    && toHtml(src, "Fadhlillah-CV-1-Page-EN").includes("body.onepager"), "1-pager densify applied");
+  assert(toHtml(src, "Fadhlillah-CV-1-Page-EN").includes("<title>Name — CV 1 Page EN</title>"), "1-pager title");
   // header: name, then any number of lines up to the first blank; a line with a link is the contact line
   assert(h.includes('<h1>NAME</h1><p class="hl">Headline here</p><p class="ct">'), "headline vs contact split");
-  const labelled = toHtml("NAME\nCity • email <a@b.com> • GitHub <github.com/x>\n\nSUMMARY\nP\n", "resume-v9.9-test");
+  const labelled = toHtml("NAME\nCity • email <a@b.com> • GitHub <github.com/x>\n\nSUMMARY\nP\n", "Fadhlillah-CV-Full-EN");
   assert(labelled.includes('<p class="ct">City • <a href="mailto:a@b.com">email</a> • '
     + '<a href="https://github.com/x">GitHub</a></p>'), "link-label renders label only");
   assert(!labelled.includes('class="hl"'), "a two-line header is name + contact, no headline");
   assert(JSON.stringify(headerTargets("NAME\nemail <a@b.com> • WA <wa.me/1>\n\nX\n"))
     === '[["email","mailto:a@b.com"],["WA","https://wa.me/1"]]', "header targets for the link check");
-  assert(((): boolean => { try { toHtml("NAME\n\nSUMMARY\n", "resume-v9.9-test"); return false; } catch { return true; } })(),
+  assert(((): boolean => { try { toHtml("NAME\n\nSUMMARY\n", "Fadhlillah-CV-Full-EN"); return false; } catch { return true; } })(),
     "a lone name line is not a header");
   const lk = linkify("see replit.com/@X and mail@gmail.com");
   assert(lk.split("<a href=").length - 1 === 2, "two links");
   // scheme guard: a URL containing '@' must stay https, only bare emails get mailto
   assert(lk.includes('href="https://replit.com/@X"') && lk.includes('href="mailto:mail@gmail.com"'), "link schemes");
-  assert(toHtml(src + "Also searchable as: X, Y\n", "resume-v9.9-test")
+  assert(toHtml(src + "Also searchable as: X, Y\n", "Fadhlillah-CV-Full-EN")
     .includes('<p class="alias">Also searchable as: X, Y</p>'), "keyword footer keeps its own style");
-  assert(toHtml(src + "Target roles: X · Y\n", "resume-v9.9-test")
+  assert(toHtml(src + "Target roles: X · Y\n", "Fadhlillah-CV-Full-EN")
     .includes('<p class="alias">Target roles: X · Y</p>'), "role footer keeps alias style");
   assert(linkify("github.com/x/y.").includes('href="https://github.com/x/y"'), "trailing '.' stays outside the link");
   const wrap = toHtml(src.replace("- bullet one\n  wrapped tail",
-    "Label line:\nAn unindented paragraph that\nwraps mid-sentence here."), "resume-v9.9-test");
+    "Label line:\nAn unindented paragraph that\nwraps mid-sentence here."), "Fadhlillah-CV-Full-EN");
   assert(wrap.includes('<p class="body">An unindented paragraph that wraps <span class="nowrap">mid-sentence</span> here.</p>'), "lowercase wrap joins");
   assert(wrap.includes('<p class="body">Label line:</p>'), "uppercase start stays its own paragraph");
   const certs = toHtml(src.replace("- bullet one\n  wrapped tail",
-    "Cert one (Org)\nfreeCodeCamp — another item"), "resume-v9.9-test");
+    "Cert one (Org)\nfreeCodeCamp — another item"), "Fadhlillah-CV-Full-EN");
   assert(certs.includes('<p class="body">Cert one (Org)</p>'), "lowercase-brand item after ')' is NOT merged");
   assert(certs.includes('<p class="body">freeCodeCamp — another item</p>'), "freeCodeCamp own paragraph");
-  assert(toHtml(src.replace("- bullet one", "- a : b\n- bullet one"), "resume-v9.9-test")
+  assert(toHtml(src.replace("- bullet one", "- a : b\n- bullet one"), "Fadhlillah-CV-Full-EN")
     .includes('<div class="b"><span class="m">&#9679;</span> a : b</div>'), "bullet with ' : ' stays a bullet");
-  assert(toHtml(src.replace("EXPERIENCE", "EDUCATION"), "resume-v9.9-test").includes('<div class="trow edu">'),
+  assert(toHtml(src.replace("EXPERIENCE", "EDUCATION"), "Fadhlillah-CV-Full-EN").includes('<div class="trow edu">'),
     "EDUCATION degree line is marked for italics");
   const noDate = toHtml("NAME\nX <a@b.com>\n\nEDUCATION\nUNIV    CITY, ID\nBachelor of Things\nActivities: none\n",
-    "resume-v9.9-test");
+    "Fadhlillah-CV-Full-EN");
   assert(noDate.includes('<p class="body deg">Bachelor of Things</p>')
     && noDate.includes('<p class="body">Activities: none</p>'),
     "a dateless degree line is italic, the line after it is not");
   const dated = toHtml("NAME\nX <a@b.com>\n\nEDUCATION\nUNIV    CITY, ID\nBachelor of Things    Mar 2016 – May 2020\nActivities: none\n",
-    "resume-v9.9-test");
+    "Fadhlillah-CV-Full-EN");
   assert(dated.includes('<div class="trow edu">') && dated.includes('<p class="body">Activities: none</p>'),
     "a dated degree row does not italicize the line after it");
-  const undated = toHtml("NAME\nX <a@b.com>\n\nEXPERIENCE\nFIRM    Present\nSoftware Engineer\n- x\n", "resume-onepager-v9.9");
+  const undated = toHtml("NAME\nX <a@b.com>\n\nEXPERIENCE\nFIRM    Present\nSoftware Engineer\n- x\n", "Fadhlillah-CV-1-Page-EN");
   assert(undated.includes('<span class="loc">Present</span></div><p class="body">Software Engineer</p>')
     && undated.includes(".job > .crow + p.body:not(.deg) { font-weight: bold; }"),
     "an undated role right below its company header is bold");
   const idDoc = toHtml("NAME\nX <a@b.com>\n\nPROFIL\nBaris satu;\nJakarta (UTC+7)\n\nPENDIDIKAN\nUNIV    KOTA, ID\n"
-    + "Sarjana    Mar 2016 – Mei 2020\n", "resume-onepager-id-v9.9");
+    + "Sarjana    Mar 2016 – Mei 2020\n", "Fadhlillah-CV-1-Page-ID");
   assert(idDoc.includes('<p class="body">Baris satu; Jakarta (UTC+7)</p>') && idDoc.includes('<div class="trow edu">'),
     "Indonesian section labels: PROFIL wraps as prose, the PENDIDIKAN degree line is italic");
-  const compounds = toHtml(src.replace("- bullet one", "- field-level RBAC; github.com/x/rate-limiter"), "resume-v9.9-test");
+  const compounds = toHtml(src.replace("- bullet one", "- field-level RBAC; github.com/x/rate-limiter"), "Fadhlillah-CV-Full-EN");
   assert(compounds.includes('<span class="nowrap">field-level</span>'), "literal hyphen survives a line wrap");
   assert(compounds.includes('<a href="https://github.com/x/rate-limiter">github.com/x/rate-limiter</a>'),
     "compound-word formatting leaves proof links intact");
@@ -543,7 +538,7 @@ async function main(): Promise<void> {
     const writer = await PDFDocument.load(bytes, { updateMetadata: false });
     writer.setTitle(docTitle(stem, head0));
     writer.setAuthor(pyTitle(head0));
-    writer.catalog.set(PDFName.of("Lang"), PDFString.of(stem.includes("-id-") ? "id" : "en"));
+    writer.catalog.set(PDFName.of("Lang"), PDFString.of(stem.endsWith("-ID") ? "id" : "en"));
     // stamp into the verified temp, then rename: a run killed mid-write never leaves a truncated .pdf
     await Bun.write(tmpPath, await writer.save());
     renameSync(tmpPath, pdfPath);
