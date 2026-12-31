@@ -9,10 +9,10 @@
           <p class="section-index">04 &mdash; Experience</p>
           <h2>Experience, Education, Projects, and Certifications</h2>
           <p class="section-deck cta-row">
-            <a href={base + "/cv/resume-onepager-v1.15.pdf"} class="btn btn-solid btn-sm" download="Fadhlillah - Backend Software Engineer - CV (1 page).pdf">Download CV — 1 page (PDF)</a>
-            <a href={base + "/cv/resume-onepager-id-v1.1.pdf"} class="plain-link" download="Fadhlillah - Backend Software Engineer - CV Bahasa Indonesia (1 halaman).pdf" lang="id">CV Bahasa Indonesia (PDF)</a>
-            <a href={base + "/cv/resume-v8.10.pdf"} class="btn btn-ghost btn-sm" download="Fadhlillah - Backend Software Engineer - CV (full).pdf">Full CV (PDF)</a>
-            <a href={base + "/cv/resume-v8.10.txt"} class="plain-link" target="_blank" rel="noopener">Full CV — plain text</a>
+            <a href={base + "/cv/resume-onepager-v1.16.pdf"} class="btn btn-solid btn-sm" download="Fadhlillah - Backend Software Engineer - CV (1 page).pdf">Download CV — 1 page (PDF)</a>
+            <a href={base + "/cv/resume-onepager-id-v1.2.pdf"} class="plain-link" download="Fadhlillah - Backend Software Engineer - CV Bahasa Indonesia (1 halaman).pdf" lang="id">CV Bahasa Indonesia (PDF)</a>
+            <a href={base + "/cv/resume-v8.11.pdf"} class="btn btn-ghost btn-sm" download="Fadhlillah - Backend Software Engineer - CV (full).pdf">Full CV (PDF)</a>
+            <a href={base + "/cv/resume-v8.11.txt"} class="plain-link" target="_blank" rel="noopener">Full CV — plain text</a>
           </p>
         </header>
 
@@ -22,18 +22,20 @@
             <details class="experience-card">
               <summary>
                 <span class="tl-meta">
-                  <span class="tl-dates">Present</span>
+                  <span class="tl-dates">Feb 2026 — Present</span>
                   <span class="tl-org">Fineksi</span>
+                  <span class="tl-place">Jakarta, Indonesia (Remote)</span>
                 </span>
                 <h3>Software Engineer</h3>
               </summary>
               <div class="tl-body">
                 <ul>
-                  <li>Worked on document upload and structured extraction workflows for corporate onboarding using Node.js, Express and MySQL.</li>
-                  <li>Worked on resumable uploads, cross-document consistency checks, and corrections to extracted data. Added support for analyst review of company ownership and control.</li>
-                  <li>Worked on financial-data pipelines for statement collection, processing, and company and industry ratio calculations.</li>
-                  <li>Contributed to document summaries, Excel exports, generative insights, audit trails, and service logging.</li>
-                  <li>Worked on React interfaces for document review, analytics, and account-opening workflows.</li>
+                  <li>Built resumable document uploads for corporate onboarding, so an interrupted upload picks up where it stopped (Node.js, Express, MySQL, tus)</li>
+                  <li>Moved Excel report generation from the browser to the server, with automated tests to confirm the reports stayed the same</li>
+                  <li>Built pipelines that collect and process financial statements and calculate company and industry ratios</li>
+                  <li>Added support for analyst review of company ownership and control, and an audit trail for the document review workflow</li>
+                  <li>Worked on document extraction, cross-document consistency checks and corrections to extracted data</li>
+                  <li>Worked on React interfaces for document review, analytics and account-opening workflows</li>
                 </ul>
               </div>
             </details>
@@ -104,7 +106,7 @@
                   <li>Implemented enterprise SSO (OAuth 2.0/JWT) and session tracking to enforce authenticated access</li>
                   <li>Secured the app against OWASP Top 10 (input validation, SQLi)</li>
                   <li>Cut unauthorized access by 95% by adding multi-layer auth</li>
-                  <li>Managed sessions with Redis; secured the app against OWASP Top 10</li>
+                  <li>Managed sessions with Redis</li>
                   <li>Built an MSSQL email logging system to meet compliance audits</li>
                   <li>Dockerized services and hosted on Azure (Apache Tomcat)</li>
                   <li>Kept code quality score at 90+ using SonarLint and peer reviews</li>
@@ -183,7 +185,7 @@
             <h3 class="cred-title">Projects</h3>
             <p class="cred-lead">AI Integration &amp; Agent Tooling</p>
             <p class="cred-sub">Personal project: multi-agent workflows, tool-calling and streaming adapters, and reproducible prompt evaluation for Claude Code and Codex.</p>
-            <p class="cred-lead cred-lead-2">High-Precision Contract Advisor RAG</p>
+            <p class="cred-lead cred-lead-2">Contract Advisor RAG</p>
             <p class="cred-sub">Top 50 — Meta Llama Hackathon 2025 (Credential ID 032/H8/META/XI/2025)</p>
             <ul class="cred-list">
               <li><strong>Problem:</strong> contract analysis for scanned and digital documents</li>
@@ -191,8 +193,8 @@
               <li><strong>Stack:</strong> LangChain, Flask, ChromaDB embeddings, Groq (Llama 3.3 70B), Next.js/TypeScript</li>
               <li>Source: <a href="https://github.com/fadhlillah2/llama-docs-auditor" target="_blank" rel="noopener">github.com/fadhlillah2/llama-docs-auditor</a></li>
             </ul>
-            <p class="cred-lead cred-lead-2">Rate Limiter (Go)</p>
-            <p class="cred-sub">Rate limiting service implemented in Go with support for multiple algorithms and distributed deployments.</p>
+            <p class="cred-lead cred-lead-2">Rate Limiter in Go</p>
+            <p class="cred-sub">A rate limiter in Go that works as a library, as net/http middleware, or through a small demo server. It has fixed window, sliding window log and token bucket algorithms in memory, plus a Redis limiter that shares request counts between instances.</p>
             <ul class="cred-list">
               <li>Source: <a href="https://github.com/fadhlillah2/rate-limiter-project-go" target="_blank" rel="noopener">github.com/fadhlillah2/rate-limiter-project-go</a></li>
             </ul>
@@ -201,11 +203,11 @@
           <div class="cred-card" data-reveal>
             <h3 class="cred-title">Certifications</h3>
             <ul class="cred-list">
-              <li>Meta Llama Hackathon 2025 — Top 50 (Hacktiv8 Indonesia)</li>
+              <li>Meta Llama Hackathon 2025 — Top 50 (Hacktiv8 Indonesia, Nov 2025)</li>
               <li>Machine Learning with Python (freeCodeCamp, Nov 2025)</li>
               <li>College Algebra with Python (freeCodeCamp, Nov 2025)</li>
               <li>Scientific Computing with Python (freeCodeCamp, Nov 2025)</li>
-              <li>SQL (HackerRank, Feb 2023)</li>
+              <li>SQL Basic (HackerRank, Feb 2023)</li>
               <li>HTML, CSS &amp; JavaScript training (Digital Talent Scholarship, Apr 2021)</li>
               <li>JavaScript Course (Progate, Apr 2021)</li>
               <li>JavaScript Algorithms and Data Structures (freeCodeCamp, Jan 2021)</li>
@@ -216,11 +218,11 @@
         </div>
 
         <p class="cta-row cta-row-center">
-          <a href={base + "/cv/resume-onepager-v1.15.pdf"} class="btn btn-solid btn-sm" download="Fadhlillah - Backend Software Engineer - CV (1 page).pdf">Download CV — 1 page (PDF)</a>
-          <a href={base + "/cv/resume-onepager-id-v1.1.pdf"} class="plain-link" download="Fadhlillah - Backend Software Engineer - CV Bahasa Indonesia (1 halaman).pdf" lang="id">CV Bahasa Indonesia (PDF)</a>
-          <a href={base + "/cv/resume-v8.10.pdf"} class="btn btn-ghost btn-sm" download="Fadhlillah - Backend Software Engineer - CV (full).pdf">Full CV (PDF)</a>
+          <a href={base + "/cv/resume-onepager-v1.16.pdf"} class="btn btn-solid btn-sm" download="Fadhlillah - Backend Software Engineer - CV (1 page).pdf">Download CV — 1 page (PDF)</a>
+          <a href={base + "/cv/resume-onepager-id-v1.2.pdf"} class="plain-link" download="Fadhlillah - Backend Software Engineer - CV Bahasa Indonesia (1 halaman).pdf" lang="id">CV Bahasa Indonesia (PDF)</a>
+          <a href={base + "/cv/resume-v8.11.pdf"} class="btn btn-ghost btn-sm" download="Fadhlillah - Backend Software Engineer - CV (full).pdf">Full CV (PDF)</a>
           <a href="#contact" class="btn btn-quiet btn-sm">Get in touch</a>
-          <a href={base + "/cv/resume-v8.10.txt"} class="plain-link" target="_blank" rel="noopener">Full CV — plain text</a>
+          <a href={base + "/cv/resume-v8.11.txt"} class="plain-link" target="_blank" rel="noopener">Full CV — plain text</a>
         </p>
 
       </div>

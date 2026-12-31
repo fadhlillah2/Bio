@@ -1,16 +1,17 @@
 # CV Sources
 
 Single source of truth chain (per 2026-07-06): **live LinkedIn profile** is the SoT for career
-claims → captured verbatim in a `linkedin-profile-vN` snapshot (currently `v6`; kept **outside this
+claims → captured verbatim in a `linkedin-profile-vN` snapshot (currently `v7`; kept **outside this
 repo** since 2026-07-10 — see "Removed from the tree" below) → **resume mirrors it in full**
 (user decision 2026-07-06: "mirror penuh" — the resume contains all LinkedIn content and nothing
 that is not on LinkedIn). Files at this level are **current**; `archive/` is the audit trail.
 
-> **Source boundary (reviewed 2026-11-14):** live LinkedIn could not be read (HTTP 999).
-> The full CV text remains unchanged until live LinkedIn is confirmed. Its historical FOX
-> and expert-advisor publication gaps remain unresolved. The website and curated ATS editions may
-> independently include user-approved, repository-supported work, including Fineksi and personal
-> AI engineering tooling. They must not invent employment titles, ownership, metrics or runtime results.
+> **Source boundary (reviewed 2026-12-31):** the live profile was read in full while signed in and
+> captured as the current snapshot; this replaces the 2026-11-14 note that LinkedIn could not be
+> read. One publication gap remains in the full CV: the FOX entry is not on LinkedIn yet, and
+> whether to publish it there is the user's decision. The website and curated ATS editions may
+> independently include user-approved, repository-supported work, including personal AI engineering
+> tooling. They must not invent employment titles, ownership, metrics or runtime results.
 
 ## Layout & naming
 
@@ -41,13 +42,13 @@ unsuffixed name for compatibility; every `.pdf` sits next to the same-named `.tx
 
 ## Current — which file do I send?
 
-| File                                                                 | Use it for                                                                                                        |
-|----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| [`resume-v8.10.pdf`](resume-v8.10.pdf)                               | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
-| [`resume-onepager-v1.15.pdf`](resume-onepager-v1.15.pdf)             | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
-| [`resume-onepager-id-v1.1.pdf`](resume-onepager-id-v1.1.pdf)         | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
-| [`consulting-onepager-en-v1.9.pdf`](consulting-onepager-en-v1.9.pdf) | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
-| [`consulting-onepager-id-v1.9.pdf`](consulting-onepager-id-v1.9.pdf) | Business buyer / consulting lead (Bahasa Indonesia) — faithful translation of EN, same claims verbatim            |
+| File                                                                   | Use it for                                                                                                        |
+|------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| [`resume-v8.11.pdf`](resume-v8.11.pdf)                                 | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
+| [`resume-onepager-v1.16.pdf`](resume-onepager-v1.16.pdf)               | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
+| [`resume-onepager-id-v1.2.pdf`](resume-onepager-id-v1.2.pdf)           | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
+| [`consulting-onepager-en-v1.10.pdf`](consulting-onepager-en-v1.10.pdf) | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
+| [`consulting-onepager-id-v1.10.pdf`](consulting-onepager-id-v1.10.pdf) | Business buyer / consulting lead (Bahasa Indonesia) — faithful translation of EN, same claims verbatim            |
 
 Each `.pdf` is generated from its same-named `.txt` (the `.txt` is the editable source of truth
 for that artifact); `build-pdf.ts` is the current generator and `build-pdf.py` is its reference
@@ -113,7 +114,7 @@ section headings, 0.91 em bold grey locations flush right, bold-italic degree li
 The reference sets body text at 11 pt. The recruiter one-pager keeps that size and is cut to fit
 instead (one line per bullet — see the latest one-pager entry in the Changelog); the full mirror
 cannot be cut, so its profile scales the same look to 8.5 pt, the largest size that still fits 2
-pages (9.5 → 8.6 pt all spill onto a third page; ~78 pt spare on page 2). Consulting one-pagers are
+pages (at that refresh 9.5 → 8.6 pt all spilled onto a third page). Consulting one-pagers are
 untouched — both generators still emit byte-identical HTML for them. The earlier refresh
 (2026-09-05) had put both resumes on 9/8.9 pt Arial.
 
@@ -124,6 +125,19 @@ longer in the tree (see [Archive](#archive)).
 
 ### resume — full LinkedIn mirror
 
+- **v8.11** (2026-12-31, LinkedIn sync — snapshot v7) — mirrors the profile the user rewrote and
+  cleaned up on 2026-12-31: new headline and SUMMARY (the About text without its closing portfolio
+  link, which the header already carries), contact "South Jakarta" → "Central Jakarta", the
+  **FINEKSI** entry (Software Engineer, Feb 2026 – Present, remote) with its six bullets, "Managed
+  sessions with Redis" without the repeated OWASP clause, "SQL (Basic)", the hackathon issue date,
+  the four current projects with their descriptions, and MySQL first in SKILLS. Removed because
+  they are no longer on the live profile: the reminder-service block with its 50k+ and 60 %
+  figures, and the my-bio-profile, my-github-repo, my-leetcode-profile and my-replit-profile
+  entries. Removed because it is not on the live profile and the text no longer fits 2 pages with
+  it: the expert-advisor-mt-5 block. The ai-chatbot-mern label and description now share one
+  paragraph, and each repository link sits next to its project name; the wording is the same. FOX is
+  unchanged and still not on LinkedIn. 2 pages (~5 pt spare on page 2) verified by both generators.
+  v8.10 archived.
 - **v8.10** (2026-09-20, FOX metrics refresh after the FOX/Fineksi claims audit) — the FOX block's
   dated 2026-07-18 numbers were recounted against FOX `development-server-5.0` @ `6709928a9`
   (2026-09-18) with `git blame` scoped to the user's authors, teammates excluded: data models
@@ -179,6 +193,12 @@ longer in the tree (see [Archive](#archive)).
 
 ### resume-onepager — recruiter/ATS edition
 
+- **v1.16 EN / v1.2 ID** (2026-12-31, lock-step with `resume-v8.11`) — contact "South Jakarta" →
+  "Central Jakarta" (ID: "Jakarta Pusat"); Fineksi gains its location and the dates shown on
+  LinkedIn, **Feb 2026 – Present** (replaces the undated entry from v1.14); "ChromaDB" →
+  "ChromaDB embeddings" in the Contract Advisor line, because the project uses ChromaDB for
+  embeddings only, and "Groq" leaves that line so the bullet stays on one line. Nothing else
+  changed; 1 page each verified by both generators. Previous pairs archived.
 - **v1.15 EN / v1.1 ID** (2026-11-15, objective and role-format correction) — replaces the
   job-seeking objective with an evidence-based summary of backend experience, Java/Spring Boot,
   the existing microservice scale/latency claims, Python/Django and Node.js, LLM/RAG integrations,
@@ -297,6 +317,11 @@ longer in the tree (see [Archive](#archive)).
 
 ### consulting-onepager — EN ⇄ ID in lock-step
 
+- **v1.10** (2026-12-31, EN/ID lock-step) — contact "South Jakarta" → "Central Jakarta" (ID:
+  "Jakarta Pusat"). Drops the "50k+ emails and SMS messages daily" line and the "60 %" caching
+  clause: both came from the reminder-service text that left the live profile and the full CV, and
+  consulting metrics must be resume-sourced. The proof section uses the project names on LinkedIn,
+  "Contract Advisor RAG" and "Rate Limiter in Go". Other claims unchanged; 1 page each.
 - **v1.9** (2026-09-17, OCR evidence clarification; EN/ID lock-step) — removes the compact
   OCR accuracy figure while retaining OCR processing of scanned Indonesian contracts. The site
   attributes the historical figure to the project README and explains its measurement limits.
@@ -403,9 +428,9 @@ artifact.
     `cv/consulting-onepager-id-vX.Y.pdf` ×2 (Services button + the Bahasa Indonesia line);
   (b) outside this repo — the **Resume badge in the GitHub profile README**
   (repo `fadhlillah2/fadhlillah2`) points to
-  `https://fadhlillah2.github.io/Bio/cv/resume-vX.Y.pdf` (the full CV). This refresh leaves that
-  target unchanged. Coordinate any future full-CV bump with the separate profile repository;
-  local edits here do not update its badge.
+  `https://fadhlillah2.github.io/Bio/cv/resume-vX.Y.pdf` (the full CV). Every
+  full-CV bump breaks that link until it is updated in the separate profile repository; local
+  edits here do not update its badge.
 - Version scheme: resume = `vX.Y`, LinkedIn profile = `vN`, 1-pagers = `v1.0`-style per artifact.
   Bump on any content change.
 - **Artifact roles:** `resume-vX.Y` = official CV (LinkedIn mirror);
@@ -422,6 +447,7 @@ artifact.
 - **Website and ATS policy (user-approved 2026-11-14):** the website and curated recruiter editions
   may add repository-supported commercial work and personal projects independently of the full
   LinkedIn mirror. Label personal AI tooling separately from employment. "Senior" is target
-  positioning, not a rewrite of historical job titles. Fineksi keeps "Present" without a displayed
-  start date. Source implementation is not proof of production operation or measured impact.
-  The full mirror text remains frozen while live LinkedIn cannot be confirmed.
+  positioning, not a rewrite of historical job titles. Fineksi shows the dates on LinkedIn
+  (Feb 2026 – Present; aligned on 2026-12-31 at the user's request to match LinkedIn, replacing
+  "Present" without a start date). Source implementation is not proof of production operation or
+  measured impact.

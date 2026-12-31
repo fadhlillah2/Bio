@@ -177,7 +177,7 @@ export async function normalizeTurns(
  * assistant already agreed" is smuggled in. The instruction comes last, after all untrusted text.
  *
  * The CV and the site facts are fenced as two separately labelled blocks: facts the site publishes
- * but the CV does not (Fineksi, availability, the Kubernetes tag) must stay attributable to their
+ * but the CV does not (availability, the Kubernetes tag) must stay attributable to their
  * own source, so the model cannot claim the CV document shows them.
  */
 export function buildPrompt(cv: string, siteFacts: string, messages: Turn[], nonce: string): string {
