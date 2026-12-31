@@ -50,7 +50,7 @@ file name.
 
 | File                                                         | Version | Use it for                                                                                                        |
 |--------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------------------|
-| [`Fadhlillah-CV-Full-EN.pdf`](Fadhlillah-CV-Full-EN.pdf)     | 8.12    | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
+| [`Fadhlillah-CV-Full-EN.pdf`](Fadhlillah-CV-Full-EN.pdf)     | 8.13    | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
 | [`Fadhlillah-CV-1-Page-EN.pdf`](Fadhlillah-CV-1-Page-EN.pdf) | 1.18    | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
 | [`Fadhlillah-CV-1-Page-ID.pdf`](Fadhlillah-CV-1-Page-ID.pdf) | 1.4     | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
 | [`Fadhlillah-Services-EN.pdf`](Fadhlillah-Services-EN.pdf)   | 1.10    | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
@@ -133,6 +133,11 @@ archived refer to the `archive/` folder, removed on 2026-12-31.
 
 ### resume — full LinkedIn mirror
 
+- **v8.13** (2026-12-31, LinkedIn sync) — mirrors the three lines updated on LinkedIn the same day
+  and read back live (snapshot v7 updated in place). Fineksi gains **900+ unit tests** for the
+  document-checking backend (author-scoped recount 2026-12-31). Assist.id names Node.js for the 100+
+  APIs and the 10–15 minutes the reports took before the 700% speed-up (both confirmed by the user on
+  2026-12-31). Nothing else changed; 2 pages verified by both generators.
 - **v8.12** (2026-12-31, FOX metrics recount) — the FOX numbers were recounted at FOX
   `origin/development-server-5.0` @ `7bd8908cd`, scoped to the user's authors with `git blame -w`.
   Email notification flows **17 → 13**: only functions that send an email themselves count, and four
