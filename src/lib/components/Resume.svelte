@@ -32,6 +32,7 @@
                 <ul>
                   <li>Built resumable document uploads for corporate onboarding, so an interrupted upload picks up where it stopped (Node.js, Express, MySQL, tus)</li>
                   <li>Moved Excel report generation from the browser to the server, with automated tests to confirm the reports stayed the same</li>
+                  <li>Wrote 900+ unit tests for the document-checking backend</li>
                   <li>Built pipelines that collect and process financial statements and calculate company and industry ratios</li>
                   <li>Added support for analyst review of company ownership and control, and an audit trail for the document review workflow</li>
                   <li>Worked on document extraction, cross-document consistency checks and corrections to extracted data</li>
@@ -157,11 +158,11 @@
               </summary>
               <div class="tl-body">
                 <ul>
-                  <li>Built 100+ RESTful APIs for the IBBR healthcare system</li>
+                  <li>Built 100+ Node.js REST APIs for the IBBR healthcare system</li>
                   <li>Integrated 40+ external APIs (payments, logistics, SMS)</li>
                   <li>Synced ERP data in real time via REST and webhooks</li>
                   <li>Designed a request engine handling multi-level approvals</li>
-                  <li>Accelerated reports 700% via query tuning and MongoDB materialized views</li>
+                  <li>Made reports 700% faster (from 10–15 minutes) with query tuning and MongoDB materialized views</li>
                   <li>Wrote an auto-cleanup job for 10,000+ daily bookings</li>
                   <li>Built the auto check-in/out feature using MongoDB time triggers</li>
                   <li>Resolved ~100 bugs/month while maintaining 99.5% uptime</li>

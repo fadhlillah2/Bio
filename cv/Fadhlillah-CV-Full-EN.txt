@@ -27,6 +27,7 @@ Software Engineer                                                               
   where it stopped (Node.js, Express, MySQL, tus)
 - Moved Excel report generation from the browser to the server, with automated tests to confirm
   the reports stayed the same
+- Wrote 900+ unit tests for the document-checking backend
 - Built pipelines that collect and process financial statements and calculate company and industry
   ratios
 - Added support for analyst review of company ownership and control, and an audit trail for the
@@ -110,11 +111,11 @@ models
 
 ASSIST.ID                                                                   PEKANBARU CITY, RIAU, ID
 Backend Software Engineer | Full-time · Hybrid                                   Jul 2020 – Feb 2023
-- Built 100+ RESTful APIs for the IBBR healthcare system
+- Built 100+ Node.js REST APIs for the IBBR healthcare system
 - Integrated 40+ external APIs (payments, logistics, SMS)
 - Synced ERP data in real time via REST and webhooks
 - Designed a request engine handling multi-level approvals
-- Accelerated reports 700% via query tuning and MongoDB materialized views
+- Made reports 700% faster (from 10–15 minutes) with query tuning and MongoDB materialized views
 - Wrote an auto-cleanup job for 10,000+ daily bookings
 - Built the auto check-in/out feature using MongoDB time triggers
 - Resolved ~100 bugs/month while maintaining 99.5% uptime
