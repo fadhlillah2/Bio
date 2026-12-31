@@ -37,6 +37,11 @@ jobs:
         # pdftoppm rasterises cv/*.pdf for the ink/scale gate in check:cv; the runner image ships none
         run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends poppler-utils
 
+      - name: Warm up Chrome
+        # on a slow runner disk the first start can outlast the 30 s limit of check:browser-regressions
+        timeout-minutes: 3
+        run: google-chrome --headless=new --disable-gpu --no-first-run --disable-background-networking --user-data-dir="$(mktemp -d)" --dump-dom about:blank > /dev/null
+
       - name: Validate
         timeout-minutes: 10
         env:
