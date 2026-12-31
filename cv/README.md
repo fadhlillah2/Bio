@@ -44,9 +44,9 @@ unsuffixed name for compatibility; every `.pdf` sits next to the same-named `.tx
 
 | File                                                                   | Use it for                                                                                                        |
 |------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| [`resume-v8.11.pdf`](resume-v8.11.pdf)                                 | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
-| [`resume-onepager-v1.16.pdf`](resume-onepager-v1.16.pdf)               | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
-| [`resume-onepager-id-v1.2.pdf`](resume-onepager-id-v1.2.pdf)           | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
+| [`resume-v8.12.pdf`](resume-v8.12.pdf)                                 | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
+| [`resume-onepager-v1.17.pdf`](resume-onepager-v1.17.pdf)               | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
+| [`resume-onepager-id-v1.3.pdf`](resume-onepager-id-v1.3.pdf)           | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
 | [`consulting-onepager-en-v1.10.pdf`](consulting-onepager-en-v1.10.pdf) | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
 | [`consulting-onepager-id-v1.10.pdf`](consulting-onepager-id-v1.10.pdf) | Business buyer / consulting lead (Bahasa Indonesia) — faithful translation of EN, same claims verbatim            |
 
@@ -125,6 +125,18 @@ longer in the tree (see [Archive](#archive)).
 
 ### resume — full LinkedIn mirror
 
+- **v8.12** (2026-12-31, FOX metrics recount) — the FOX numbers were recounted at FOX
+  `origin/development-server-5.0` @ `7bd8908cd`, scoped to the user's authors with `git blame -w`.
+  Email notification flows **17 → 13**: only functions that send an email themselves count, and four
+  of the 17 do not. Unit tests: Project Management
+  196 → 182, written "**180+**"; Safety Hub 313 → 310, written "**300+**". Both are lower bounds,
+  so they do not go stale each time a teammate edits a test. API reference **1,260 → 1,250** lines
+  (1,253 of 1,261 are the user's). "~21,000 lines of Python" is now worded "written (tests
+  included)": 21,812 lines by the user, with tests and without migrations. The 24 data models stay:
+  two of them are now blamed on a teammate only because their `class` line was edited. "Solely
+  built" stays for Project Management: the module was 100% the user's work until 2026-09-18, and all
+  21 endpoints and 10 models are still theirs. Nothing else changed; 2 pages verified by both
+  generators. v8.11 archived.
 - **v8.11** (2026-12-31, LinkedIn sync — snapshot v7) — mirrors the profile the user rewrote and
   cleaned up on 2026-12-31: new headline and SUMMARY (the About text without its closing portfolio
   link, which the header already carries), contact "South Jakarta" → "Central Jakarta", the
@@ -193,6 +205,18 @@ longer in the tree (see [Archive](#archive)).
 
 ### resume-onepager — recruiter/ATS edition
 
+- **v1.17 EN / v1.3 ID** (2026-12-31, recruiter rewrite) — the header gains the LinkedIn headline,
+  "UTC+7" and a Portfolio link. OBJECTIVE becomes SUMMARY (ID keeps PROFIL) and states availability
+  positively: "Open to full-time or contract roles, remote worldwide or hybrid in Jakarta". The
+  Fineksi bullets follow LinkedIn. FOX regains Project Management numbers: 21 REST endpoints, 10
+  data models and **180+ unit tests** (author-scoped recount 2026-12-31 at FOX `7bd8908cd`: 182
+  tests by the user, was 196). Danamon gains the internal security audit bullet and the 10 report
+  formats, and its LLM documentation and test-coverage bullets become one. The two IDstar bullets
+  become one, which drops "OML Innovoice" and names Redis sessions. SKILLS adds SQL, SQL Server,
+  LangChain, CI/CD and AWS ECS, and drops RabbitMQ because it is not on LinkedIn. The Contract
+  Advisor line now says what the project does, without ChromaDB. Also dropped: "Java/GWT, 660+
+  classes" (now "Java") and "IBBR". The ID edition carries the same claims; 1 page each verified by
+  both generators. Previous pairs archived.
 - **v1.16 EN / v1.2 ID** (2026-12-31, lock-step with `resume-v8.11`) — contact "South Jakarta" →
   "Central Jakarta" (ID: "Jakarta Pusat"); Fineksi gains its location and the dates shown on
   LinkedIn, **Feb 2026 – Present** (replaces the undated entry from v1.14); "ChromaDB" →
@@ -398,11 +422,11 @@ artifact.
 - Anti-fabrication: every metric stands alone exactly as sourced; never merge separate metrics
   into one composite claim, never use a stronger verb than the source.
 - **FOX metrics carry the date of their recount.** The full resume
-  refreshed them on 2026-09-20 against FOX HEAD `6709928a9` (2026-09-18): data models 24, email
-  notification flows 17, Safety Hub tests 313 — every count scoped to the user's authors via
-  `git blame` (teammates' tests and flows excluded). Recheck on each bump and keep the recount
-  author-scoped: raw totals (e.g. 368 Safety Hub tests) include teammates' work and would
-  over-attribute.
+  refreshed them on 2026-12-31 against FOX `origin/development-server-5.0` @ `7bd8908cd`: data
+  models 24, email notification flows 13, Safety Hub tests 310, Project Management tests 182 —
+  every count scoped to the user's authors via `git blame -w` (teammates' tests and flows excluded).
+  Recheck on each bump and keep the recount author-scoped: raw totals (e.g. 802 Safety Hub tests)
+  include teammates' work and would over-attribute.
 - **The current resume must always have a matching current PDF.** Regenerate via `build-pdf.ts`
   whenever the .txt changes.
 - **A generator change has the same status as a `.txt` change.** Any edit to `build-pdf.ts` /

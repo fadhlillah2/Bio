@@ -17,7 +17,7 @@
             <p class="flagship-badge">Commercial delivery &middot; Freelance backend engineering</p>
             <h3 class="flagship-title">FOX Asset: Project Management Backend</h3>
             <p class="flagship-desc">I solely built the Project Management module backend within FOX Asset, a multi-tenant asset management and maintenance SaaS: Kanban and timeline support, weightage distribution, and S-Curve planned-vs-actual analytics.</p>
-            <p class="flagship-result">Project Management backend: <strong>21 REST endpoints &middot; 10 models &middot; 196 unit tests</strong>.</p>
+            <p class="flagship-result">Project Management backend: <strong>21 REST endpoints &middot; 10 models &middot; 180+ unit tests</strong>.</p>
             <div class="flagship-cta">
               <a href={base + "/writeups/fox-asset-project-management"} class="btn btn-solid btn-sm">Read the delivery case</a>
               <a href="#services" class="btn btn-ghost btn-sm">Explore services</a>

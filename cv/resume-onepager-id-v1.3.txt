@@ -1,0 +1,56 @@
+FADHLILLAH
+Backend Software Engineer | Java, Spring Boot, Node.js, Python, Go | Integrasi AI & Tooling Agen AI
+Jakarta Pusat, Indonesia (UTC+7) • email <fadhlillah949699@gmail.com> • telepon <wa.me/6285157043131> • LinkedIn <linkedin.com/in/fadhlillah2> • GitHub <github.com/fadhlillah2> • Portofolio <fadhlillah2.github.io/Bio>
+
+PROFIL
+Backend engineer berpengalaman 6+ tahun di perbankan, kesehatan, dan fintech. Stack utama: Java dan Spring Boot. Membangun dan mengoperasikan microservice dengan 2 juta+ request/hari, merilis platform otomasi SFTP dalam 10 hari dari rencana 17 hari, dan mempercepat laporan kesehatan 700%. Membangun tool agen AI sebagai proyek pribadi. Terbuka untuk full-time atau kontrak, remote internasional atau hybrid di Jakarta.
+
+PENGALAMAN
+FINEKSI                                                                       JAKARTA, ID (REMOTE)
+Software Engineer                                                              Feb 2026 – Saat ini
+- Membangun unggah dokumen resumable untuk onboarding perusahaan (Node.js, Express, MySQL)
+- Membangun pipeline yang mengubah laporan keuangan menjadi rasio perusahaan dan industri
+- Memindahkan pembuatan laporan Excel dari browser ke server, dengan tes otomatis agar hasilnya sama
+- Mengerjakan ekstraksi dokumen, cek lintas dokumen, dan antarmuka React untuk review dokumen
+
+FOX ASSET — INFINITY WAVE SDN BHD                                                MALAYSIA (REMOTE)
+Backend Software Engineer | Freelance                                           Des 2025 – Saat ini
+- Backend engineer utama untuk modul keselamatan dan izin kerja di SaaS multi-tenant (Django)
+- Membangun backend modul Project Management: 21 endpoint REST, 10 model data, 180+ unit test
+- Menerapkan pipeline rilis GitHub Actions/ECR dengan cek migrasi, health check, dan rollback
+
+BANK DANAMON                                                                             JAKARTA, ID
+Software Engineer                                                                Agu 2023 – Agu 2026
+- Membangun dan mengoperasikan 12 microservice Spring Boot: 2 juta+ request/hari, respons sub-200ms
+- Membangun dan merawat iRecon, mesin pusat bank untuk penyelesaian data transaksi korporat (Java)
+- Mengotomatiskan rekonsiliasi dan pelaporan harian; 10 format laporan termasuk SWIFT MT940/942/950
+- Merilis platform otomasi SFTP dalam 10 hari dari rencana 17 hari dengan pengembangan berbantuan AI
+- Memakai LLM: waktu dokumentasi turun dari 40 jam ke 4, test coverage modul inti naik hingga 95%
+- Menerapkan OAuth 2.0, JWT, dan AES-256 di seluruh layanan; lolos audit keamanan internal
+
+IDSTAR                                                                       JAKARTA SELATAN, ID
+Backend Software Engineer | Remote                                               Mar 2023 – Jul 2023
+- Mengembangkan dan mengoptimalkan 40+ REST API Spring Boot; SSO (OAuth 2.0/JWT) dan sesi Redis
+
+ASSIST.ID                                                                    KOTA PEKANBARU, RIAU, ID
+Backend Software Engineer                                                        Jul 2020 – Feb 2023
+- Membangun 100+ RESTful API untuk sistem kesehatan; integrasi 40+ API eksternal (pembayaran, SMS)
+- Membuat laporan 700% lebih cepat lewat query tuning dan materialized view MongoDB
+
+KEAHLIAN
+Bahasa       : Java, Python, JavaScript/TypeScript, Go, SQL
+Backend      : Spring Boot, Django REST Framework, Node.js, Express.js, FastAPI
+Arsitektur   : Microservices, REST, event-driven systems, hexagonal architecture
+Data         : PostgreSQL, MySQL, SQL Server, MongoDB, Redis, Kafka
+AI/Tooling   : RAG, LangChain, Claude Code, Codex, orkestrasi agen, tool calling, evaluasi prompt
+Delivery     : Docker, Kubernetes, CI/CD (GitHub Actions), AWS (ECS, ECR), Azure, JUnit 5, Mockito
+Keamanan     : OAuth 2.0, JWT, SSO, AES-256, OWASP Top 10
+
+PROYEK PRIBADI
+- Tooling agen AI: adapter antara Claude Code dan Codex, alur multi-agen, uji A/B prompt
+- Contract Advisor (RAG): tanya jawab tentang isi kontrak — Top 50, Meta Llama Hackathon 2025
+- Rate Limiter Go: tiga algoritma in-memory, plus limiter Redis yang dipakai bersama antar-instance
+
+PENDIDIKAN
+UNIVERSITAS GADJAH MADA (UGM)                                                       YOGYAKARTA, ID
+Sarjana Matematika dan Ilmu Komputer                                               Mar 2016 – Mei 2020

@@ -40,7 +40,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Fadhlillah — Bio">
   <meta property="og:title" content="Building the Project Management backend for FOX Asset">
-  <meta property="og:description" content="Module-level backend ownership: project workflows, planned-vs-actual analytics, access controls, and 196 unit tests.">
+  <meta property="og:description" content="Module-level backend ownership: project workflows, planned-vs-actual analytics, access controls, and 180+ unit tests.">
   <meta property="og:url" content="https://fadhlillah2.github.io/Bio/writeups/fox-asset-project-management.html">
   <meta property="og:image" content="https://fadhlillah2.github.io/Bio/assets/img/og-writeup-fox-asset-project-management.png">
   <meta property="og:image:alt" content="Building the Project Management backend for FOX Asset — Fadhlillah">
@@ -84,10 +84,10 @@
       <p>These capabilities support organizing project work through Kanban and timeline views, distributing weightage, and comparing planned versus actual progress at different time intervals.</p>
 
       <h2>Access Controls and Tests</h2>
-      <p>I wrote <strong>196 unit tests for Project Management</strong>. My broader FOX Asset work also includes role-based access control, field-level write restrictions, and cross-company data isolation.</p>
+      <p>I wrote <strong>180+ unit tests for Project Management</strong>. My broader FOX Asset work also includes role-based access control, field-level write restrictions, and cross-company data isolation.</p>
 
       <h2>Published Experience</h2>
-      <p>This module-level account draws on my published <a href="{base}/#resume">FOX Asset experience</a> and <a href="{base}/cv/resume-v8.11.pdf" download="Fadhlillah - Backend Software Engineer - CV (full).pdf">full CV</a>; client source code and internal materials are not reproduced here.</p>
+      <p>This module-level account draws on my published <a href="{base}/#resume">FOX Asset experience</a> and <a href="{base}/cv/resume-v8.12.pdf" download="Fadhlillah - Backend Software Engineer - CV (full).pdf">full CV</a>; client source code and internal materials are not reproduced here.</p>
       <p>More engineering work: the <a href="{base}/writeups/hybrid-retrieval">contract retrieval writeup</a> and <a href="https://github.com/fadhlillah2/rate-limiter-project-go" target="_blank" rel="noopener">Go rate limiter source</a>.</p>
 
       <h2>Work with Me</h2>

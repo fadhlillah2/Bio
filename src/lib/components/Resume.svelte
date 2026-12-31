@@ -9,10 +9,10 @@
           <p class="section-index">04 &mdash; Experience</p>
           <h2>Experience, Education, Projects, and Certifications</h2>
           <p class="section-deck cta-row">
-            <a href={base + "/cv/resume-onepager-v1.16.pdf"} class="btn btn-solid btn-sm" download="Fadhlillah - Backend Software Engineer - CV (1 page).pdf">Download CV — 1 page (PDF)</a>
-            <a href={base + "/cv/resume-onepager-id-v1.2.pdf"} class="plain-link" download="Fadhlillah - Backend Software Engineer - CV Bahasa Indonesia (1 halaman).pdf" lang="id">CV Bahasa Indonesia (PDF)</a>
-            <a href={base + "/cv/resume-v8.11.pdf"} class="btn btn-ghost btn-sm" download="Fadhlillah - Backend Software Engineer - CV (full).pdf">Full CV (PDF)</a>
-            <a href={base + "/cv/resume-v8.11.txt"} class="plain-link" target="_blank" rel="noopener">Full CV — plain text</a>
+            <a href={base + "/cv/resume-onepager-v1.17.pdf"} class="btn btn-solid btn-sm" download="Fadhlillah - Backend Software Engineer - CV (1 page).pdf">Download CV — 1 page (PDF)</a>
+            <a href={base + "/cv/resume-onepager-id-v1.3.pdf"} class="plain-link" download="Fadhlillah - Backend Software Engineer - CV Bahasa Indonesia (1 halaman).pdf" lang="id">CV Bahasa Indonesia (PDF)</a>
+            <a href={base + "/cv/resume-v8.12.pdf"} class="btn btn-ghost btn-sm" download="Fadhlillah - Backend Software Engineer - CV (full).pdf">Full CV (PDF)</a>
+            <a href={base + "/cv/resume-v8.12.txt"} class="plain-link" target="_blank" rel="noopener">Full CV — plain text</a>
           </p>
         </header>
 
@@ -218,11 +218,11 @@
         </div>
 
         <p class="cta-row cta-row-center">
-          <a href={base + "/cv/resume-onepager-v1.16.pdf"} class="btn btn-solid btn-sm" download="Fadhlillah - Backend Software Engineer - CV (1 page).pdf">Download CV — 1 page (PDF)</a>
-          <a href={base + "/cv/resume-onepager-id-v1.2.pdf"} class="plain-link" download="Fadhlillah - Backend Software Engineer - CV Bahasa Indonesia (1 halaman).pdf" lang="id">CV Bahasa Indonesia (PDF)</a>
-          <a href={base + "/cv/resume-v8.11.pdf"} class="btn btn-ghost btn-sm" download="Fadhlillah - Backend Software Engineer - CV (full).pdf">Full CV (PDF)</a>
+          <a href={base + "/cv/resume-onepager-v1.17.pdf"} class="btn btn-solid btn-sm" download="Fadhlillah - Backend Software Engineer - CV (1 page).pdf">Download CV — 1 page (PDF)</a>
+          <a href={base + "/cv/resume-onepager-id-v1.3.pdf"} class="plain-link" download="Fadhlillah - Backend Software Engineer - CV Bahasa Indonesia (1 halaman).pdf" lang="id">CV Bahasa Indonesia (PDF)</a>
+          <a href={base + "/cv/resume-v8.12.pdf"} class="btn btn-ghost btn-sm" download="Fadhlillah - Backend Software Engineer - CV (full).pdf">Full CV (PDF)</a>
           <a href="#contact" class="btn btn-quiet btn-sm">Get in touch</a>
-          <a href={base + "/cv/resume-v8.11.txt"} class="plain-link" target="_blank" rel="noopener">Full CV — plain text</a>
+          <a href={base + "/cv/resume-v8.12.txt"} class="plain-link" target="_blank" rel="noopener">Full CV — plain text</a>
         </p>
 
       </div>
