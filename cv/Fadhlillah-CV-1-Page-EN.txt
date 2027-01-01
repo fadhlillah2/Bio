@@ -1,6 +1,6 @@
 FADHLILLAH
 Backend Software Engineer | Java, Spring Boot, Node.js, Python, Go | AI Integration & Agent Tooling
-Central Jakarta, Indonesia (UTC+7) • email <fadhlillah949699@gmail.com> • phone <wa.me/6285157043131> • LinkedIn <linkedin.com/in/fadhlillah2> • GitHub <github.com/fadhlillah2> • Portfolio <fadhlillah2.github.io/Bio>
+South Jakarta, Indonesia (UTC+7) • email <fadhlillah949699@gmail.com> • phone <wa.me/6285157043131> • LinkedIn <linkedin.com/in/fadhlillah2> • GitHub <github.com/fadhlillah2> • Portfolio <fadhlillah2.github.io/Bio>
 
 SUMMARY
 Backend engineer with 6+ years of experience in banking, healthcare and fintech. Main stack: Java and Spring Boot. Built and operated bank microservices serving 2M+ requests/day, and automated daily reconciliation. Builds AI agent tools as personal projects. Open to full-time or contract roles, remote worldwide or hybrid in Jakarta.
@@ -9,7 +9,7 @@ EXPERIENCE
 FINEKSI                                                                       JAKARTA, ID (REMOTE)
 Software Engineer                                                               Feb 2026 – Present
 - Built document uploads that resume if interrupted, for corporate onboarding (Node.js, Express, MySQL)
-- Built pipelines that turn financial statements into company and industry ratios
+- Built pipelines that turn financial statements into financial ratios by company and industry
 - Moved Excel report generation to the server; wrote 900+ unit tests for the document-checking backend
 - Added support for analyst review of company ownership and control, plus a document review audit trail
 
