@@ -22,7 +22,7 @@
 
           <p class="hero-role">Senior Backend Engineer <span class="sep">&middot;</span> Java &amp; Spring Boot <span class="sep">&middot;</span> 6+ years</p>
 
-          <p class="hero-value">6+ years across banking, healthcare and fintech. Built and operated Spring Boot microservices serving 2M+ requests/day at sub-200ms. Project work spans LLM/RAG integration, multi-agent workflows and reproducible prompt evaluation.</p>
+          <p class="hero-value">6+ years in banking, healthcare and fintech. At Bank Danamon, I built and operated 12 Spring Boot microservices with sub-200ms response times. Personal projects include tools for AI coding agents and an app that answers questions about a contract.</p>
 
           <nav class="cta-row" aria-label="Find what you need">
             <a href="#resume" class="plain-link">Hiring an engineer? Review experience &amp; CV</a>
