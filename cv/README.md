@@ -50,11 +50,11 @@ file name.
 
 | File                                                         | Version | Use it for                                                                                                        |
 |--------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------------------|
-| [`Fadhlillah-CV-Full-EN.pdf`](Fadhlillah-CV-Full-EN.pdf)     | 8.13    | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
-| [`Fadhlillah-CV-1-Page-EN.pdf`](Fadhlillah-CV-1-Page-EN.pdf) | 1.19    | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
-| [`Fadhlillah-CV-1-Page-ID.pdf`](Fadhlillah-CV-1-Page-ID.pdf) | 1.4     | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
-| [`Fadhlillah-Services-EN.pdf`](Fadhlillah-Services-EN.pdf)   | 1.10    | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
-| [`Fadhlillah-Services-ID.pdf`](Fadhlillah-Services-ID.pdf)   | 1.10    | Business buyer / consulting lead (Bahasa Indonesia) — faithful translation of EN, same claims verbatim            |
+| [`Fadhlillah-CV-Full-EN.pdf`](Fadhlillah-CV-Full-EN.pdf)     | 8.14    | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
+| [`Fadhlillah-CV-1-Page-EN.pdf`](Fadhlillah-CV-1-Page-EN.pdf) | 1.20    | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
+| [`Fadhlillah-CV-1-Page-ID.pdf`](Fadhlillah-CV-1-Page-ID.pdf) | 1.5     | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
+| [`Fadhlillah-Services-EN.pdf`](Fadhlillah-Services-EN.pdf)   | 1.11    | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
+| [`Fadhlillah-Services-ID.pdf`](Fadhlillah-Services-ID.pdf)   | 1.11    | Business buyer / consulting lead (Bahasa Indonesia) — faithful translation of EN, same claims verbatim            |
 
 Each `.pdf` is generated from its same-named `.txt` (the `.txt` is the editable source of truth
 for that artifact); `build-pdf.ts` is the current generator and `build-pdf.py` is its reference
@@ -133,6 +133,9 @@ archived refer to the `archive/` folder, removed on 2026-12-31.
 
 ### resume — full LinkedIn mirror
 
+- **v8.14** (2027-01-01, location correction) — contact "Central Jakarta" → "South Jakarta", confirmed
+  by the user and corrected on LinkedIn the same day. Nothing else changed; 2 pages verified by both
+  generators.
 - **v8.13** (2026-12-31, LinkedIn sync) — mirrors the three lines updated on LinkedIn the same day
   and read back live (snapshot v7 updated in place). Fineksi gains **900+ unit tests** for the
   document-checking backend (author-scoped recount 2026-12-31). Assist.id names Node.js for the 100+
@@ -218,6 +221,11 @@ archived refer to the `archive/` folder, removed on 2026-12-31.
 
 ### resume-onepager — recruiter/ATS edition
 
+- **v1.20 EN / v1.5 ID** (2027-01-01, location correction and a clearer Fineksi bullet) — contact
+  "Central Jakarta" → "South Jakarta" (ID: "Jakarta Pusat" → "Jakarta Selatan"), confirmed by the user.
+  Fineksi: "company and industry ratios" → "financial ratios by company and industry" (ID: "rasio
+  keuangan perusahaan dan industri"), because the old wording did not say what kind of ratios. Nothing
+  else changed; 1 page each verified by both generators.
 - **v1.19 EN** (2027-01-01, plainer wording) — five bullets state the same facts in simpler words.
   Fineksi: "resumable document uploads" → "document uploads that resume if interrupted", and the
   analyst review bullet loses its slash and ends with "a document review audit trail". FOX: the
@@ -374,6 +382,8 @@ archived refer to the `archive/` folder, removed on 2026-12-31.
 
 ### consulting-onepager — EN ⇄ ID in lock-step
 
+- **v1.11** (2027-01-01, EN/ID lock-step) — contact "Central Jakarta" → "South Jakarta" (ID: "Jakarta
+  Pusat" → "Jakarta Selatan"), confirmed by the user. Nothing else changed; 1 page each.
 - **v1.10** (2026-12-31, EN/ID lock-step) — contact "South Jakarta" → "Central Jakarta" (ID:
   "Jakarta Pusat"). Drops the "50k+ emails and SMS messages daily" line and the "60 %" caching
   clause: both came from the reminder-service text that left the live profile and the full CV, and
