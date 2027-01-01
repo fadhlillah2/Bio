@@ -8,16 +8,16 @@ Backend engineer with 6+ years of experience in banking, healthcare and fintech.
 EXPERIENCE
 FINEKSI                                                                       JAKARTA, ID (REMOTE)
 Software Engineer                                                               Feb 2026 – Present
-- Built resumable document uploads for corporate onboarding (Node.js, Express, MySQL)
+- Built document uploads that resume if interrupted, for corporate onboarding (Node.js, Express, MySQL)
 - Built pipelines that turn financial statements into company and industry ratios
 - Moved Excel report generation to the server; wrote 900+ unit tests for the document-checking backend
-- Added support for analyst review of company ownership/control and an audit trail for document review
+- Added support for analyst review of company ownership and control, plus a document review audit trail
 
 FOX ASSET — INFINITY WAVE SDN BHD                                                MALAYSIA (REMOTE)
 Backend Software Engineer | Freelance                                           Dec 2025 – Present
 - Primary backend engineer for the safety and work-permit modules of a multi-tenant SaaS (Django)
 - Built the Project Management module backend: 21 REST endpoints, 10 data models, 180+ unit tests
-- Implemented GitHub Actions/ECR release pipelines with migration guards, health checks and rollback
+- Built release pipelines (GitHub Actions, AWS ECR) with migration checks, health checks and rollback
 
 BANK DANAMON                                                                             JAKARTA, ID
 Software Engineer                                                                Aug 2023 – Aug 2026
@@ -25,10 +25,10 @@ Software Engineer                                                               
 - Built and maintained iRecon (Java), the bank's central reconciliation engine for corporate transaction data
 - Automated daily reconciliation and reporting, with 10 report formats including SWIFT MT940/942/950
 - Shipped Financial Supply Chain modules: core-banking integration, maker-checker approval, audit trail
-- Delivered an SFTP automation platform in 10 days against a 17-day plan using AI-assisted development
+- Delivered an SFTP automation platform in 10 days instead of a planned 17, using AI-assisted development
 - Used LLM tools to cut documentation time from 40 hours to 4 and lift core-module test coverage to 95%
 - Implemented OAuth 2.0, JWT and AES-256 across the services, passing internal security audits
-- Shared service ownership within a 5-person engineering team and informally mentored peers
+- Shared ownership of services within a 5-person engineering team and informally mentored peers
 
 IDSTAR                                                                             SOUTH JAKARTA, ID
 Backend Software Engineer | Remote                                               Mar 2023 – Jul 2023

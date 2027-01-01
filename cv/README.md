@@ -51,7 +51,7 @@ file name.
 | File                                                         | Version | Use it for                                                                                                        |
 |--------------------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------------------|
 | [`Fadhlillah-CV-Full-EN.pdf`](Fadhlillah-CV-Full-EN.pdf)     | 8.13    | Official full CV — LinkedIn **full mirror**, 2 pages                                                              |
-| [`Fadhlillah-CV-1-Page-EN.pdf`](Fadhlillah-CV-1-Page-EN.pdf) | 1.18    | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
+| [`Fadhlillah-CV-1-Page-EN.pdf`](Fadhlillah-CV-1-Page-EN.pdf) | 1.19    | Job application / recruiter — **English ATS edition**, 1 page; curated, not the LinkedIn mirror                   |
 | [`Fadhlillah-CV-1-Page-ID.pdf`](Fadhlillah-CV-1-Page-ID.pdf) | 1.4     | Bahasa Indonesia companion for applications — same facts as the English edition, 1 page                           |
 | [`Fadhlillah-Services-EN.pdf`](Fadhlillah-Services-EN.pdf)   | 1.10    | Business buyer / consulting lead (EN) — outcomes, services, proof links, process; linked from the site's Services |
 | [`Fadhlillah-Services-ID.pdf`](Fadhlillah-Services-ID.pdf)   | 1.10    | Business buyer / consulting lead (Bahasa Indonesia) — faithful translation of EN, same claims verbatim            |
@@ -218,6 +218,14 @@ archived refer to the `archive/` folder, removed on 2026-12-31.
 
 ### resume-onepager — recruiter/ATS edition
 
+- **v1.19 EN** (2027-01-01, plainer wording) — five bullets state the same facts in simpler words.
+  Fineksi: "resumable document uploads" → "document uploads that resume if interrupted", and the
+  analyst review bullet loses its slash and ends with "a document review audit trail". FOX: the
+  release pipelines name AWS ECR, and "migration guards" → "migration checks". Danamon: the SFTP
+  platform took "10 days instead of a planned 17", and "Shared service ownership" → "Shared
+  ownership of services", because the old wording could be read as owning a shared service. No
+  number, date or other section changed, so the ID edition stays at v1.4; 1 page verified by both
+  generators.
 - **v1.18 EN / v1.4 ID** (2026-12-31, stronger evidence for fintech backend roles) — SUMMARY (ID:
   PROFIL) now names daily bank reconciliation instead of the SFTP and 700% claims, which stay in the
   bullets. Danamon regains facts that earlier versions cut to fit one page: the Financial Supply Chain
