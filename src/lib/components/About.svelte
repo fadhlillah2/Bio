@@ -18,9 +18,9 @@
 
           <div class="about-body" data-reveal>
             <p class="about-lede">I build backend systems with Java/Spring Boot at the core, drawing on 6+ years across banking, healthcare and fintech.</p>
-            <p class="about-commercial">At Danamon, I built and operated Spring Boot microservices serving 2M+ requests/day. My current work at Fineksi covers document extraction, cross-document checks and financial-data pipelines with Node.js, Express, MySQL and React. My freelance work for FOX Asset covers multi-tenant Django REST Framework backends and release safeguards.</p>
-            <p class="about-tooling">Alongside commercial work, I develop and maintain AI-assisted engineering tooling: multi-agent workflows, tool-calling and streaming adapters, and reproducible prompt evaluation. My project work also includes Contract Advisor RAG, a Top 50 entry at the Meta Llama Hackathon 2025.</p>
-            <p class="about-close">Open to work as a Senior Backend Engineer / Software Engineer, focused on AI integration and agent tooling. International remote roles preferred; open to hybrid in Jakarta. Not available for fully on-site roles. Also open to consulting engagements.</p>
+            <p class="about-commercial">At Danamon, I built and operated Spring Boot microservices serving 2M+ requests/day. Now at Fineksi, I work on software that reads company documents, checks them against each other and helps analysts review them (Node.js, Express, MySQL and React). Freelance work for FOX Asset, a multi-tenant asset management platform, covers Django REST Framework backends and release pipelines.</p>
+            <p class="about-tooling">Outside of work, I build tools for AI coding agents, including an adapter between Claude Code and Codex and tests that compare prompt versions. My Contract Advisor project, a Top 50 entry at the Meta Llama Hackathon 2025, is an AI app (RAG) that reads a contract and answers questions about it in Indonesian or English.</p>
+            <p class="about-close">Open to work as a Senior Backend Engineer or Software Engineer. International remote roles preferred, or hybrid in Jakarta. Not available for fully on-site roles. Also open to consulting.</p>
           </div>
         </div>
 

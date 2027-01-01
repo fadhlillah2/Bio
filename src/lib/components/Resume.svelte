@@ -33,7 +33,7 @@
                   <li>Built resumable document uploads for corporate onboarding, so an interrupted upload picks up where it stopped (Node.js, Express, MySQL, tus)</li>
                   <li>Moved Excel report generation from the browser to the server, with automated tests to confirm the reports stayed the same</li>
                   <li>Wrote 900+ unit tests for the document-checking backend</li>
-                  <li>Built pipelines that collect and process financial statements and calculate company and industry ratios</li>
+                  <li>Built pipelines that collect and process financial statements and calculate financial ratios by company and industry</li>
                   <li>Added support for analyst review of company ownership and control, and an audit trail for the document review workflow</li>
                   <li>Worked on document extraction, cross-document consistency checks and corrections to extracted data</li>
                   <li>Worked on React interfaces for document review, analytics and account-opening workflows</li>
@@ -58,9 +58,9 @@
                   <li>Built approval workflows with PIC acceptance, sequential approvers, signature capture, and rejection/resubmission handling, alongside permit validity checks, expiry reminders, and automatic cancellation.</li>
                   <li>Developed permit PDFs with QR links and induction certificates with QR codes, expiry checks, and watermarks. Built Document Hub upload, rename, trash, restore, and retention handling.</li>
                   <li>Built the Project Management backend, including task assignment, Kanban and timeline views, weightage distribution, and planned-versus-actual S-Curve analytics.</li>
-                  <li>Implemented role-based permissions and company data isolation, added backend regression tests, and fixed a Safety Hub null-user rendering failure with a visible error fallback.</li>
+                  <li>Implemented role-based permissions and company data isolation, and added backend regression tests.</li>
                   <li>Implemented secret scanning and tenant release pipelines with GitHub Actions, Amazon ECR, and AWS Systems Manager, including migration and disk-space guards, HTTP health checks, and automatic image rollback on startup or HTTP health-check failure; prepared staging configuration.</li>
-                  <li>Removed exposed credentials from tracked env templates, added schema-drift checks, and authored API documentation, deployment runbooks, and operational handover notes.</li>
+                  <li>Added schema-drift checks, and wrote API documentation, deployment runbooks and handover notes.</li>
                 </ul>
               </div>
             </details>
@@ -78,14 +78,14 @@
               </summary>
               <div class="tl-body">
                 <ul>
-                  <li>Built and maintained iRecon, a Java/GWT reconciliation platform spanning 660+ classes that serves as the bank's central engine for settling corporate transaction data end to end</li>
-                  <li>Automated the daily reconciliation and reporting cycle with scheduled batch jobs producing 10 report formats, including SWIFT MT940/942/950 statements, securely delivered to corporate clients via Email, SFTP, and MFT with PGP/AES encryption</li>
-                  <li>Shipped the FSC (Financial Supply Chain) modules, integrating with core-banking middleware over encrypted REST APIs and enforcing banking-grade controls: maker-checker approval, LDAP-based access management, and full audit trail</li>
-                  <li>Tuned queries and caching on the corporate reporting pipeline to consistently meet 48-hour reporting SLAs</li>
-                  <li>Delivered an SFTP automation platform in 10 days against a 17-day plan by leaning on AI-assisted development to compress the build cycle</li>
-                  <li>Applied LLM-assisted workflows across the delivery cycle, cutting technical documentation turnaround from 40 hours to 4 and lifting core-module test coverage to 95%</li>
-                  <li>Built and operated 12 Spring Boot microservices on a hexagonal architecture, serving 2M+ requests/day at sub-200ms response times across 500k+ daily transactions</li>
-                  <li>Implemented OAuth 2.0, JWT, and AES-256 encryption across the services, passing internal security audits</li>
+                  <li>Built and operated 12 Spring Boot microservices (hexagonal architecture) serving 2M+ requests/day at sub-200ms response times, with 500k+ daily transactions</li>
+                  <li>Built and maintained iRecon (Java/GWT, 660+ classes), the bank's central reconciliation engine for corporate transaction data</li>
+                  <li>Automated daily reconciliation and reporting with scheduled batch jobs: 10 report formats, including SWIFT MT940/942/950, sent to corporate clients by email, SFTP and MFT with PGP/AES encryption</li>
+                  <li>Shipped the Financial Supply Chain (FSC) modules: integration with core-banking middleware over encrypted REST APIs, maker-checker approval, LDAP-based access management and a full audit trail</li>
+                  <li>Tuned queries and caching so corporate reports consistently met their 48-hour SLAs</li>
+                  <li>Delivered an SFTP automation platform in 10 days instead of a planned 17, using AI-assisted development</li>
+                  <li>Used LLM tools to cut technical documentation time from 40 hours to 4 and lift core-module test coverage to 95%</li>
+                  <li>Implemented OAuth 2.0, JWT and AES-256 encryption across the services, passing internal security audits</li>
                 </ul>
               </div>
             </details>
@@ -106,7 +106,7 @@
                   <li>Developed and optimized 40+ RESTful APIs for the OML Innovoice platform</li>
                   <li>Implemented enterprise SSO (OAuth 2.0/JWT) and session tracking to enforce authenticated access</li>
                   <li>Secured the app against OWASP Top 10 (input validation, SQLi)</li>
-                  <li>Cut unauthorized access by 95% by adding multi-layer auth</li>
+                  <li>Added multi-layer authentication</li>
                   <li>Managed sessions with Redis</li>
                   <li>Built an MSSQL email logging system to meet compliance audits</li>
                   <li>Dockerized services and hosted on Azure (Apache Tomcat)</li>
@@ -165,7 +165,7 @@
                   <li>Made reports 700% faster (from 10–15 minutes) with query tuning and MongoDB materialized views</li>
                   <li>Wrote an auto-cleanup job for 10,000+ daily bookings</li>
                   <li>Built the auto check-in/out feature using MongoDB time triggers</li>
-                  <li>Resolved ~100 bugs/month while maintaining 99.5% uptime</li>
+                  <li>Maintained 99.5% uptime while resolving production issues</li>
                 </ul>
               </div>
             </details>
@@ -185,7 +185,7 @@
           <div class="cred-card" data-reveal>
             <h3 class="cred-title">Projects</h3>
             <p class="cred-lead">AI Integration &amp; Agent Tooling</p>
-            <p class="cred-sub">Personal project: multi-agent workflows, tool-calling and streaming adapters, and reproducible prompt evaluation for Claude Code and Codex.</p>
+            <p class="cred-sub">Personal project: tools for Claude Code and Codex, including workflows that plan, build, test and review code changes, an adapter between the two that translates tool calls and streams responses, and prompt A/B tests that run both versions on the same frozen cases.</p>
             <p class="cred-lead cred-lead-2">Contract Advisor RAG</p>
             <p class="cred-sub">Top 50 — Meta Llama Hackathon 2025 (Credential ID 032/H8/META/XI/2025)</p>
             <ul class="cred-list">

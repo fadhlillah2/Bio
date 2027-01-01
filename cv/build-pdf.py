@@ -53,8 +53,8 @@ h2 { font-size: 9.8pt; letter-spacing: 1.2px; border-bottom: 1px solid #999;
 # The consulting one-pagers carry ~40 lines of short content that, at the resume's
 # dense 8.8pt/1.17, leaves the lower half of the A4 blank. These overrides scale the
 # type/spacing up so the page fills gracefully while staying exactly 1 page. Tuned
-# empirically against last-text y-position (see README lineage note for v1.2;
-# leading/section gaps re-tuned for the ~6 extra outcome-led lines of v1.4).
+# empirically against last-text y-position (leading/section gaps re-tuned for the
+# ~6 extra outcome-led lines of v1.4).
 CONSULTING_CSS = """
 @page { margin: 12mm 14mm; }
 body.consulting { font-size: 10.5pt; line-height: 1.33; }
@@ -71,7 +71,7 @@ body.consulting a { white-space: nowrap; }
 """
 
 
-# Resume + recruiter one-pager: the Google Docs reference look (see README "Layout refresh").
+# Resume + recruiter one-pager: the Google Docs reference look.
 # Everything but the page box is sized in em, so a profile can rescale the whole page by
 # setting one body font-size. Measurements mirror img/Resume-Fadhlillah-7.1 (6).pdf at 11pt.
 RESUME_CSS = """

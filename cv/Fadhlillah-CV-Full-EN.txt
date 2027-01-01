@@ -13,7 +13,7 @@ materialized views made healthcare reports 700% faster.
 
 Now at Fineksi, I work on software that reads company documents, checks them against each other
 and helps analysts review them. Another part of the job is turning financial statements into
-company and industry ratios. The stack is Node.js, Express, MySQL and React.
+financial ratios by company and industry. The stack is Node.js, Express, MySQL and React.
 
 Outside of work, I build tools for AI coding agents, including an adapter between Claude Code and
 Codex and tests that compare prompt versions. My Contract Advisor project, a Top 50 entry at the
@@ -28,8 +28,8 @@ Software Engineer                                                               
 - Moved Excel report generation from the browser to the server, with automated tests to confirm
   the reports stayed the same
 - Wrote 900+ unit tests for the document-checking backend
-- Built pipelines that collect and process financial statements and calculate company and industry
-  ratios
+- Built pipelines that collect and process financial statements and calculate financial ratios by
+  company and industry
 - Added support for analyst review of company ownership and control, and an audit trail for the
   document review workflow
 - Worked on document extraction, cross-document consistency checks and corrections to extracted
@@ -51,39 +51,38 @@ Backend Software Engineer | Freelance                                           
   daily/weekly/monthly bucketing
 - Enforced role-based access control with field-level write restrictions and cross-company data
   isolation; wrote 180+ unit tests for Project Management and 300+ for the Safety Hub apps
-- Delivered a 2-week AWS/DevOps security engagement: purged leaked credentials from tracked env
-  templates, added gitleaks secret-scanning CI and a migration-drift gate, and built the staging
-  environment definition and GitHub Actions CI/CD pipeline to AWS ECR
+- Delivered a 2-week AWS/DevOps security engagement: added gitleaks secret-scanning CI and a
+  migration-drift gate, and built the staging environment definition and GitHub Actions CI/CD
+  pipeline to AWS ECR
 - Authored a 1,250-line bilingual (EN/ID) API reference, Postman collections (38 + 23 requests),
   and 987 lines of deployment runbooks
 
 PT BANK DANAMON INDONESIA, TBK.                                                          JAKARTA, ID
 Software Engineer | Full-time                                                    Aug 2023 – Aug 2026
-- Built and maintained iRecon, a Java/GWT reconciliation platform spanning 660+ classes that serves
-  as the bank's central engine for settling corporate transaction data end to end
-- Automated the daily reconciliation and reporting cycle with scheduled batch jobs producing 10
-  report formats, including SWIFT MT940/942/950 statements, securely delivered to corporate clients
-  via Email, SFTP, and MFT with PGP/AES encryption
-- Shipped the FSC (Financial Supply Chain) modules, integrating with core-banking middleware over
-  encrypted REST APIs and enforcing banking-grade controls: maker-checker approval, LDAP-based
-  access management, and full audit trail
-- Tuned queries and caching on the corporate reporting pipeline to consistently meet 48-hour
-  reporting SLAs
-- Delivered an SFTP automation platform in 10 days against a 17-day plan by leaning on AI-assisted
-  development to compress the build cycle
-- Applied LLM-assisted workflows across the delivery cycle, cutting technical documentation
-  turnaround from 40 hours to 4 and lifting core-module test coverage to 95%
-- Built and operated 12 Spring Boot microservices on a hexagonal architecture, serving 2M+
-  requests/day at sub-200ms response times across 500k+ daily transactions
-- Implemented OAuth 2.0, JWT, and AES-256 encryption across the services, passing internal security
-  audits
+- Built and operated 12 Spring Boot microservices (hexagonal architecture) serving 2M+
+  requests/day at sub-200ms response times, with 500k+ daily transactions
+- Built and maintained iRecon (Java/GWT, 660+ classes), the bank's central reconciliation engine
+  for corporate transaction data
+- Automated daily reconciliation and reporting with scheduled batch jobs: 10 report formats,
+  including SWIFT MT940/942/950, sent to corporate clients by email, SFTP and MFT with PGP/AES
+  encryption
+- Shipped the Financial Supply Chain (FSC) modules: integration with core-banking middleware over
+  encrypted REST APIs, maker-checker approval, LDAP-based access management and a full audit
+  trail
+- Tuned queries and caching so corporate reports consistently met their 48-hour SLAs
+- Delivered an SFTP automation platform in 10 days instead of a planned 17, using AI-assisted
+  development
+- Used LLM tools to cut technical documentation time from 40 hours to 4 and lift core-module test
+  coverage to 95%
+- Implemented OAuth 2.0, JWT and AES-256 encryption across the services, passing internal
+  security audits
 
 PT. IDSTAR CIPTA TEKNOLOGI (IDSTAR)                                                SOUTH JAKARTA, ID
 Backend Software Engineer | Remote                                               Mar 2023 – Jul 2023
 - Developed and optimized 40+ RESTful APIs for the OML Innovoice platform
 - Implemented enterprise SSO (OAuth 2.0/JWT) and session tracking to enforce authenticated access
 - Secured the app against OWASP Top 10 (input validation, SQLi)
-- Cut unauthorized access by 95% by adding multi-layer auth
+- Added multi-layer authentication
 - Managed sessions with Redis
 - Built an MSSQL email logging system to meet compliance audits
 - Dockerized services and hosted on Azure (Apache Tomcat)
@@ -118,7 +117,7 @@ Backend Software Engineer | Full-time · Hybrid                                 
 - Made reports 700% faster (from 10–15 minutes) with query tuning and MongoDB materialized views
 - Wrote an auto-cleanup job for 10,000+ daily bookings
 - Built the auto check-in/out feature using MongoDB time triggers
-- Resolved ~100 bugs/month while maintaining 99.5% uptime
+- Maintained 99.5% uptime while resolving production issues
 
 EDUCATION
 UNIVERSITAS GADJAH MADA                                                               YOGYAKARTA, ID

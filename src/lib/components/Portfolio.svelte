@@ -31,7 +31,7 @@
             <h3 class="flagship-title">Fineksi — Financial Document Processing</h3>
             <p class="flagship-desc">Contributed to corporate document review and financial-statement analysis with Node.js, Express, MySQL and React.</p>
             <p class="flagship-result">Document extraction, resumable uploads, cross-document checks and analyst review for corporate onboarding.</p>
-            <p class="flagship-result">Financial-statement pipelines for company and industry ratio analysis.</p>
+            <p class="flagship-result">Pipelines that calculate financial ratios by company and industry from financial statements.</p>
             <ul class="tag-row">
               <li>Node.js</li><li>Express</li><li>MySQL</li><li>React</li>
             </ul>
@@ -42,8 +42,7 @@
           <div class="flagship-body">
             <p class="flagship-badge">Personal project &middot; AI-assisted engineering</p>
             <h3 class="flagship-title">AI Integration &amp; Agent Tooling</h3>
-            <p class="flagship-desc">I develop and maintain tooling for Claude Code and Codex: multi-agent workflows, tool-calling and streaming adapters, and reproducible prompt evaluation.</p>
-            <p class="flagship-result">The implementation includes task dependency and worktree checks, tool-schema mapping, server-sent event streaming, and prompt A/B runs with frozen snapshots and fixed seeds.</p>
+            <p class="flagship-desc">I develop and maintain tools for Claude Code and Codex: workflows that plan, build, test and review code changes, an adapter between the two that translates tool calls and streams responses, and prompt A/B tests that run both versions on the same frozen cases.</p>
             <ul class="tag-row"><li>Python</li><li>JavaScript</li><li>Claude Code / Codex</li><li>Agent orchestration</li><li>Tool calling</li><li>SSE</li><li>Prompt evaluation</li></ul>
           </div>
         </article>
@@ -53,8 +52,7 @@
           <div class="flagship-body">
             <p class="flagship-badge">Top 50 &middot; Meta Llama Hackathon 2025 &middot; Hacktiv8 Indonesia</p>
             <h3 class="flagship-title">Contract Advisor RAG</h3>
-            <p class="flagship-desc">A retrieval-augmented contract analysis project using EasyOCR, ChromaDB embeddings, and Groq Llama&nbsp;3.3&nbsp;70B, with hybrid semantic and TF-IDF retrieval and an exact search for clause numbers.</p>
-            <p class="flagship-result"><a class="plain-link" href="https://github.com/fadhlillah2/llama-docs-auditor/blob/76909029aaa432d2e1025433ba9c015c4311eb63/README.md#L72" target="_blank" rel="noopener">An earlier project README</a> reported <strong>88%+ OCR accuracy</strong>; the measurement method is not documented in the linked source. Read the writeup for the implementation and known limitations.</p>
+            <p class="flagship-desc">Ask questions about a contract in Indonesian or English. Upload a PDF, a DOCX or text file, or a photo; the app extracts the text, finds the relevant passages and answers from them. Search combines embeddings with TF-IDF and looks up clause numbers such as "Pasal 5" directly.</p>
             <ul class="tag-row">
               <li>RAG</li><li>LangChain</li><li>ChromaDB embeddings</li><li>Groq · Llama 3.3 70B</li><li>EasyOCR</li><li>Flask</li><li>Next.js / TypeScript</li>
             </ul>
@@ -80,7 +78,7 @@
             <p class="flagship-badge">Backend systems &middot; Go</p>
             <h3 class="flagship-title">Rate Limiter in Go</h3>
             <p class="flagship-desc">A Go rate-limiting service implementing fixed window, sliding window, and token bucket, with Redis-backed atomic Lua scripts and HTTP middleware. Tests and race checks passed in CI; Redis tests use miniredis.</p>
-            <p class="flagship-result">Statement coverage: <strong>86.1% limiter &middot; 74.4% middleware</strong>. Whole repository: 51.2%; server and examples: 0%.</p>
+            <p class="flagship-result">Statement coverage: <strong>86.1% limiter &middot; 74.4% middleware</strong>.</p>
             <ul class="tag-row">
               <li>Go</li><li>Redis &middot; Lua</li><li>HTTP middleware</li><li>Docker</li><li>Race checks</li>
             </ul>
