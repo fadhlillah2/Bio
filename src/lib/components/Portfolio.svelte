@@ -9,14 +9,31 @@
         <header class="section-head">
           <p class="section-index">03 &mdash; Selected Work</p>
           <h2>Project Showcase</h2>
-          <p class="section-deck">Commercial work and personal projects, with details on my contributions and links to available source code.</p>
+          <p class="section-deck">Commercial work and personal projects. Some include a link to the source code.</p>
         </header>
+
+        <article class="flagship" data-reveal>
+          <div class="flagship-body">
+            <p class="flagship-badge">Commercial work &middot; Java and Spring Boot</p>
+            <h3 class="flagship-title">Bank Danamon: Reconciliation, Reporting and Approvals</h3>
+            <p class="flagship-desc">I built and operated 12 Spring Boot microservices serving 2M+ requests/day at sub-200ms response times, with 500k+ daily transactions.</p>
+            <p class="flagship-result">Built and maintained iRecon, the bank's central reconciliation engine for corporate transaction data.</p>
+            <p class="flagship-result">Automated daily reconciliation and reporting: 10 report formats, including SWIFT MT940/942/950, sent to corporate clients.</p>
+            <p class="flagship-result">Shipped the Financial Supply Chain modules: integration with core-banking middleware, maker-checker approval, access management and a full audit trail.</p>
+            <ul class="tag-row">
+              <li>Java</li><li>Spring Boot</li><li>Hexagonal architecture</li><li>SWIFT MT940</li><li>OAuth 2.0 / JWT</li>
+            </ul>
+            <div class="flagship-cta">
+              <a href="#resume" class="btn btn-ghost btn-sm">See my work experience</a>
+            </div>
+          </div>
+        </article>
 
         <article class="flagship" data-reveal>
           <div class="flagship-body">
             <p class="flagship-badge">Commercial delivery &middot; Freelance backend engineering</p>
             <h3 class="flagship-title">FOX Asset: Project Management Backend</h3>
-            <p class="flagship-desc">I solely built the Project Management module backend within FOX Asset, a multi-tenant asset management and maintenance SaaS: Kanban and timeline support, weightage distribution, and S-Curve planned-vs-actual analytics.</p>
+            <p class="flagship-desc">I built the Project Management backend for FOX Asset, a multi-tenant asset management and maintenance SaaS. The module covers Kanban and timeline views, and analytics that compare planned with actual progress (S-Curve).</p>
             <p class="flagship-result">Project Management backend: <strong>21 REST endpoints &middot; 10 models &middot; 180+ unit tests</strong>.</p>
             <div class="flagship-cta">
               <a href={base + "/writeups/fox-asset-project-management"} class="btn btn-solid btn-sm">Read the delivery case</a>
@@ -29,7 +46,7 @@
           <div class="flagship-body">
             <p class="flagship-badge">Commercial work &middot; Software engineering</p>
             <h3 class="flagship-title">Fineksi — Financial Document Processing</h3>
-            <p class="flagship-desc">Contributed to corporate document review and financial-statement analysis with Node.js, Express, MySQL and React.</p>
+            <p class="flagship-desc">I work on software that reads company documents, checks them against each other and helps analysts review them.</p>
             <p class="flagship-result">Document extraction, resumable uploads, cross-document checks and analyst review for corporate onboarding.</p>
             <p class="flagship-result">Pipelines that calculate financial ratios by company and industry from financial statements.</p>
             <ul class="tag-row">
@@ -52,7 +69,7 @@
           <div class="flagship-body">
             <p class="flagship-badge">Top 50 &middot; Meta Llama Hackathon 2025 &middot; Hacktiv8 Indonesia</p>
             <h3 class="flagship-title">Contract Advisor RAG</h3>
-            <p class="flagship-desc">Ask questions about a contract in Indonesian or English. Upload a PDF, a DOCX or text file, or a photo; the app extracts the text, finds the relevant passages and answers from them. Search combines embeddings with TF-IDF and looks up clause numbers such as "Pasal 5" directly.</p>
+            <p class="flagship-desc">Ask questions about a contract in Indonesian or English. Upload a PDF, a DOCX or text file, or a photo; the app extracts the text, finds the relevant passages and answers from them. The project started from eyaya/High-Precision-Contract-Advisor-RAG on GitHub. I added image OCR, hybrid search, sessions, and the move from OpenAI to Groq.</p>
             <ul class="tag-row">
               <li>RAG</li><li>LangChain</li><li>ChromaDB embeddings</li><li>Groq · Llama 3.3 70B</li><li>EasyOCR</li><li>Flask</li><li>Next.js / TypeScript</li>
             </ul>
@@ -77,14 +94,13 @@
           <div class="flagship-body">
             <p class="flagship-badge">Backend systems &middot; Go</p>
             <h3 class="flagship-title">Rate Limiter in Go</h3>
-            <p class="flagship-desc">A Go rate-limiting service implementing fixed window, sliding window, and token bucket, with Redis-backed atomic Lua scripts and HTTP middleware. Tests and race checks passed in CI; Redis tests use miniredis.</p>
-            <p class="flagship-result">Statement coverage: <strong>86.1% limiter &middot; 74.4% middleware</strong>.</p>
+            <p class="flagship-desc">A rate limiter in Go that works as a library, as net/http middleware, or through a small demo server. It has fixed window, sliding window log and token bucket algorithms in memory, plus a Redis limiter that shares request counts between instances. Tests and race checks passed in CI; Redis tests use miniredis.</p>
             <ul class="tag-row">
               <li>Go</li><li>Redis &middot; Lua</li><li>HTTP middleware</li><li>Docker</li><li>Race checks</li>
             </ul>
             <div class="flagship-cta">
               <a href="https://github.com/fadhlillah2/rate-limiter-project-go" class="btn btn-ghost btn-sm" target="_blank" rel="noopener" aria-label="View the Rate Limiter source on GitHub (opens in new tab)">View source <svg class="ico" aria-hidden="true"><use href="#i-arrow-out"/></svg></a>
-              <a href="https://github.com/fadhlillah2/rate-limiter-project-go/actions/runs/35127882994" class="plain-link" target="_blank" rel="noopener" aria-label="View verified Go checks for commit cb4bced on GitHub (opens in new tab)">Verified CI &middot; cb4bced</a>
+              <a href="https://github.com/fadhlillah2/rate-limiter-project-go/actions/runs/35127882994" class="plain-link" target="_blank" rel="noopener" aria-label="See the test run for commit cb4bced on GitHub (opens in new tab)">See the test run</a>
             </div>
           </div>
           <div class="flagship-term" aria-hidden="true">

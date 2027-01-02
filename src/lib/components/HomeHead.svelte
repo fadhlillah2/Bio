@@ -1,6 +1,6 @@
 <svelte:head>
-  <title>Fadhlillah — Senior Backend Engineer | Java & Spring Boot | AI Integration</title>
-  <meta name="description" content="Senior Backend Engineer focused on Java/Spring Boot, AI integration and agent tooling. 6+ years. International remote preferred; Jakarta hybrid. Remote or hybrid only.">
+  <title>Fadhlillah — Backend Software Engineer | Java & Spring Boot | AI Integration</title>
+  <meta name="description" content="Backend engineer, 6+ years in banking, healthcare and fintech. Java and Spring Boot. Open to Senior Backend Engineer roles, remote worldwide or hybrid in Jakarta.">
 
   <link rel="canonical" href="https://fadhlillah2.github.io/Bio/">
 
@@ -8,18 +8,18 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fadhlillah — Bio">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Fadhlillah — Senior Backend Engineer | Java & Spring Boot | AI Integration">
-  <meta property="og:description" content="6+ years in backend engineering. Java/Spring Boot, AI integration and agent tooling. International remote preferred; Jakarta hybrid. Remote or hybrid only.">
+  <meta property="og:title" content="Fadhlillah — Backend Software Engineer | Java & Spring Boot | AI Integration">
+  <meta property="og:description" content="Backend engineer, 6+ years in banking, healthcare and fintech. Java and Spring Boot. Open to Senior Backend Engineer roles, remote worldwide or hybrid in Jakarta.">
   <meta property="og:url" content="https://fadhlillah2.github.io/Bio/">
   <meta property="og:image" content="https://fadhlillah2.github.io/Bio/assets/img/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Fadhlillah — Senior Backend Engineer: Java/Spring Boot, AI integration and agent tooling">
+  <meta property="og:image:alt" content="Fadhlillah — Backend Software Engineer: Java/Spring Boot, AI integration and agent tooling">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fadhlillah — Senior Backend Engineer | Java & Spring Boot | AI Integration">
-  <meta name="twitter:description" content="6+ years in backend engineering. Java/Spring Boot, AI integration and agent tooling. International remote preferred; Jakarta hybrid. Remote or hybrid only.">
+  <meta name="twitter:title" content="Fadhlillah — Backend Software Engineer | Java & Spring Boot | AI Integration">
+  <meta name="twitter:description" content="Backend engineer, 6+ years in banking, healthcare and fintech. Java and Spring Boot. Open to Senior Backend Engineer roles, remote worldwide or hybrid in Jakarta.">
   <meta name="twitter:image" content="https://fadhlillah2.github.io/Bio/assets/img/og-cover.png">
-  <meta name="twitter:image:alt" content="Fadhlillah — Senior Backend Engineer: Java/Spring Boot, AI integration and agent tooling">
+  <meta name="twitter:image:alt" content="Fadhlillah — Backend Software Engineer: Java/Spring Boot, AI integration and agent tooling">
 
   <!-- Emit raw JSON-LD because Svelte parses bare JSON braces as expressions. -->
   {@html `<script type="application/ld+json">

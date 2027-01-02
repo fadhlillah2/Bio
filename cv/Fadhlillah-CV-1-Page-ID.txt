@@ -8,7 +8,7 @@ Backend engineer berpengalaman 6+ tahun di perbankan, kesehatan, dan fintech. St
 PENGALAMAN
 FINEKSI                                                                       JAKARTA, ID (REMOTE)
 Software Engineer                                                              Feb 2026 – Saat ini
-- Membangun unggah dokumen resumable untuk onboarding perusahaan (Node.js, Express, MySQL)
+- Membuat fitur unggah dokumen onboarding perusahaan yang bisa lanjut jika terputus (Node.js, MySQL)
 - Membangun pipeline yang mengubah laporan keuangan menjadi rasio keuangan perusahaan dan industri
 - Memindahkan pembuatan laporan Excel ke server; menulis 900+ unit test backend pemeriksaan dokumen
 - Menambah dukungan review analis atas kepemilikan/kendali perusahaan dan audit trail review dokumen
@@ -17,7 +17,7 @@ FOX ASSET — INFINITY WAVE SDN BHD                                             
 Backend Software Engineer | Freelance                                           Des 2025 – Saat ini
 - Backend engineer utama untuk modul keselamatan dan izin kerja di SaaS multi-tenant (Django)
 - Membangun backend modul Project Management: 21 endpoint REST, 10 model data, 180+ unit test
-- Menerapkan pipeline rilis GitHub Actions/ECR dengan cek migrasi, health check, dan rollback
+- Membangun pipeline rilis (GitHub Actions, AWS ECR) dengan cek migrasi, health check, dan rollback
 
 BANK DANAMON                                                                             JAKARTA, ID
 Software Engineer                                                                Agu 2023 – Agu 2026
@@ -36,7 +36,7 @@ Backend Software Engineer | Remote                                              
 
 ASSIST.ID                                                                    KOTA PEKANBARU, RIAU, ID
 Backend Software Engineer                                                        Jul 2020 – Feb 2023
-- Membangun 100+ REST API Node.js untuk sistem kesehatan; integrasi 40+ API eksternal (payment, SMS)
+- Membangun 100+ REST API kesehatan (Node.js); integrasi 40+ API eksternal (payment, logistik, SMS)
 - Mempercepat laporan 700% dari semula 10–15 menit (query tuning, materialized view MongoDB)
 
 KEAHLIAN

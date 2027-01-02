@@ -16,10 +16,10 @@
         </figcaption>
       </figure>
       <figure class="quote-card">
-        <blockquote>Deeply ambitious about language technology — comfortable learning new software, and capable in web development too.</blockquote>
+        <blockquote>Deeply ambitious about language technology — comfortable learning new software, and web development too.</blockquote>
         <figcaption>
           <span class="quote-name">Anshori Kasri</span>
-          <span class="quote-role">Studied together &middot; January 2021</span>
+          <span class="quote-role">Studied together &middot; January 2021 &middot; translated and edited from LinkedIn</span>
         </figcaption>
       </figure>
     </div>

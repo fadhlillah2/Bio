@@ -54,10 +54,10 @@
               </summary>
               <div class="tl-body">
                 <ul>
-                  <li>Primary backend engineer for Safety Hub on FOX Asset, a multi-tenant asset management and maintenance platform built on Django REST Framework, covering Permit-to-Work/HIRARC forms and safety induction.</li>
-                  <li>Built approval workflows with PIC acceptance, sequential approvers, signature capture, and rejection/resubmission handling, alongside permit validity checks, expiry reminders, and automatic cancellation.</li>
+                  <li>Primary backend engineer for the safety and work-permit modules (Safety Hub) of FOX Asset, a multi-tenant asset management and maintenance platform built on Django REST Framework. They cover Permit-to-Work/HIRARC forms and safety induction.</li>
+                  <li>Built approval workflows with acceptance by the person in charge, sequential approvers, signature capture, and rejection/resubmission handling, alongside permit validity checks, expiry reminders, and automatic cancellation.</li>
                   <li>Developed permit PDFs with QR links and induction certificates with QR codes, expiry checks, and watermarks. Built Document Hub upload, rename, trash, restore, and retention handling.</li>
-                  <li>Built the Project Management backend, including task assignment, Kanban and timeline views, weightage distribution, and planned-versus-actual S-Curve analytics.</li>
+                  <li>Built the Project Management backend: task assignment, Kanban and timeline views, and analytics that compare planned with actual progress (S-Curve).</li>
                   <li>Implemented role-based permissions and company data isolation, and added backend regression tests.</li>
                   <li>Implemented secret scanning and tenant release pipelines with GitHub Actions, Amazon ECR, and AWS Systems Manager, including migration and disk-space guards, HTTP health checks, and automatic image rollback on startup or HTTP health-check failure; prepared staging configuration.</li>
                   <li>Added schema-drift checks, and wrote API documentation, deployment runbooks and handover notes.</li>
@@ -71,7 +71,7 @@
               <summary>
                 <span class="tl-meta">
                   <span class="tl-dates">Aug 2023 — Aug 2026</span>
-                  <span class="tl-org">Danamon</span>
+                  <span class="tl-org">Bank Danamon</span>
                   <span class="tl-place">Jakarta, Indonesia</span>
                 </span>
                 <h3>Software Engineer</h3>
@@ -190,7 +190,7 @@
             <p class="cred-sub">Top 50 — Meta Llama Hackathon 2025 (Credential ID 032/H8/META/XI/2025)</p>
             <ul class="cred-list">
               <li><strong>Problem:</strong> contract analysis for scanned and digital documents</li>
-              <li><strong>Approach:</strong> RAG with hybrid search and EasyOCR ingestion for scanned contracts</li>
+              <li><strong>Approach:</strong> RAG, started from eyaya/High-Precision-Contract-Advisor-RAG on GitHub. I added image OCR, hybrid search, sessions, and the move from OpenAI to Groq</li>
               <li><strong>Stack:</strong> LangChain, Flask, ChromaDB embeddings, Groq (Llama 3.3 70B), Next.js/TypeScript</li>
               <li>Source: <a href="https://github.com/fadhlillah2/llama-docs-auditor" target="_blank" rel="noopener">github.com/fadhlillah2/llama-docs-auditor</a></li>
             </ul>
