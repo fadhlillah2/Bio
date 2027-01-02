@@ -36,12 +36,12 @@
 
       <div class="stack-group">
         <h3>Messaging &amp; Integration</h3>
-        <ul class="tag-row"><li>Apache Kafka</li><li>RabbitMQ</li><li>gRPC</li><li>WebSocket</li></ul>
+        <ul class="tag-row"><li>Apache Kafka</li><li>WebSocket</li></ul>
       </div>
 
       <div class="stack-group">
         <h3>DevOps / Cloud</h3>
-        <ul class="tag-row"><li>Docker</li><li>Kubernetes</li><li>Jenkins</li><li>CI/CD</li><li>GitHub Actions</li><li>Flyway</li><li>Maven</li><li>Git</li><li>AWS (ECS, ECR, EC2, S3)</li><li>Azure</li></ul>
+        <ul class="tag-row"><li>Docker</li><li>Kubernetes</li><li>CI/CD</li><li>GitHub Actions</li><li>Flyway</li><li>Maven</li><li>Git</li><li>AWS (ECS, ECR, EC2, S3)</li><li>Azure</li></ul>
       </div>
 
       <div class="stack-group">
