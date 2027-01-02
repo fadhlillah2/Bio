@@ -23,7 +23,7 @@
           <li class="service-card">
             <span class="service-icon"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg></span>
             <h3>Backend API Development</h3>
-            <p>Design and build REST APIs and microservices in Spring Boot, Django REST Framework, Node.js, or Flask. Experience includes 100+ APIs on a healthcare platform maintained at 99.5% uptime.</p>
+            <p>Design and build REST APIs and microservices in Spring Boot, Django REST Framework, Node.js, or Flask. At Assist.id, I built 100+ Node.js REST APIs for a healthcare system. I also maintained 99.5% uptime there while resolving production issues.</p>
           </li>
           <li class="service-card">
             <span class="service-icon"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></span>
