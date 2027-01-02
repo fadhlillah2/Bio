@@ -155,8 +155,8 @@ PROJECTS
   request counts between instances.
 
 SKILLS
-Top skills   : MySQL, Python (Programming Language), Retrieval-Augmented Generation (RAG), Java
-Also listed  : Go (Programming Language), Django REST Framework, Docker, Node.js, Echo, Dart, Fiber
+Top skills   : Spring Boot, Java, Microservices, REST APIs, Node.js
+Also listed  : MySQL, Python, Retrieval-Augmented Generation (RAG), Go, Django REST Framework, Docker
 
 RECOMMENDATIONS
 - "Fadhli is a consistent, friendly, and hard worker person. He is straightforward to be a

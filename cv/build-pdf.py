@@ -60,6 +60,7 @@ CONSULTING_CSS = """
 body.consulting { font-size: 10.5pt; line-height: 1.33; }
 body.consulting h1 { font-size: 24pt; }
 body.consulting .hl { font-size: 12pt; margin-top: 2.5mm; }
+body.consulting .hl + .hl { margin-top: 0; }
 body.consulting .ct { font-size: 10pt; line-height: 1.5; }
 body.consulting h2 { font-size: 12.5pt; letter-spacing: 1.2px; margin: 3.4mm 0 1.6mm; padding-bottom: 1mm; }
 body.consulting .b { padding-left: 6mm; text-indent: -3.6mm; margin-top: 1mm; }

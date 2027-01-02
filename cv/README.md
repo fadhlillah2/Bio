@@ -27,11 +27,11 @@ file name.
 
 | File                                                         | Version | Use it for                                   |
 |--------------------------------------------------------------|---------|----------------------------------------------|
-| [`Fadhlillah-CV-Full-EN.pdf`](Fadhlillah-CV-Full-EN.pdf)     | 8.15    | Full CV, 2 pages                             |
+| [`Fadhlillah-CV-Full-EN.pdf`](Fadhlillah-CV-Full-EN.pdf)     | 8.16    | Full CV, 2 pages                             |
 | [`Fadhlillah-CV-1-Page-EN.pdf`](Fadhlillah-CV-1-Page-EN.pdf) | 1.20    | 1-page CV for job applications (English)     |
 | [`Fadhlillah-CV-1-Page-ID.pdf`](Fadhlillah-CV-1-Page-ID.pdf) | 1.5     | 1-page CV in Indonesian, with the same facts |
-| [`Fadhlillah-Services-EN.pdf`](Fadhlillah-Services-EN.pdf)   | 1.11    | Service sheet for clients (English)          |
-| [`Fadhlillah-Services-ID.pdf`](Fadhlillah-Services-ID.pdf)   | 1.11    | Service sheet for clients (Indonesian)       |
+| [`Fadhlillah-Services-EN.pdf`](Fadhlillah-Services-EN.pdf)   | 1.12    | Service sheet for clients (English)          |
+| [`Fadhlillah-Services-ID.pdf`](Fadhlillah-Services-ID.pdf)   | 1.12    | Service sheet for clients (Indonesian)       |
 
 The `.txt` file is the source for each PDF.
 

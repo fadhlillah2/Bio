@@ -1,44 +1,46 @@
                                              FADHLILLAH
-       Backend & AI Engineering untuk Pertumbuhan Bisnis — Remote (internasional) · Jakarta (WIB · UTC+7)
+                      Software Backend dan Fitur AI untuk Bisnis Anda
+                    Remote Internasional atau Hybrid di Jakarta (UTC+7)
   Jakarta Selatan, Indonesia | +62 851-5704-3131 | fadhlillah949699@gmail.com | WA: wa.me/6285157043131
           fadhlillah2.github.io/Bio | linkedin.com/in/fadhlillah2 | github.com/fadhlillah2
 
 APA YANG SAYA KERJAKAN
-Backend Software Engineer dengan pengalaman 6+ tahun. Saya membangun dan meningkatkan skala sistem
- backend produksi serta produk dengan integrasi LLM, dan pernah mengoperasikan microservices
- perbankan yang melayani 2 juta+ permintaan per hari. Dengan AI-augmented engineering, saya
- menyelesaikan platform SFTP produksi dalam 10 hari dari rencana 17 hari. Berpengalaman di
- healthcare, F&B, dan fintech. Terbuka untuk peran full-time, remote internasional, dan konsultasi.
+Saya backend software engineer dengan pengalaman 6+ tahun di perbankan, kesehatan, dan fintech. Saya
+ membangun sistem di balik software bisnis: API, database, laporan, integrasi, dan fitur AI. Saya
+ terbuka untuk proyek, konsultasi, dan pekerjaan full-time.
 
-HASIL TERBUKTI
-- Skala — microservices Spring Boot melayani 2 juta+ permintaan per hari dengan respons di bawah
-  200 ms; 12 microservices yang pernah saya jalankan menangani 500k+ transaksi harian di perbankan
-- Keandalan — pipeline pelaporan korporat yang saya optimalkan konsisten memenuhi SLA pelaporan
-  48 jam; platform healthcare mempertahankan uptime 99,5% pada 100+ API
-- Kecepatan — platform SFTP produksi selesai dalam 10 hari dari rencana 17 hari, memakai
-  AI-augmented engineering
-- Efisiensi — pembuatan laporan dipercepat 700% lewat query tuning dan materialized views
-- AI — produk dengan integrasi LLM end to end: sistem RAG, AI chatbot, otomasi internal; Top 50, Meta Llama
-  Hackathon 2025 (Hacktiv8 Indonesia)
+HASIL KERJA
+- Skala: di Bank Danamon, saya pernah membangun dan mengoperasikan 12 microservice yang menangani
+  2 juta+ permintaan dan 500 ribu+ transaksi per hari, dengan waktu respons di bawah 200 ms
+- Kecepatan: juga di Bank Danamon, saya menyelesaikan platform transfer file otomatis (SFTP) dalam
+  10 hari dari rencana 17 hari, dengan pengembangan berbantuan AI
+- Tepat waktu: saya mengoptimalkan query dan caching sehingga laporan korporat bank itu konsisten
+  selesai dalam batas waktu 48 jam
+- Laporan lebih cepat: di Assist.id, pembuatan laporan di software kesehatannya yang semula butuh
+  10–15 menit saya percepat 700%
+- Keandalan: uptime software kesehatan Assist.id terjaga di 99,5% sementara saya menangani gangguan
+  pada sistemnya
+- AI: proyek saya, Contract Advisor, masuk Top 50 Meta Llama Hackathon 2025 (Hacktiv8 Indonesia)
 
 LAYANAN
-Backend APIs  : REST API dan microservices — Spring Boot, Django REST Framework, Node.js, Flask
-AI / LLM      : RAG, AI chatbot, otomasi alur kerja — OpenAI, Llama, Groq, LangChain, ChromaDB
-Database      : Query tuning, indexing, caching, dan desain model data — laporan dipercepat 700%
-Microservices : 12 layanan produksi perbankan; event processing Kafka; Docker dan Kubernetes
-Cloud & CI/CD : Layanan ter-Docker di Azure dan AWS; CI/CD GitHub Actions ke Amazon ECR; secret
-                scanning dan pemeriksaan migration drift
-Konsultasi    : Pemilihan arsitektur dan teknologi berdasarkan pengalaman langsung
+Backend API   : API baru, atau perbaikan API yang sudah ada. Spring Boot, Django, Node.js, Flask
+Fitur AI      : Chatbot, jawaban dari dokumen Anda sendiri (RAG), otomasi alur kerja. OpenAI, Llama,
+                LangChain
+Database      : Laporan yang lebih cepat lewat optimasi query, caching, dan model data yang lebih baik
+Microservices : Sistem dari layanan kecil terpisah yang saling bertukar data. Kafka, Docker, Kubernetes
+Cloud & CI/CD : Layanan Docker di Azure dan AWS. Rilis otomatis ke AWS dengan GitHub Actions, disertai
+                pemindaian kebocoran kunci akses dan kata sandi serta pemeriksaan migrasi database
+Konsultasi    : Bantuan memilih arsitektur dan teknologi sebelum Anda mengeluarkan anggaran
 
 BUKTI YANG BISA DICEK
-- Contract Advisor RAG — Top 50, Meta Llama Hackathon 2025; OCR untuk kontrak
-  Indonesia hasil pindai — github.com/fadhlillah2/llama-docs-auditor
-- Rate Limiter in Go — algoritma fixed window, sliding window, dan token bucket; Redis Lua —
-  github.com/fadhlillah2/rate-limiter-project-go
-- Portfolio, CV lengkap, dan LinkedIn — fadhlillah2.github.io/Bio
+- Contract Advisor: aplikasi AI yang membaca kontrak, termasuk dari foto, dan menjawab pertanyaan
+  tentang isinya dalam bahasa Indonesia atau Inggris. github.com/fadhlillah2/llama-docs-auditor
+- Rate Limiter in Go: membatasi jumlah permintaan dari tiap pengguna API, di satu server atau di
+  beberapa server sekaligus lewat Redis. github.com/fadhlillah2/rate-limiter-project-go
+- Portofolio dan CV lengkap: fadhlillah2.github.io/Bio
 
 CARA SAYA BEKERJA
-- Mulai dengan chat WhatsApp singkat atau panggilan perkenalan — wa.me/6285157043131
-- Ruang lingkup, jadwal, dan kepemilikan kode disepakati secara tertulis sebelum pekerjaan dimulai
-- Pengerjaan mengikuti milestone yang disepakati, dengan tinjauan rutin dan progres transparan
-- Serah terima lengkap saat selesai: kode sumber, dokumentasi, dan detail deployment
+- Kita mulai dengan chat WhatsApp singkat atau telepon: wa.me/6285157043131
+- Ruang lingkup, jadwal, dan kepemilikan kode kita sepakati secara tertulis sebelum pekerjaan dimulai
+- Saya bekerja per tahap yang disepakati dan rutin mengabarkan kemajuannya
+- Setelah selesai, saya menyerahkan kode sumber, dokumentasi, dan detail deployment
