@@ -36,7 +36,7 @@ Backend Software Engineer | Remote                                              
 
 ASSIST.ID                                                                    PEKANBARU CITY, RIAU, ID
 Backend Software Engineer                                                        Jul 2020 – Feb 2023
-- Built 100+ Node.js REST APIs for a healthcare system; integrated 40+ external APIs (payments, SMS)
+- Built 100+ healthcare REST APIs (Node.js); integrated 40+ external APIs (payments, logistics, SMS)
 - Made reports 700% faster (from 10–15 minutes) with query tuning and MongoDB materialized views
 
 SKILLS

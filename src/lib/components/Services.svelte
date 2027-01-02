@@ -9,13 +9,13 @@
 
         <header class="section-head">
           <p class="section-index">06 &mdash; Services</p>
-          <h2>Backend, Cloud, and LLM Integration for Production Systems</h2>
+          <h2>Backend Software and AI Features for Your Business</h2>
           <p class="section-deck cta-row">
             <a href={base + "/cv/Fadhlillah-Services-EN.pdf"} class="btn btn-solid btn-sm" download="Fadhlillah - Software Engineering Services.pdf">Download one-pager (PDF)</a>
             <a href={base + "/cv/Fadhlillah-Services-ID.pdf"} class="btn btn-ghost btn-sm" lang="id" download="Fadhlillah - Layanan Software Engineering.pdf">Versi Bahasa Indonesia</a>
             <a href="https://wa.me/6285157043131?text=Hi%20Fadhlillah%2C%20I%20need%20software%20built%20for%20my%20business" target="_blank" rel="noopener" class="btn btn-quiet btn-sm"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg> Chat on WhatsApp</a>
           </p>
-          <p class="section-deck">Need to build or improve backend and AI systems? Download the <a href={base + "/cv/Fadhlillah-Services-ID.pdf"} download="Fadhlillah - Layanan Software Engineering.pdf">service overview in Indonesian (PDF)</a>, or contact me on WhatsApp.</p>
+          <p class="section-deck">I build the systems behind business software: APIs, databases, reports, integrations and AI features.</p>
           <p class="section-deck">Need project workflows and progress reporting? See my <a href={base + "/writeups/fox-asset-project-management"}>FOX Asset Project Management delivery</a>. For slow reports, review the <a href="#resume">healthcare query-tuning work</a>; for document AI, read the <a href={base + "/writeups/hybrid-retrieval"}>retrieval approach and its limits</a>. Then <a href="#contact">share the problem you need to solve</a>.</p>
         </header>
 
@@ -28,22 +28,22 @@
           <li class="service-card">
             <span class="service-icon"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></span>
             <h3>AI / LLM Integration</h3>
-            <p>Build RAG systems, AI chatbots, and workflow automation end to end — from retrieval and orchestration to backend integration. Top 50, Meta Llama Hackathon 2025 (OpenAI, Llama, Groq).</p>
+            <p>Chatbots, apps that answer questions from your documents (RAG), and workflow automation, connected to your backend. I have worked with OpenAI, Llama and Groq. My Contract Advisor project was a Top 50 entry at the Meta Llama Hackathon 2025.</p>
           </li>
           <li class="service-card">
             <span class="service-icon"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg></span>
             <h3>Database Optimization</h3>
-            <p>Improve reporting performance through query tuning, caching, and data-model design. On a healthcare platform, query tuning and MongoDB materialized views accelerated report generation by 700%.</p>
+            <p>Faster reports through query tuning, caching and data-model design. On a healthcare platform, I made reports 700% faster (from 10–15 minutes) with query tuning and MongoDB materialized views.</p>
           </li>
           <li class="service-card">
             <span class="service-icon"><svg class="ico" aria-hidden="true"><use href="#i-nodes"/></svg></span>
             <h3>Microservices Architecture</h3>
-            <p>Design microservices and event-driven integrations for scale. Experience includes 12 services in production banking, Kafka-based event processing, and containerized delivery with Docker and Kubernetes.</p>
+            <p>Systems built as small, separate services that exchange data directly or through events. I built and operated 12 Spring Boot microservices at Bank Danamon. I have also set up Apache Kafka for real-time event processing and deployed Docker containers to AWS ECS.</p>
           </li>
           <li class="service-card">
             <span class="service-icon"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
             <h3>Cloud &amp; Delivery Engineering</h3>
-            <p>Harden delivery pipelines and make releases repeatable — Dockerized services on Azure and AWS, GitHub Actions CI/CD to Amazon ECR, secret scanning, and migration-drift checks.</p>
+            <p>Automated, repeatable releases (CI/CD): scans for leaked secrets, database migration checks, and automatic rollback when a release fails to start or fails its health check. Tools used: Docker, GitHub Actions, AWS (ECS, ECR) and Azure.</p>
           </li>
           <li class="service-card">
             <span class="service-icon"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span>
@@ -62,7 +62,7 @@
             <li>I hand over source code, API examples, documentation, and deployment details to the maintaining team</li>
           </ol>
           <p class="section-deck"><strong>Freelance Availability: open, hours agreed per project &middot; Jakarta (UTC+7).</strong> Milestones, price, delivery dates, and support are agreed for each engagement. <a href="https://wa.me/6285157043131?text=Hi%20Fadhlillah%2C%20I%20would%20like%20to%20discuss%20one%20backend%20workflow%20for%20my%20business.%20My%20current%20system%20is%3A%20...%20The%20result%20I%20need%20is%3A%20..." target="_blank" rel="noopener">Discuss your workflow on WhatsApp</a>.</p>
-          <p class="how-we-work-scale">My delivery history includes a 2-week AWS/DevOps security engagement, an SFTP automation platform built in 10 days against a 17-day plan, and an ongoing multi-module backend build (~21,000 lines of Python across two modules).</p>
+          <p class="how-we-work-scale">At Bank Danamon, I delivered an SFTP automation platform in 10 days against a 17-day plan. My freelance work for FOX Asset includes a 2-week AWS/DevOps security engagement and the Project Management backend.</p>
         </div>
 
       </div>

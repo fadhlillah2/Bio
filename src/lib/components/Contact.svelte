@@ -8,7 +8,7 @@
           <div class="contact-prompts">
             <details>
               <summary>Have a Role for Me?</summary>
-              <p>I am open to work as a Senior Backend Engineer / Software Engineer: international remote roles preferred, or hybrid in Jakarta. Not available for fully on-site roles. Share the job description, main stack and working arrangement. You can review my <a href="#resume">experience and CV</a> before reaching out.</p>
+              <p>I am open to full-time or contract work as a Senior Backend Engineer or Software Engineer: international remote roles preferred, or hybrid in Jakarta. Not available for fully on-site roles. Share the job description, main stack and working arrangement. You can review my <a href="#resume">experience and CV</a> before reaching out.</p>
             </details>
             <details>
               <summary>Have a Project for Me?</summary>

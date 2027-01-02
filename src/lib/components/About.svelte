@@ -18,9 +18,9 @@
 
           <div class="about-body" data-reveal>
             <p class="about-lede">I build backend systems with Java/Spring Boot at the core, drawing on 6+ years across banking, healthcare and fintech.</p>
-            <p class="about-commercial">At Danamon, I built and operated Spring Boot microservices serving 2M+ requests/day. Now at Fineksi, I work on software that reads company documents, checks them against each other and helps analysts review them (Node.js, Express, MySQL and React). Freelance work for FOX Asset, a multi-tenant asset management platform, covers Django REST Framework backends and release pipelines.</p>
+            <p class="about-commercial">At Bank Danamon, I built and operated Spring Boot microservices serving 2M+ requests/day. Ownership of services there was shared within a 5-person engineering team. Now at Fineksi, I work on software that reads company documents, checks them against each other and helps analysts review them (Node.js, Express, MySQL and React). Freelance work for FOX Asset, a multi-tenant asset management platform, covers Django REST Framework backends and release pipelines.</p>
             <p class="about-tooling">Outside of work, I build tools for AI coding agents, including an adapter between Claude Code and Codex and tests that compare prompt versions. My Contract Advisor project, a Top 50 entry at the Meta Llama Hackathon 2025, is an AI app (RAG) that reads a contract and answers questions about it in Indonesian or English.</p>
-            <p class="about-close">Open to work as a Senior Backend Engineer or Software Engineer. International remote roles preferred, or hybrid in Jakarta. Not available for fully on-site roles. Also open to consulting.</p>
+            <p class="about-close">Open to full-time or contract work as a Senior Backend Engineer or Software Engineer. International remote roles preferred, or hybrid in Jakarta. Not available for fully on-site roles. Also open to consulting.</p>
           </div>
         </div>
 

@@ -1191,12 +1191,14 @@ section {
   line-height: 1.22;
   letter-spacing: -0.025em;
   color: var(--text);
+  text-wrap: balance;
 }
 
 .hero-role {
   font-size: 16.5px;
   color: var(--bright);
   margin-bottom: 12px;
+  text-wrap: balance;
 }
 
 .hero-role .sep {
@@ -1210,14 +1212,6 @@ section {
   line-height: 1.6;
   color: var(--muted);
   text-wrap: pretty;
-}
-
-/* the two audience links read as one fork: even rhythm below the paragraph, one underline weight */
-.hero .cta-row {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  margin-top: 6px;
 }
 
 .hero .plain-link {
@@ -1243,15 +1237,9 @@ section {
   margin-top: 22px;
 }
 
-/* a link that breaks inside its own text ("one- / pager") reads as two links */
+/* a link that breaks inside its own text ("my / services") reads as two links */
 .hero-buyer a {
   white-space: nowrap;
-}
-
-/* with the links unbreakable, balancing puts the sentence on one line and the two links on
-   the next, so the "·" between them is not left hanging at the end of a line */
-.hero-buyer {
-  text-wrap: balance;
 }
 
 @media (max-width: 980px) {
